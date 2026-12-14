@@ -1,3 +1,4 @@
+import { DEFAULT_CUTLINE_RATIO } from './constants.ts';
 import type {
   CompareMetric,
   PlanEntry,
@@ -115,7 +116,7 @@ export function selectBestModel(
   paretoModels: EvaluatedModel[],
   mode: SelectionMode,
   globalMaxScore: number,
-  cutlineRatio = 0.9,
+  cutlineRatio = DEFAULT_CUTLINE_RATIO,
   metric: CompareMetric = 'tasks'
 ): SelectedModelResult | null {
   if (paretoModels.length === 0) return null;
@@ -160,7 +161,7 @@ export function computeComparisonRows(
   plans: PlanEntry[],
   options: ComputeOptions
 ): ComparisonRow[] {
-  const { tab, mode, metric = 'tasks', task, cutlineRatio = 0.9 } = options;
+  const { tab, mode, metric = 'tasks', task, cutlineRatio = DEFAULT_CUTLINE_RATIO } = options;
 
   const candidatePlans =
     tab === 'best-tier' ? plans : plans.filter((p) => p.tierBucket === tab);

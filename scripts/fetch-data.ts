@@ -8,6 +8,7 @@ import {
   type PlansLatest,
 } from '../src/lib/types.ts';
 import {
+  extractGenaiPrices,
   extractLitellmPrices,
   fetchWithRetry,
   mergePlanData,
@@ -17,6 +18,8 @@ import {
 
 const LITELLM_URL =
   'https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json';
+const GENAI_PRICES_URL =
+  'https://raw.githubusercontent.com/pydantic/genai-prices/main/prices/data.json';
 const AWESOME_CODING_PLAN_URL =
   'https://raw.githubusercontent.com/mahonzhan/awesome-coding-plan/main/README.md';
 
@@ -80,6 +83,26 @@ async function main() {
     console.warn(`[fetch-data] Failed to fetch litellm prices: ${litellmRes.error}`);
   }
 
+  let genaiPrices: Record<string, ExtractedPrice> = {};
+  const missingPriceKeys = requiredPriceKeys.filter((k) => !litellmPrices[k]);
+  if (missingPriceKeys.length > 0) {
+    console.warn(
+      `[fetch-data] ${missingPriceKeys.length} model(s) missing from litellm; trying pydantic/genai-prices fallback...`
+    );
+    const genaiRes = await fetchWithRetry(GENAI_PRICES_URL, 15000, 2);
+    if (genaiRes.ok && genaiRes.text) {
+      try {
+        const parsedGenai = JSON.parse(genaiRes.text) as unknown;
+        genaiPrices = extractGenaiPrices(parsedGenai, missingPriceKeys);
+        if (Object.keys(genaiPrices).length > 0) {
+          pricesFetchOk = true;
+        }
+      } catch (err) {
+        console.warn('[fetch-data] Failed to parse pydantic/genai-prices JSON.', err);
+      }
+    }
+  }
+
   let parsedRows = [] as ReturnType<typeof parseAwesomeCodingPlanMarkdown>['rows'];
   let multipliersFetchOk = false;
 
@@ -99,6 +122,7 @@ async function main() {
   const mergedPlans = mergePlanData({
     overrides,
     litellmPrices,
+    genaiPrices,
     parsedRows,
     previousPlans,
     nowIso,
@@ -106,8 +130,8 @@ async function main() {
     multipliersFetchOk,
   });
 
-  // Build prices snapshot (prefer live prices, fill any missing from merged models)
-  const snapshotModels: Record<string, ExtractedPrice> = { ...litellmPrices };
+  // Build prices snapshot (prefer live litellm, then genai-prices, then merged fallback)
+  const snapshotModels: Record<string, ExtractedPrice> = { ...genaiPrices, ...litellmPrices };
   for (const planCfg of overrides.plans) {
     const resolvedPlan = mergedPlans.plans.find((p) => p.id === planCfg.id);
     if (!resolvedPlan) continue;

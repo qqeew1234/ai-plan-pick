@@ -31,6 +31,7 @@ jobs:
         run: npm run build
 
       - name: Commit updated JSON if changed
+        id: commit_data
         run: |
           if ! git diff --quiet public/data/; then
             git config user.name "github-actions[bot]"
@@ -38,6 +39,14 @@ jobs:
             git add public/data/
             git commit -m "chore(data): update pricing & plan data"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "No data changes detected."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Trigger Cloudflare Pages Deploy Hook (optional)
+        if: steps.commit_data.outputs.changed == 'true' && env.CF_DEPLOY_HOOK_URL != ''
+        env:
+          CF_DEPLOY_HOOK_URL: ${{ secrets.CF_DEPLOY_HOOK_URL }}
+        run: curl -fsS -X POST "$CF_DEPLOY_HOOK_URL"

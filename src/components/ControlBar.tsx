@@ -1,5 +1,12 @@
 import { useRef, useState } from 'react';
 import { ChevronDown, RotateCcw, SlidersHorizontal } from 'lucide-react';
+import {
+  CACHE_RATE_RANGE,
+  CUTLINE_MAX_PERCENT,
+  CUTLINE_MIN_PERCENT,
+  INPUT_TOKENS_RANGE,
+  OUTPUT_TOKENS_RANGE,
+} from '../lib/constants.ts';
 import type {
   CompareMetric,
   Lang,
@@ -172,8 +179,8 @@ export function ControlBar({
           <span className="font-medium text-[var(--text-muted)]">{t.cutlineLabel}</span>
           <input
             type="range"
-            min={75}
-            max={98}
+            min={CUTLINE_MIN_PERCENT}
+            max={CUTLINE_MAX_PERCENT}
             step={1}
             value={Math.round(cutlineRatio * 100)}
             onChange={(e) => onCutlineRatioChange(Number(e.target.value) / 100)}
@@ -254,9 +261,9 @@ export function ControlBar({
                 </div>
                 <input
                   type="range"
-                  min={500}
-                  max={50000}
-                  step={500}
+                  min={INPUT_TOKENS_RANGE.min}
+                  max={INPUT_TOKENS_RANGE.max}
+                  step={INPUT_TOKENS_RANGE.step}
                   value={task.inputTokens}
                   onChange={(e) => onTaskChange({ ...task, inputTokens: Number(e.target.value) })}
                   className="w-full cursor-pointer"
@@ -272,9 +279,9 @@ export function ControlBar({
                 </div>
                 <input
                   type="range"
-                  min={0}
-                  max={95}
-                  step={5}
+                  min={CACHE_RATE_RANGE.min}
+                  max={CACHE_RATE_RANGE.max}
+                  step={CACHE_RATE_RANGE.step}
                   value={Math.round(task.cacheHitRate * 100)}
                   onChange={(e) =>
                     onTaskChange({ ...task, cacheHitRate: Number(e.target.value) / 100 })
@@ -292,9 +299,9 @@ export function ControlBar({
                 </div>
                 <input
                   type="range"
-                  min={200}
-                  max={20000}
-                  step={200}
+                  min={OUTPUT_TOKENS_RANGE.min}
+                  max={OUTPUT_TOKENS_RANGE.max}
+                  step={OUTPUT_TOKENS_RANGE.step}
                   value={task.outputTokens}
                   onChange={(e) => onTaskChange({ ...task, outputTokens: Number(e.target.value) })}
                   className="w-full cursor-pointer"

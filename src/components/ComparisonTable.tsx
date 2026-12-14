@@ -80,7 +80,7 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                             className="h-2.5 w-2.5 shrink-0 rounded-full"
                             style={{
                               backgroundColor:
-                                row.providerId === 'xai'
+                                row.providerColor.toLowerCase() === '#111827'
                                   ? 'light-dark(#111827, #E2E8F0)'
                                   : row.providerColor,
                             }}

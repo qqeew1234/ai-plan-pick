@@ -6,6 +6,7 @@ import {
   type PlanModelEntry,
   type PlansLatest,
   type PriceOrigin,
+  type TierBucket,
 } from '../../src/lib/types.ts';
 
 export interface FetchResult {
@@ -114,6 +115,78 @@ export function extractLitellmPrices(
   }
 
   return result;
+}
+
+function readNumericPrice(val: unknown): number {
+  if (typeof val === 'number') return val;
+  if (val && typeof val === 'object' && 'base' in val) {
+    return Number((val as { base: unknown }).base);
+  }
+  return NaN;
+}
+
+export function extractGenaiPrices(
+  rawProviders: unknown,
+  requiredKeys: string[]
+): Record<string, ExtractedPrice> {
+  const result: Record<string, ExtractedPrice> = {};
+  if (!Array.isArray(rawProviders)) return result;
+
+  // Build map of bare model id -> prices object
+  const byModelId = new Map<string, Record<string, unknown>>();
+  for (const prov of rawProviders) {
+    if (!prov || typeof prov !== 'object') continue;
+    const models = (prov as { models?: unknown }).models;
+    if (!Array.isArray(models)) continue;
+    for (const m of models) {
+      if (!m || typeof m !== 'object') continue;
+      const rec = m as { id?: unknown; prices?: unknown };
+      if (typeof rec.id === 'string' && rec.prices && typeof rec.prices === 'object') {
+        byModelId.set(rec.id.toLowerCase(), rec.prices as Record<string, unknown>);
+      }
+    }
+  }
+
+  for (const key of requiredKeys) {
+    const bare = key.includes('/') ? key.slice(key.indexOf('/') + 1) : key;
+    const prices = byModelId.get(key.toLowerCase()) ?? byModelId.get(bare.toLowerCase());
+    if (!prices) continue;
+
+    const inputPer1M = roundTo(readNumericPrice(prices.input_mtok), 6);
+    const outputPer1M = roundTo(readNumericPrice(prices.output_mtok), 6);
+    if (
+      !Number.isFinite(inputPer1M) ||
+      !Number.isFinite(outputPer1M) ||
+      inputPer1M <= 0 ||
+      inputPer1M >= 500 ||
+      outputPer1M <= 0 ||
+      outputPer1M >= 1000
+    ) {
+      continue;
+    }
+
+    const rawCache = readNumericPrice(prices.cache_read_mtok);
+    const cachedInputPer1M =
+      Number.isFinite(rawCache) && rawCache >= 0 && rawCache < 500
+        ? roundTo(rawCache, 6)
+        : roundTo(inputPer1M * 0.5, 6);
+
+    result[key] = {
+      inputPer1M,
+      cachedInputPer1M,
+      outputPer1M,
+      priceOrigin: 'genai-prices',
+    };
+  }
+
+  return result;
+}
+
+function deriveTierBucket(priceUsd: number): TierBucket {
+  if (priceUsd >= 19.99 && priceUsd <= 30) return '20';
+  if (priceUsd >= 90 && priceUsd <= 120) return '100';
+  if (priceUsd >= 190 && priceUsd <= 300) return '200';
+  return 'other';
 }
 
 function splitMarkdownRow(line: string): string[] {
@@ -294,6 +367,7 @@ function roundTo(val: number, decimals: number): number {
 export interface MergePlanDataInput {
   overrides: OverridesFile;
   litellmPrices: Record<string, ExtractedPrice>;
+  genaiPrices?: Record<string, ExtractedPrice>;
   parsedRows: ParsedPlanRow[];
   previousPlans: PlansLatest | null;
   nowIso: string;
@@ -305,6 +379,7 @@ export function mergePlanData(input: MergePlanDataInput): PlansLatest {
   const {
     overrides,
     litellmPrices,
+    genaiPrices = {},
     parsedRows,
     previousPlans,
     nowIso,
@@ -350,7 +425,7 @@ export function mergePlanData(input: MergePlanDataInput): PlansLatest {
       let outputPer1M: number;
       let priceOrigin: PriceOrigin;
 
-      const livePrice = litellmPrices[mCfg.priceKey];
+      const livePrice = litellmPrices[mCfg.priceKey] ?? genaiPrices[mCfg.priceKey];
       if (livePrice) {
         inputPer1M = livePrice.inputPer1M;
         cachedInputPer1M = livePrice.cachedInputPer1M;
@@ -437,7 +512,7 @@ export function mergePlanData(input: MergePlanDataInput): PlansLatest {
       providerColor,
       name: planCfg.name,
       priceUsd: planCfg.priceUsd,
-      tierBucket: planCfg.tierBucket,
+      tierBucket: planCfg.tierBucket ?? deriveTierBucket(planCfg.priceUsd),
       models: resolvedModels,
     });
   }
@@ -476,7 +551,7 @@ export function mergePlanData(input: MergePlanDataInput): PlansLatest {
       providerColor,
       name: planCfg.name,
       priceUsd: planCfg.priceUsd,
-      tierBucket: planCfg.tierBucket,
+      tierBucket: planCfg.tierBucket ?? deriveTierBucket(planCfg.priceUsd),
       models: scaledModels,
     });
   }

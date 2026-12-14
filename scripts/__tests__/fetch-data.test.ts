@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
+  extractGenaiPrices,
   extractLitellmPrices,
   mergePlanData,
   parseAwesomeCodingPlanMarkdown,
@@ -292,5 +293,50 @@ describe('fetch-data parsers & fallback safety', () => {
     // 47.6 * 0.7 = 33.32
     expect(sonnet?.multiplier).toBe(33.32);
     expect(sonnet?.multiplierOrigin).toBe('scaled');
+  });
+
+  it('falls back to live pydantic/genai-prices and derives tierBucket automatically when omitted', () => {
+    const genaiPrices = extractGenaiPrices(
+      [
+        {
+          id: 'anthropic',
+          models: [
+            {
+              id: 'claude-opus-5-5',
+              prices: { input_mtok: { base: 4 }, cache_read_mtok: 0.2, output_mtok: 20 },
+            },
+          ],
+        },
+      ],
+      ['claude-opus-5-5']
+    );
+
+    expect(genaiPrices['claude-opus-5-5']?.priceOrigin).toBe('genai-prices');
+    expect(genaiPrices['claude-opus-5-5']?.inputPer1M).toBe(4);
+    expect(genaiPrices['claude-opus-5-5']?.outputPer1M).toBe(20);
+
+    const overridesNoBucket: OverridesFile = {
+      providers: SAMPLE_OVERRIDES.providers,
+      plans: [
+        {
+          ...SAMPLE_OVERRIDES.plans[0],
+          tierBucket: undefined,
+        },
+      ],
+    };
+
+    const merged = mergePlanData({
+      overrides: overridesNoBucket,
+      litellmPrices: {},
+      genaiPrices,
+      parsedRows: [],
+      previousPlans: null,
+      nowIso: '2026-12-14T03:00:00.000Z',
+      pricesFetchOk: true,
+      multipliersFetchOk: false,
+    });
+
+    expect(merged.plans[0].tierBucket).toBe('20');
+    expect(merged.plans[0].models[0].priceOrigin).toBe('genai-prices');
   });
 });

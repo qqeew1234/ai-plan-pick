@@ -5,7 +5,12 @@ export type ViewTab = '20' | '100' | '200' | 'best-tier';
 export type SelectionMode = 'sota' | 'balanced';
 export type CompareMetric = 'tasks' | 'api-value';
 export type MultiplierOrigin = 'override' | 'community' | 'scaled' | 'fallback';
-export type PriceOrigin = 'litellm' | 'litellm-estimated-cache' | 'fallback' | 'override';
+export type PriceOrigin =
+  | 'litellm'
+  | 'litellm-estimated-cache'
+  | 'genai-prices'
+  | 'fallback'
+  | 'override';
 export type Lang = 'en' | 'ko';
 
 export interface LocalizedText {
@@ -63,7 +68,7 @@ export interface OverridePlanConfig {
   providerId: string;
   name: string;
   priceUsd: number;
-  tierBucket: TierBucket;
+  tierBucket?: TierBucket;
   tierRatioFrom: { planId: string; ratio: number } | null;
   models: OverrideModelConfig[];
 }
@@ -75,7 +80,13 @@ export interface OverridesFile {
 
 export const TierBucketSchema = z.enum(['20', '100', '200', 'other']);
 export const MultiplierOriginSchema = z.enum(['override', 'community', 'scaled', 'fallback']);
-export const PriceOriginSchema = z.enum(['litellm', 'litellm-estimated-cache', 'fallback', 'override']);
+export const PriceOriginSchema = z.enum([
+  'litellm',
+  'litellm-estimated-cache',
+  'genai-prices',
+  'fallback',
+  'override',
+]);
 
 export const PlanModelEntrySchema = z.object({
   id: z.string().min(1),

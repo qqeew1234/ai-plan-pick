@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import presetsData from '../data/task-presets.json';
 import bundledPlans from '../public/data/plans-latest.json';
 import { computeComparisonRows } from './lib/calculator.ts';
+import { DEFAULT_CUTLINE_RATIO } from './lib/constants.ts';
 import { TRANSLATIONS } from './lib/i18n.ts';
 import {
   PlansLatestSchema,
@@ -40,7 +41,7 @@ export default function App() {
   const [tab, setTab] = useState<ViewTab>('20');
   const [mode, setMode] = useState<SelectionMode>('balanced');
   const [metric, setMetric] = useState<CompareMetric>('tasks');
-  const [cutlineRatio, setCutlineRatio] = useState<number>(0.9);
+  const [cutlineRatio, setCutlineRatio] = useState<number>(DEFAULT_CUTLINE_RATIO);
   const [activePresetId, setActivePresetId] = useState<string>(PRESETS[0].id);
   const [task, setTask] = useState<TaskConfig>({
     inputTokens: PRESETS[0].inputTokens,
@@ -59,20 +60,23 @@ export default function App() {
     }
   }, [lang]);
 
-  // Fetch latest static JSON on mount (only apply if strictly newer than bundled snapshot)
+  // Always revalidate latest static JSON via HTTP ETag (never serve stale browser cache)
   useEffect(() => {
     let cancelled = false;
-    fetch(`/data/plans-latest.json?v=${encodeURIComponent(INITIAL_PLANS.updatedAt)}`)
+    fetch('/data/plans-latest.json', { cache: 'no-cache' })
       .then((res) => (res.ok ? res.json() : null))
       .then((json) => {
         if (cancelled || !json) return;
         const parsed = PlansLatestSchema.safeParse(json);
-        if (parsed.success && parsed.data.updatedAt > INITIAL_PLANS.updatedAt) {
+        if (
+          parsed.success &&
+          Date.parse(parsed.data.updatedAt) >= Date.parse(INITIAL_PLANS.updatedAt)
+        ) {
           setData(parsed.data);
         }
       })
       .catch(() => {
-        // Silently keep bundled snapshot
+        // Silently keep bundled snapshot when offline
       });
     return () => {
       cancelled = true;
@@ -168,7 +172,7 @@ export default function App() {
         <AdSlot slotId="above-footer" label={t.adPlaceholder} />
       </main>
 
-      <Footer t={t} />
+      <Footer t={t} sources={data.sources} />
     </div>
   );
 }
