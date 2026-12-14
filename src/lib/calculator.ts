@@ -257,28 +257,35 @@ export function computeComparisonRows(
   };
 
   selectedRows.sort((a, b) => {
+    // Plans passing the cutline always rank above below-cutline plans
+    if (a.selected.belowCutline !== b.selected.belowCutline) {
+      return a.selected.belowCutline ? 1 : -1;
+    }
     const metricA = getRankMetric(a);
     const metricB = getRankMetric(b);
     if (metricB !== metricA) return metricB - metricA;
     return b.selected.model.score - a.selected.model.score;
   });
 
-  const maxMetric = selectedRows.length > 0 ? getRankMetric(selectedRows[0]) : 0;
+  const firstPassing = selectedRows.find((r) => !r.selected.belowCutline);
+  const referenceRow = firstPassing ?? selectedRows[0];
+  const maxMetric = referenceRow ? getRankMetric(referenceRow) : 0;
   const cutlineScore = Math.round(globalMaxScore * cutlineRatio * 10) / 10;
 
   return selectedRows.map((entry, index) => {
     const value = getRankMetric(entry);
+    const isPassingWinner = index === 0 && !entry.selected.belowCutline && maxMetric > 0;
 
     const relativePercent =
       maxMetric > 0
-        ? index === 0
+        ? isPassingWinner
           ? 100
           : Math.round((value / maxMetric) * 100)
         : 0;
 
     return {
       rank: index + 1,
-      isWinner: index === 0 && maxMetric > 0,
+      isWinner: isPassingWinner,
       planId: entry.plan.id,
       providerId: entry.plan.providerId,
       providerName: entry.plan.providerName,

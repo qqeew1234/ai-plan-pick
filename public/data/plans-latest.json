@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T13:15:18.510Z",
+  "updatedAt": "2026-12-14T13:29:34.985Z",
   "dataHealth": {
     "pricesStatus": "ok",
     "multipliersStatus": "ok",
@@ -39,7 +39,7 @@
         {
           "id": "gpt-6.3-astra",
           "displayName": "GPT-6.3 Astra",
-          "score": 97,
+          "score": 64,
           "inputPer1M": 8,
           "cachedInputPer1M": 0.4,
           "outputPer1M": 40,
@@ -51,7 +51,7 @@
         {
           "id": "gpt-6.2-sol",
           "displayName": "GPT-6.2 Sol",
-          "score": 91.5,
+          "score": 57.3,
           "inputPer1M": 2,
           "cachedInputPer1M": 0.1,
           "outputPer1M": 10,
@@ -63,7 +63,7 @@
         {
           "id": "gpt-6.1-terra",
           "displayName": "GPT-6.1 Terra",
-          "score": 88.5,
+          "score": 51.3,
           "inputPer1M": 1,
           "cachedInputPer1M": 0.05,
           "outputPer1M": 5,
@@ -86,7 +86,7 @@
         {
           "id": "gpt-6.3-astra",
           "displayName": "GPT-6.3 Astra",
-          "score": 97,
+          "score": 64,
           "inputPer1M": 8,
           "cachedInputPer1M": 0.4,
           "outputPer1M": 40,
@@ -98,7 +98,7 @@
         {
           "id": "gpt-6.2-sol",
           "displayName": "GPT-6.2 Sol",
-          "score": 91.5,
+          "score": 57.3,
           "inputPer1M": 2,
           "cachedInputPer1M": 0.1,
           "outputPer1M": 10,
@@ -110,7 +110,7 @@
         {
           "id": "gpt-6.1-terra",
           "displayName": "GPT-6.1 Terra",
-          "score": 88.5,
+          "score": 51.3,
           "inputPer1M": 1,
           "cachedInputPer1M": 0.05,
           "outputPer1M": 5,
@@ -133,7 +133,7 @@
         {
           "id": "gpt-6.3-astra",
           "displayName": "GPT-6.3 Astra",
-          "score": 97,
+          "score": 64,
           "inputPer1M": 8,
           "cachedInputPer1M": 0.4,
           "outputPer1M": 40,
@@ -145,7 +145,7 @@
         {
           "id": "gpt-6.2-sol",
           "displayName": "GPT-6.2 Sol",
-          "score": 91.5,
+          "score": 57.3,
           "inputPer1M": 2,
           "cachedInputPer1M": 0.1,
           "outputPer1M": 10,
@@ -157,7 +157,7 @@
         {
           "id": "gpt-6.1-terra",
           "displayName": "GPT-6.1 Terra",
-          "score": 88.5,
+          "score": 51.3,
           "inputPer1M": 1,
           "cachedInputPer1M": 0.05,
           "outputPer1M": 5,
@@ -180,7 +180,7 @@
         {
           "id": "claude-opus-5-5",
           "displayName": "Claude Opus 5.5",
-          "score": 96,
+          "score": 59,
           "inputPer1M": 4,
           "cachedInputPer1M": 0.2,
           "outputPer1M": 20,
@@ -192,7 +192,7 @@
         {
           "id": "claude-sonnet-5-5",
           "displayName": "Claude Sonnet 5.5",
-          "score": 91,
+          "score": 55.5,
           "inputPer1M": 2,
           "cachedInputPer1M": 0.1,
           "outputPer1M": 10,
@@ -215,7 +215,7 @@
         {
           "id": "claude-opus-5-5",
           "displayName": "Claude Opus 5.5",
-          "score": 96,
+          "score": 59,
           "inputPer1M": 4,
           "cachedInputPer1M": 0.2,
           "outputPer1M": 20,
@@ -227,7 +227,7 @@
         {
           "id": "claude-sonnet-5-5",
           "displayName": "Claude Sonnet 5.5",
-          "score": 91,
+          "score": 55.5,
           "inputPer1M": 2,
           "cachedInputPer1M": 0.1,
           "outputPer1M": 10,
@@ -250,7 +250,7 @@
         {
           "id": "claude-opus-5-5",
           "displayName": "Claude Opus 5.5",
-          "score": 96,
+          "score": 59,
           "inputPer1M": 4,
           "cachedInputPer1M": 0.2,
           "outputPer1M": 20,
@@ -262,7 +262,7 @@
         {
           "id": "claude-sonnet-5-5",
           "displayName": "Claude Sonnet 5.5",
-          "score": 91,
+          "score": 55.5,
           "inputPer1M": 2,
           "cachedInputPer1M": 0.1,
           "outputPer1M": 10,
@@ -285,7 +285,7 @@
         {
           "id": "gemini-4-carbon",
           "displayName": "Gemini 4 Carbon",
-          "score": 95,
+          "score": 60,
           "inputPer1M": 4,
           "cachedInputPer1M": 0.2,
           "outputPer1M": 20,
@@ -297,7 +297,7 @@
         {
           "id": "gemini-4-neon",
           "displayName": "Gemini 4 Neon",
-          "score": 90.5,
+          "score": 62,
           "inputPer1M": 3,
           "cachedInputPer1M": 0.15,
           "outputPer1M": 15,
@@ -309,7 +309,7 @@
         {
           "id": "gemini-4-hydrogen",
           "displayName": "Gemini 4 Hydrogen",
-          "score": 84,
+          "score": 54.1,
           "inputPer1M": 1.5,
           "cachedInputPer1M": 0.075,
           "outputPer1M": 7.5,
@@ -332,7 +332,7 @@
         {
           "id": "gemini-4-carbon",
           "displayName": "Gemini 4 Carbon",
-          "score": 95,
+          "score": 60,
           "inputPer1M": 4,
           "cachedInputPer1M": 0.2,
           "outputPer1M": 20,
@@ -344,7 +344,7 @@
         {
           "id": "gemini-4-neon",
           "displayName": "Gemini 4 Neon",
-          "score": 90.5,
+          "score": 62,
           "inputPer1M": 3,
           "cachedInputPer1M": 0.15,
           "outputPer1M": 15,
@@ -356,7 +356,7 @@
         {
           "id": "gemini-4-hydrogen",
           "displayName": "Gemini 4 Hydrogen",
-          "score": 84,
+          "score": 54.1,
           "inputPer1M": 1.5,
           "cachedInputPer1M": 0.075,
           "outputPer1M": 7.5,
@@ -379,7 +379,7 @@
         {
           "id": "gemini-4-carbon",
           "displayName": "Gemini 4 Carbon",
-          "score": 95,
+          "score": 60,
           "inputPer1M": 4,
           "cachedInputPer1M": 0.2,
           "outputPer1M": 20,
@@ -391,7 +391,7 @@
         {
           "id": "gemini-4-neon",
           "displayName": "Gemini 4 Neon",
-          "score": 90.5,
+          "score": 62,
           "inputPer1M": 3,
           "cachedInputPer1M": 0.15,
           "outputPer1M": 15,
@@ -403,7 +403,7 @@
         {
           "id": "gemini-4-hydrogen",
           "displayName": "Gemini 4 Hydrogen",
-          "score": 84,
+          "score": 54.1,
           "inputPer1M": 1.5,
           "cachedInputPer1M": 0.075,
           "outputPer1M": 7.5,
@@ -426,7 +426,7 @@
         {
           "id": "grok-4.7",
           "displayName": "Grok 4.7",
-          "score": 91.5,
+          "score": 46.4,
           "inputPer1M": 2,
           "cachedInputPer1M": 0.5,
           "outputPer1M": 6,
@@ -449,7 +449,7 @@
         {
           "id": "grok-4.7",
           "displayName": "Grok 4.7",
-          "score": 91.5,
+          "score": 46.4,
           "inputPer1M": 2,
           "cachedInputPer1M": 0.5,
           "outputPer1M": 6,

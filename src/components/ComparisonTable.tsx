@@ -179,10 +179,13 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                           <div
                             className="capacity-bar-fill"
                             style={{
-                              width: `${Math.max(row.relativePercent, 2)}%`,
+                              width: `${Math.min(100, Math.max(row.relativePercent, 2))}%`,
                               backgroundColor: row.isWinner
                                 ? 'var(--accent-winner)'
-                                : 'var(--bar-default)',
+                                : row.belowCutline
+                                  ? 'var(--text-muted)'
+                                  : 'var(--bar-default)',
+                              opacity: row.belowCutline ? 0.45 : 1,
                             }}
                           />
                         </div>

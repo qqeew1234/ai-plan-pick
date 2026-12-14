@@ -336,4 +336,87 @@ describe('calculator.ts', () => {
     const googleBalanced = apiValueBalanced.find((r) => r.planId === 'google-20');
     expect(googleBalanced?.model.id).toBe('neon');
   });
+
+  it('ranks passing plans above below-cutline plans and eliminates Carbon when dominated by Neon', () => {
+    const plans: PlanEntry[] = [
+      {
+        id: 'google-20',
+        providerId: 'google',
+        providerName: 'Google',
+        providerColor: '#4285F4',
+        name: 'Google AI Pro',
+        priceUsd: 19.99,
+        tierBucket: '20',
+        models: [
+          {
+            id: 'gemini-4-carbon',
+            displayName: 'Gemini 4 Carbon',
+            score: 60.0,
+            inputPer1M: 4,
+            cachedInputPer1M: 0.2,
+            outputPer1M: 20,
+            multiplier: 15.49,
+            multiplierOrigin: 'community',
+            priceOrigin: 'litellm',
+            lastVerifiedAt: '2026-12-14',
+          },
+          {
+            id: 'gemini-4-neon',
+            displayName: 'Gemini 4 Neon',
+            score: 62.0,
+            inputPer1M: 3,
+            cachedInputPer1M: 0.15,
+            outputPer1M: 15,
+            multiplier: 20.72,
+            multiplierOrigin: 'community',
+            priceOrigin: 'litellm',
+            lastVerifiedAt: '2026-12-14',
+          },
+        ],
+      },
+      {
+        id: 'xai-30',
+        providerId: 'xai',
+        providerName: 'xAI',
+        providerColor: '#111827',
+        name: 'X Premium+',
+        priceUsd: 30,
+        tierBucket: '20',
+        models: [
+          {
+            id: 'grok-4.7',
+            displayName: 'Grok 4.7',
+            score: 46.4,
+            inputPer1M: 2,
+            cachedInputPer1M: 0.5,
+            outputPer1M: 6,
+            multiplier: 30.8,
+            multiplierOrigin: 'community',
+            priceOrigin: 'litellm',
+            lastVerifiedAt: '2026-12-14',
+          },
+        ],
+      },
+    ];
+
+    const rows = computeComparisonRows(plans, {
+      tab: '20',
+      mode: 'balanced',
+      metric: 'tasks',
+      task: { inputTokens: 15000, cacheHitRate: 0.7, outputTokens: 2000 },
+      cutlineRatio: 0.9,
+    });
+
+    // Google AI Pro passes 90% cutline (55.8) with Neon (62.0) and dominates Carbon (60.0)
+    expect(rows[0].planId).toBe('google-20');
+    expect(rows[0].model.id).toBe('gemini-4-neon');
+    expect(rows[0].isWinner).toBe(true);
+    expect(rows[0].relativePercent).toBe(100);
+    expect(rows[0].paretoModels.map((m) => m.id)).toEqual(['gemini-4-neon']);
+
+    // xAI Grok 4.7 (46.4 < 55.8) is below cutline so it ranks below Google and cannot win #1
+    expect(rows[1].planId).toBe('xai-30');
+    expect(rows[1].belowCutline).toBe(true);
+    expect(rows[1].isWinner).toBe(false);
+  });
 });
