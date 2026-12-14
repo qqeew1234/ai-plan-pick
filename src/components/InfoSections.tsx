@@ -30,7 +30,7 @@ export function InfoSections({
   return (
     <div className="space-y-8">
       {/* Compact Calculation Summary Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs text-[var(--text-muted)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 text-[13px] text-[var(--text-muted)]">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span className="font-semibold text-[var(--text-primary)]">{t.summaryPrefix}</span>
           <span className="tabular-nums">
@@ -65,7 +65,7 @@ export function InfoSections({
       {/* Methodology Section */}
       <section
         aria-labelledby="methodology-heading"
-        className="space-y-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6"
+        className="space-y-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6"
       >
         <h2 id="methodology-heading" className="text-lg font-bold text-[var(--text-primary)]">
           {t.methodologyTitle}
@@ -74,12 +74,12 @@ export function InfoSections({
           {t.methodologyIntro}
         </p>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-lg bg-[var(--bg-subtle)] p-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="min-w-0 rounded-lg bg-[var(--bg-subtle)] p-4">
             <h3 className="text-sm font-semibold text-[var(--text-primary)]">
               {t.methodologyFormulaTitle}
             </h3>
-            <pre className="mt-2 overflow-x-auto text-xs leading-relaxed text-[var(--text-primary)]">
+            <pre className="font-mono-code mt-2 overflow-x-auto text-[13px] leading-relaxed text-[var(--text-primary)]">
 {`taskCost = (uncachedIn × priceIn
           + cachedIn   × priceCached
           + output     × priceOut) / 1,000,000
@@ -88,7 +88,7 @@ monthlyTasks = (planPrice × multiplier) / taskCost`}
             </pre>
           </div>
 
-          <div className="rounded-lg bg-[var(--bg-subtle)] p-4">
+          <div className="min-w-0 rounded-lg bg-[var(--bg-subtle)] p-4">
             <h3 className="text-sm font-semibold text-[var(--text-primary)]">
               {t.methodologyParetoTitle}
             </h3>
@@ -102,7 +102,7 @@ monthlyTasks = (planPrice × multiplier) / taskCost`}
           <h3 className="mb-2 text-sm font-semibold text-[var(--text-primary)]">
             {t.methodologyPresetsTitle}
           </h3>
-          <div className="grid gap-2.5 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
             {presets.map((p) => (
               <div
                 key={p.id}
@@ -123,7 +123,7 @@ monthlyTasks = (planPrice × multiplier) / taskCost`}
       {/* Data Sources & Open Licenses */}
       <section
         aria-labelledby="sources-heading"
-        className="space-y-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6"
+        className="space-y-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6"
       >
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="sources-heading" className="text-lg font-bold text-[var(--text-primary)]">
@@ -173,7 +173,7 @@ monthlyTasks = (planPrice × multiplier) / taskCost`}
       {/* FAQ Section */}
       <section
         aria-labelledby="faq-heading"
-        className="space-y-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6"
+        className="space-y-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6"
       >
         <h2 id="faq-heading" className="text-lg font-bold text-[var(--text-primary)]">
           {t.faqTitle}

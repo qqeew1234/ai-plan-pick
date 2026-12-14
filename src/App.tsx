@@ -131,7 +131,7 @@ export default function App() {
 
       <Header lang={lang} onLangChange={setLang} t={t} />
 
-      <main className="mx-auto w-full max-w-5xl flex-1 space-y-6 px-4 py-6 sm:px-6">
+      <main className="mx-auto w-full max-w-[72rem] flex-1 space-y-6 px-4 py-6 sm:px-6">
         <ControlBar
           lang={lang}
           t={t}

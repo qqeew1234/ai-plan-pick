@@ -106,20 +106,12 @@ export function ControlBar({
 
         <div className="flex flex-wrap items-center gap-2">
           {/* Metric Toggle: Monthly Tasks vs API Value / $1 */}
-          <div
-            className="inline-flex rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-1"
-            role="group"
-            aria-label={t.metricLabel}
-          >
+          <div className="seg-group" role="group" aria-label={t.metricLabel}>
             <button
               type="button"
               onClick={() => onMetricChange('tasks')}
               aria-pressed={metric === 'tasks'}
-              className={`rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                metric === 'tasks'
-                  ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
-                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-              }`}
+              className="seg-btn"
             >
               {t.metricTasks}
             </button>
@@ -127,32 +119,20 @@ export function ControlBar({
               type="button"
               onClick={() => onMetricChange('api-value')}
               aria-pressed={metric === 'api-value'}
-              className={`rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                metric === 'api-value'
-                  ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
-                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-              }`}
+              className="seg-btn"
             >
               {t.metricApiValue}
             </button>
           </div>
 
           {/* Selection Mode Toggle: Balanced (default) vs SOTA (Pareto top) */}
-          <div
-            className="inline-flex rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-1"
-            role="group"
-            aria-label={t.modeLabel}
-          >
+          <div className="seg-group" role="group" aria-label={t.modeLabel}>
             <button
               type="button"
               onClick={() => onModeChange('balanced')}
               aria-pressed={mode === 'balanced'}
               title={t.modeBalancedHint}
-              className={`rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                mode === 'balanced'
-                  ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
-                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-              }`}
+              className="seg-btn"
             >
               {t.modeBalanced}
             </button>
@@ -161,11 +141,7 @@ export function ControlBar({
               onClick={() => onModeChange('sota')}
               aria-pressed={mode === 'sota'}
               title={t.modeSotaHint}
-              className={`rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                mode === 'sota'
-                  ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
-                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-              }`}
+              className="seg-btn"
             >
               {t.modeSota}
             </button>
@@ -175,7 +151,7 @@ export function ControlBar({
 
       {/* Inline Cutline Slider when Balanced mode is active */}
       {mode === 'balanced' && (
-        <div className="flex flex-wrap items-center gap-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs">
+        <div className="flex flex-wrap items-center gap-3 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-[13px]">
           <span className="font-medium text-[var(--text-muted)]">{t.cutlineLabel}</span>
           <input
             type="range"
@@ -212,7 +188,7 @@ export function ControlBar({
                     onClick={() => onPresetSelect(preset)}
                     aria-pressed={active}
                     title={preset.description[lang]}
-                    className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                    className={`inline-flex min-h-9 items-center rounded-full border px-3.5 py-1.5 text-[13px] font-semibold transition-colors cursor-pointer ${
                       active
                         ? 'border-[var(--accent-winner)] bg-[var(--accent-winner-bg)] text-[var(--text-primary)]'
                         : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
@@ -239,7 +215,7 @@ export function ControlBar({
                 type="button"
                 onClick={() => setSlidersOpen((o) => !o)}
                 aria-expanded={slidersOpen}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-[13px] font-semibold text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
               >
                 <SlidersHorizontal className="h-3.5 w-3.5" />
                 <span>{t.customizeTokens}</span>
@@ -251,7 +227,7 @@ export function ControlBar({
           </div>
 
           {slidersOpen && (
-            <div className="grid gap-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:grid-cols-3">
+            <div className="grid gap-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:grid-cols-3">
               <label className="block space-y-1.5">
                 <div className="flex items-center justify-between text-xs font-medium">
                   <span className="text-[var(--text-muted)]">{t.inputTokens}</span>

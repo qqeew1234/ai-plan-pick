@@ -32,7 +32,7 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
 
   if (rows.length === 0) {
     return (
-      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 text-center text-sm text-[var(--text-muted)]">
+      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 text-center text-sm text-[var(--text-muted)]">
         {t.emptyState}
       </div>
     );
@@ -93,8 +93,11 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                               </span>
                               {row.isWinner && (
                                 <span
-                                  className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold text-white"
-                                  style={{ backgroundColor: 'var(--accent-winner)' }}
+                                  className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold"
+                                  style={{
+                                    backgroundColor: 'var(--accent-winner)',
+                                    color: 'var(--accent-winner-on)',
+                                  }}
                                 >
                                   <Trophy className="h-3 w-3" aria-hidden="true" />
                                   {t.winnerBadge}
@@ -168,7 +171,7 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                     <td data-label={t.colRelative} className="bar-cell">
                       <div className="flex items-center gap-3">
                         <div
-                          className="h-3 min-w-[80px] flex-1 overflow-hidden rounded-full"
+                          className="h-3 min-w-[96px] flex-1 overflow-hidden rounded-full"
                           style={{ backgroundColor: 'var(--bar-track)' }}
                           role="progressbar"
                           aria-valuenow={row.belowCutline ? 0 : row.relativePercent}
@@ -212,7 +215,7 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                     >
                       {metric === 'api-value' ? (
                         <div className="text-right">
-                          <div className="tabular-nums text-sm font-bold text-[var(--text-primary)]">
+                          <div className="tabular-nums text-[15px] font-bold text-[var(--text-primary)]">
                             ×{row.model.multiplier.toFixed(1)}
                           </div>
                           <div className="tabular-nums text-xs text-[var(--text-muted)]">
@@ -221,7 +224,7 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                         </div>
                       ) : (
                         <div className="text-right">
-                          <div className="tabular-nums text-sm font-semibold text-[var(--text-primary)]">
+                          <div className="tabular-nums text-[15px] font-bold text-[var(--text-primary)]">
                             {t.approxTasks(row.displayMonthlyTasks.toLocaleString())}
                           </div>
                           <div className="tabular-nums text-xs text-[var(--text-muted)]">
@@ -263,8 +266,11 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                                   </span>
                                   {selected && (
                                     <span
-                                      className="rounded px-1.5 py-0.5 text-[10px] font-semibold text-white"
-                                      style={{ backgroundColor: 'var(--accent-winner)' }}
+                                      className="rounded px-1.5 py-0.5 text-[10px] font-semibold"
+                                      style={{
+                                        backgroundColor: 'var(--accent-winner)',
+                                        color: 'var(--accent-winner-on)',
+                                      }}
                                     >
                                       {t.selectedBadge}
                                     </span>

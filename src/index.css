@@ -1,23 +1,31 @@
 @import "tailwindcss";
 
+/* Signal Ledger design tokens (Stitch redesign, .stitch/DESIGN.md).
+   Single accent (Signal Green) is reserved for the winner, active states and
+   focus rings; non-winner capacity bars use neutral graphite. */
 :root {
   color-scheme: light dark;
 
-  --bg-page: light-dark(#F8FAFC, #0F1419);
-  --bg-surface: light-dark(#FFFFFF, #161D26);
-  --bg-subtle: light-dark(#F1F5F9, #1E293B);
-  --border-subtle: light-dark(#E2E8F0, #263140);
-  --text-primary: light-dark(#0F172A, #F1F5F9);
-  --text-muted: light-dark(#475569, #94A3B8);
-  --accent-winner: light-dark(#059669, #10B981);
-  --accent-winner-bg: light-dark(#ECFDF5, rgba(16, 185, 129, 0.12));
-  --accent-winner-border: light-dark(#A7F3D0, rgba(16, 185, 129, 0.35));
-  --bar-default: light-dark(#3B82F6, #60A5FA);
-  --bar-track: light-dark(#E2E8F0, #263140);
-  --badge-bg: light-dark(#F1F5F9, #243040);
-  --badge-text: light-dark(#334155, #CBD5E1);
-  --warn-bg: light-dark(#FEF3C7, rgba(245, 158, 11, 0.16));
-  --warn-text: light-dark(#92400E, #FBBF24);
+  --bg-page: light-dark(#F5F4EF, #101216);
+  --bg-surface: light-dark(#FFFFFF, #1A1D23);
+  --bg-subtle: light-dark(#ECEAE2, #22262E);
+  --bg-whisper-low: light-dark(#F0EEE6, #1E2229);
+  --border-subtle: light-dark(#D9D7CC, #30353F);
+  --border-variant: light-dark(#C9C7B8, #3D4350);
+  --text-primary: light-dark(#17191D, #F1F2EC);
+  --text-muted: light-dark(#59606A, #9AA3AD);
+  --accent-winner: light-dark(#0E7C66, #35C49C);
+  --accent-winner-on: light-dark(#FFFFFF, #0B2922);
+  --accent-winner-bg: light-dark(#E1F1E9, rgba(53, 196, 156, 0.14));
+  --accent-winner-border: light-dark(#9FD4C1, rgba(53, 196, 156, 0.42));
+  --bar-default: light-dark(#454B54, #A7B0BC);
+  --bar-graphite: light-dark(#454B54, #A7B0BC);
+  --bar-track: light-dark(#ECEAE2, #22262E);
+  --badge-bg: light-dark(#ECEAE2, #262B35);
+  --badge-text: light-dark(#26292F, #D1D6DE);
+  --warn-bg: light-dark(#FBF0DC, rgba(245, 181, 68, 0.14));
+  --warn-text: light-dark(#7A3A06, #F5B544);
+  --shadow-segment: light-dark(0 1px 2px rgba(23, 25, 29, 0.06), 0 1px 2px rgba(0, 0, 0, 0.28));
 
   &:has(> head > meta[name="color-scheme"][content="dark"]) {
     color-scheme: dark;
@@ -32,10 +40,21 @@ html,
 body {
   background-color: var(--bg-page);
   color: var(--text-primary);
-  font-family: 'Plus Jakarta Sans', 'Pretendard Variable', -apple-system, BlinkMacSystemFont,
+  font-family: 'Pretendard Variable', 'Outfit', -apple-system, BlinkMacSystemFont,
     'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Outfit', 'Pretendard Variable', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', monospace;
 }
 
 .tabular-nums {
@@ -46,6 +65,42 @@ body {
 :focus-visible {
   outline: 2px solid var(--accent-winner);
   outline-offset: 2px;
+}
+
+/* Segmented pill controls (language, metric, selection mode) */
+.seg-group {
+  display: inline-flex;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 4px;
+  gap: 2px;
+}
+
+.seg-btn {
+  border-radius: 6px;
+  padding: 6px 11px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, transform 100ms ease;
+  white-space: nowrap;
+}
+
+.seg-btn:hover {
+  color: var(--text-primary);
+}
+
+.seg-btn:active {
+  transform: translateY(-1px);
+}
+
+.seg-btn[aria-pressed='true'] {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-segment);
 }
 
 /* Budget Tabs: single non-wrapping row with bottom underline indicator (WCAG 1.4.1) */
@@ -64,9 +119,11 @@ body {
 .budget-tab {
   position: relative;
   flex: none;
-  padding: 0.625rem 1rem;
-  font-size: 0.9375rem;
-  font-weight: 600;
+  padding: 10px 16px;
+  font-family: 'Outfit', 'Pretendard Variable', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 22px;
   color: var(--text-muted);
   background: transparent;
   border: 0;
@@ -88,7 +145,8 @@ body {
   position: absolute;
   inset-inline: 0;
   inset-block-end: -1px;
-  border-block-end: 3px solid var(--accent-winner);
+  height: 3px;
+  background-color: var(--accent-winner);
 }
 
 /* Responsive comparison table using @container queries (Modern Web Guidance) */
@@ -98,7 +156,7 @@ body {
   overflow-x: auto;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: 0.75rem;
+  border-radius: 16px;
 }
 
 .comparison-table {
@@ -109,9 +167,11 @@ body {
 }
 
 .comparison-table thead th {
-  padding: 0.75rem 1rem;
-  font-size: 0.8125rem;
+  padding: 12px 16px;
+  font-family: 'Outfit', 'Pretendard Variable', sans-serif;
+  font-size: 13px;
   font-weight: 600;
+  line-height: 18px;
   color: var(--text-muted);
   background: var(--bg-subtle);
   border-bottom: 1px solid var(--border-subtle);
@@ -122,6 +182,10 @@ body {
   transition: background-color 150ms ease;
 }
 
+.comparison-table tbody tr:not(.is-winner):not(.pareto-detail-row):hover {
+  background-color: var(--bg-whisper-low);
+}
+
 .comparison-table tbody tr:not(:last-child) td,
 .comparison-table tbody tr:not(:last-child) th {
   border-bottom: 1px solid var(--border-subtle);
@@ -129,7 +193,7 @@ body {
 
 .comparison-table tbody th,
 .comparison-table tbody td {
-  padding: 0.9rem 1rem;
+  padding: 14px 16px;
   vertical-align: middle;
 }
 
@@ -142,18 +206,18 @@ body {
 }
 
 .comparison-table tbody tr.pareto-detail-row {
-  background: var(--bg-subtle);
+  background: var(--bg-whisper-low);
 }
 
 .comparison-table tbody td.pareto-detail-cell {
-  padding: 0.75rem 1rem;
+  padding: 14px 16px;
 }
 
 /* Progress bar width transition respecting prefers-reduced-motion */
 .capacity-bar-fill {
   height: 100%;
   border-radius: 9999px;
-  transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -187,8 +251,8 @@ body {
   .comparison-table tbody tr {
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
-    border-radius: 0.75rem;
-    margin-block-end: 0.75rem;
+    border-radius: 16px;
+    margin-block-end: 12px;
     overflow: hidden;
   }
 
@@ -207,7 +271,7 @@ body {
   }
 
   .comparison-table tbody th {
-    padding: 0.875rem 1rem 0.625rem;
+    padding: 14px 16px 10px;
     border-bottom: 1px solid var(--border-subtle) !important;
   }
 
@@ -215,13 +279,13 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.55rem 1rem;
+    gap: 12px;
+    padding: 9px 16px;
   }
 
   .comparison-table tbody td::before {
     content: attr(data-label);
-    font-size: 0.75rem;
+    font-size: 12px;
     font-weight: 600;
     color: var(--text-muted);
     flex-shrink: 0;
@@ -230,22 +294,22 @@ body {
   .comparison-table tbody td.bar-cell {
     flex-direction: column;
     align-items: stretch;
-    gap: 0.35rem;
-    padding-block: 0.65rem;
+    gap: 6px;
+    padding-block: 10px;
   }
 
   .comparison-table tbody td:last-child {
-    padding-bottom: 0.875rem;
+    padding-bottom: 14px;
   }
 
   .comparison-table tbody tr.pareto-detail-row {
-    margin-block-start: -0.5rem;
-    margin-block-end: 0.75rem;
+    margin-block-start: -6px;
+    margin-block-end: 12px;
   }
 
   .comparison-table tbody td.pareto-detail-cell {
     display: block;
-    padding: 0.75rem;
+    padding: 12px;
   }
 
   .comparison-table tbody td.pareto-detail-cell::before {

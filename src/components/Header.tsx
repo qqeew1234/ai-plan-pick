@@ -66,33 +66,25 @@ export function Header({ lang, onLangChange, t }: HeaderProps) {
   };
 
   return (
-    <header className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
+    <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+      <div className="mx-auto flex max-w-[72rem] flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
         <div className="min-w-0">
           <div className="flex items-center gap-2.5">
             <LogoMark className="h-8 w-8 shrink-0" />
-            <h1 className="text-xl font-bold tracking-tight text-[var(--text-primary)]">
+            <h1 className="text-[22px] font-extrabold leading-7 tracking-tight text-[var(--text-primary)]">
               AiPlanPick
             </h1>
           </div>
-          <p className="mt-1 text-sm text-[var(--text-muted)]">{t.tagline}</p>
+          <p className="mt-0.5 text-[13px] leading-5 text-[var(--text-muted)]">{t.tagline}</p>
         </div>
 
         <div className="flex items-center gap-2">
-          <div
-            className="inline-flex rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-0.5 text-xs font-semibold"
-            role="group"
-            aria-label="Language"
-          >
+          <div className="seg-group" role="group" aria-label="Language">
             <button
               type="button"
               onClick={() => onLangChange('en')}
               aria-pressed={lang === 'en'}
-              className={`rounded-md px-2.5 py-1 transition-colors cursor-pointer ${
-                lang === 'en'
-                  ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
-                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-              }`}
+              className="seg-btn"
             >
               EN
             </button>
@@ -100,11 +92,7 @@ export function Header({ lang, onLangChange, t }: HeaderProps) {
               type="button"
               onClick={() => onLangChange('ko')}
               aria-pressed={lang === 'ko'}
-              className={`rounded-md px-2.5 py-1 transition-colors cursor-pointer ${
-                lang === 'ko'
-                  ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
-                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-              }`}
+              className="seg-btn"
             >
               KO
             </button>
@@ -115,7 +103,7 @@ export function Header({ lang, onLangChange, t }: HeaderProps) {
             onClick={toggleTheme}
             aria-label={renderedScheme === 'dark' ? t.themeToLight : t.themeToDark}
             title={renderedScheme === 'dark' ? t.themeToLight : t.themeToDark}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
           >
             {renderedScheme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>

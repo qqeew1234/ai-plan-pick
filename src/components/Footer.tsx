@@ -12,7 +12,7 @@ export function Footer({ t, sources }: FooterProps) {
 
   return (
     <footer className="mt-10 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-      <div className="mx-auto max-w-5xl space-y-2.5 px-4 py-6 text-xs leading-relaxed text-[var(--text-muted)] sm:px-6">
+      <div className="mx-auto max-w-[72rem] space-y-2.5 px-4 py-6 text-xs leading-relaxed text-[var(--text-muted)] sm:px-6">
         <div className="space-y-1">
           {mitSources.length > 0 && (
             <p>
