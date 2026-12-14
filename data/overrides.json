@@ -15,30 +15,43 @@
       "tierRatioFrom": null,
       "models": [
         {
-          "id": "gpt-5.6-sol",
-          "displayName": "GPT-5.6 Sol",
-          "priceKey": "gpt-5.6-sol",
-          "score": 94.0,
+          "id": "gpt-6.3-astra",
+          "displayName": "GPT-6.3 Astra",
+          "priceKey": "gpt-6.3-astra",
+          "score": 97.0,
           "scoreSource": "curated",
           "multiplierOverride": null,
           "multiplierFallback": 21.82,
           "multiplierRatio": 1.0,
           "multiplierSource": "community",
-          "matchTokens": ["ChatGPT Plus", "gpt-5.6-sol"],
-          "fallbackPrice": { "inputPer1M": 5.0, "cachedInputPer1M": 0.5, "outputPer1M": 30.0 }
+          "matchTokens": ["ChatGPT Plus"],
+          "fallbackPrice": { "inputPer1M": 8.0, "cachedInputPer1M": 0.4, "outputPer1M": 40.0 }
         },
         {
-          "id": "gpt-5.6-terra",
-          "displayName": "GPT-5.6 Terra",
-          "priceKey": "gpt-5.6-terra",
-          "score": 88.0,
+          "id": "gpt-6.2-sol",
+          "displayName": "GPT-6.2 Sol",
+          "priceKey": "gpt-6.2-sol",
+          "score": 91.5,
+          "scoreSource": "curated",
+          "multiplierOverride": null,
+          "multiplierFallback": 10.91,
+          "multiplierRatio": 0.5,
+          "multiplierSource": "community",
+          "matchTokens": ["ChatGPT Plus"],
+          "fallbackPrice": { "inputPer1M": 2.0, "cachedInputPer1M": 0.1, "outputPer1M": 10.0 }
+        },
+        {
+          "id": "gpt-6.1-terra",
+          "displayName": "GPT-6.1 Terra",
+          "priceKey": "gpt-6.1-terra",
+          "score": 88.5,
           "scoreSource": "curated",
           "multiplierOverride": null,
           "multiplierFallback": 12.0,
           "multiplierRatio": 0.55,
           "multiplierSource": "community",
-          "matchTokens": ["ChatGPT Plus", "gpt-5.6-sol"],
-          "fallbackPrice": { "inputPer1M": 2.0, "cachedInputPer1M": 0.2, "outputPer1M": 12.0 }
+          "matchTokens": ["ChatGPT Plus"],
+          "fallbackPrice": { "inputPer1M": 1.0, "cachedInputPer1M": 0.05, "outputPer1M": 5.0 }
         }
       ]
     },

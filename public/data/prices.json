@@ -1,18 +1,24 @@
 {
-  "updatedAt": "2026-12-14T13:09:23.319Z",
+  "updatedAt": "2026-12-14T13:15:18.510Z",
   "source": "BerriAI/litellm (model_prices_and_context_window.json)",
   "license": "MIT",
   "models": {
-    "gpt-5.6-sol": {
-      "inputPer1M": 5,
-      "cachedInputPer1M": 0.5,
-      "outputPer1M": 30,
+    "gpt-6.3-astra": {
+      "inputPer1M": 8,
+      "cachedInputPer1M": 0.4,
+      "outputPer1M": 40,
       "priceOrigin": "litellm"
     },
-    "gpt-5.6-terra": {
+    "gpt-6.2-sol": {
       "inputPer1M": 2,
-      "cachedInputPer1M": 0.2,
-      "outputPer1M": 12,
+      "cachedInputPer1M": 0.1,
+      "outputPer1M": 10,
+      "priceOrigin": "litellm"
+    },
+    "gpt-6.1-terra": {
+      "inputPer1M": 1,
+      "cachedInputPer1M": 0.05,
+      "outputPer1M": 5,
       "priceOrigin": "litellm"
     },
     "claude-opus-5-5": {
