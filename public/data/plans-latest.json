@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-14T12:28:33.255Z",
+  "dataHealth": {
+    "pricesStatus": "ok",
+    "multipliersStatus": "ok",
+    "fallbackUsedCount": 0
+  },
+  "sources": [
+    {
+      "name": "BerriAI/litellm (model_prices_and_context_window.json)",
+      "license": "MIT",
+      "url": "https://github.com/BerriAI/litellm",
+      "modified": true
+    },
+    {
+      "name": "pydantic/genai-prices",
+      "license": "MIT",
+      "url": "https://github.com/pydantic/genai-prices",
+      "modified": true
+    },
+    {
+      "name": "mahonzhan/awesome-coding-plan",
+      "license": "CC BY 4.0",
+      "url": "https://github.com/mahonzhan/awesome-coding-plan",
+      "modified": true
+    }
+  ],
+  "plans": [
+    {
+      "id": "openai-plus-20",
+      "providerId": "openai",
+      "providerName": "OpenAI",
+      "providerColor": "#10A37F",
+      "name": "ChatGPT Plus",
+      "priceUsd": 20,
+      "tierBucket": "20",
+      "models": [
+        {
+          "id": "gpt-5.6-sol",
+          "displayName": "GPT-5.6 Sol",
+          "score": 94,
+          "inputPer1M": 5,
+          "cachedInputPer1M": 0.5,
+          "outputPer1M": 30,
+          "multiplier": 21.82,
+          "multiplierOrigin": "community",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        },
+        {
+          "id": "gpt-5.6-terra",
+          "displayName": "GPT-5.6 Terra",
+          "score": 88,
+          "inputPer1M": 2,
+          "cachedInputPer1M": 0.2,
+          "outputPer1M": 12,
+          "multiplier": 21.82,
+          "multiplierOrigin": "community",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        },
+        {
+          "id": "gpt-5.6-luna",
+          "displayName": "GPT-5.6 Luna",
+          "score": 76,
+          "inputPer1M": 0.2,
+          "cachedInputPer1M": 0.02,
+          "outputPer1M": 1.2,
+          "multiplier": 21.82,
+          "multiplierOrigin": "community",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "openai-pro-100",
+      "providerId": "openai",
+      "providerName": "OpenAI",
+      "providerColor": "#10A37F",
+      "name": "ChatGPT Pro 5x",
+      "priceUsd": 100,
+      "tierBucket": "100",
+      "models": [
+        {
+          "id": "gpt-5.6-sol",
+          "displayName": "GPT-5.6 Sol",
+          "score": 94,
+          "inputPer1M": 5,
+          "cachedInputPer1M": 0.5,
+          "outputPer1M": 30,
+          "multiplier": 21.82,
+          "multiplierOrigin": "scaled",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        },
+        {
+          "id": "gpt-5.6-terra",
+          "displayName": "GPT-5.6 Terra",
+          "score": 88,
+          "inputPer1M": 2,
+          "cachedInputPer1M": 0.2,
+          "outputPer1M": 12,
+          "multiplier": 21.82,
+          "multiplierOrigin": "scaled",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        },
+        {
+          "id": "gpt-5.6-luna",
+          "displayName": "GPT-5.6 Luna",
+          "score": 76,
+          "inputPer1M": 0.2,
+          "cachedInputPer1M": 0.02,
+          "outputPer1M": 1.2,
+          "multiplier": 21.82,
+          "multiplierOrigin": "scaled",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "openai-pro-200",
+      "providerId": "openai",
+      "providerName": "OpenAI",
+      "providerColor": "#10A37F",
+      "name": "ChatGPT Pro",
+      "priceUsd": 200,
+      "tierBucket": "200",
+      "models": [
+        {
+          "id": "gpt-5.6-sol",
+          "displayName": "GPT-5.6 Sol",
+          "score": 94,
+          "inputPer1M": 5,
+          "cachedInputPer1M": 0.5,
+          "outputPer1M": 30,
+          "multiplier": 32.73,
+          "multiplierOrigin": "scaled",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        },
+        {
+          "id": "gpt-5.6-terra",
+          "displayName": "GPT-5.6 Terra",
+          "score": 88,
+          "inputPer1M": 2,
+          "cachedInputPer1M": 0.2,
+          "outputPer1M": 12,
+          "multiplier": 32.73,
+          "multiplierOrigin": "scaled",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        },
+        {
+          "id": "gpt-5.6-luna",
+          "displayName": "GPT-5.6 Luna",
+          "score": 76,
+          "inputPer1M": 0.2,
+          "cachedInputPer1M": 0.02,
+          "outputPer1M": 1.2,
+          "multiplier": 32.73,
+          "multiplierOrigin": "scaled",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-pro-20",
+      "providerId": "anthropic",
+      "providerName": "Anthropic",
+      "providerColor": "#D97757",
+      "name": "Claude Pro",
+      "priceUsd": 20,
+      "tierBucket": "20",
+      "models": [
+        {
+          "id": "claude-opus-5-5",
+          "displayName": "Claude Opus 5.5",
+          "score": 96,
+          "inputPer1M": 4,
+          "cachedInputPer1M": 0.2,
+          "outputPer1M": 20,
+          "multiplier": 47.6,
+          "multiplierOrigin": "community",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        },
+        {
+          "id": "claude-sonnet-5-5",
+          "displayName": "Claude Sonnet 5.5",
+          "score": 91,
+          "inputPer1M": 2,
+          "cachedInputPer1M": 0.1,
+          "outputPer1M": 10,
+          "multiplier": 47.6,
+          "multiplierOrigin": "community",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        },
+        {
+          "id": "claude-haiku-4-5",
+          "displayName": "Claude Haiku 4.5",
+          "score": 79,
+          "inputPer1M": 1,
+          "cachedInputPer1M": 0.1,
+          "outputPer1M": 5,
+          "multiplier": 47.6,
+          "multiplierOrigin": "community",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-max-100",
+      "providerId": "anthropic",
+      "providerName": "Anthropic",
+      "providerColor": "#D97757",
+      "name": "Claude Max 5x",
+      "priceUsd": 100,
+      "tierBucket": "100",
+      "models": [
+        {
+          "id": "claude-opus-5-5",
+          "displayName": "Claude Opus 5.5",
+          "score": 96,
+          "inputPer1M": 4,
+          "cachedInputPer1M": 0.2,
+          "outputPer1M": 20,
+          "multiplier": 47.6,
+          "multiplierOrigin": "scaled",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        },
+        {
+          "id": "claude-sonnet-5-5",
+          "displayName": "Claude Sonnet 5.5",
+          "score": 91,
+          "inputPer1M": 2,
+          "cachedInputPer1M": 0.1,
+          "outputPer1M": 10,
+          "multiplier": 47.6,
+          "multiplierOrigin": "scaled",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        },
+        {
+          "id": "claude-haiku-4-5",
+          "displayName": "Claude Haiku 4.5",
+          "score": 79,
+          "inputPer1M": 1,
+          "cachedInputPer1M": 0.1,
+          "outputPer1M": 5,
+          "multiplier": 47.6,
+          "multiplierOrigin": "scaled",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "anthropic-max-200",
+      "providerId": "anthropic",
+      "providerName": "Anthropic",
+      "providerColor": "#D97757",
+      "name": "Claude Max 20x",
+      "priceUsd": 200,
+      "tierBucket": "200",
+      "models": [
+        {
+          "id": "claude-opus-5-5",
+          "displayName": "Claude Opus 5.5",
+          "score": 96,
+          "inputPer1M": 4,
+          "cachedInputPer1M": 0.2,
+          "outputPer1M": 20,
+          "multiplier": 95.2,
+          "multiplierOrigin": "scaled",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        },
+        {
+          "id": "claude-sonnet-5-5",
+          "displayName": "Claude Sonnet 5.5",
+          "score": 91,
+          "inputPer1M": 2,
+          "cachedInputPer1M": 0.1,
+          "outputPer1M": 10,
+          "multiplier": 95.2,
+          "multiplierOrigin": "scaled",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        },
+        {
+          "id": "claude-haiku-4-5",
+          "displayName": "Claude Haiku 4.5",
+          "score": 79,
+          "inputPer1M": 1,
+          "cachedInputPer1M": 0.1,
+          "outputPer1M": 5,
+          "multiplier": 95.2,
+          "multiplierOrigin": "scaled",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "google-ai-pro-20",
+      "providerId": "google",
+      "providerName": "Google",
+      "providerColor": "#4285F4",
+      "name": "Google AI Pro",
+      "priceUsd": 19.99,
+      "tierBucket": "20",
+      "models": [
+        {
+          "id": "gemini-4-carbon",
+          "displayName": "Gemini 4 Carbon",
+          "score": 95,
+          "inputPer1M": 4,
+          "cachedInputPer1M": 0.2,
+          "outputPer1M": 20,
+          "multiplier": 15.49,
+          "multiplierOrigin": "community",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        },
+        {
+          "id": "gemini-4-neon",
+          "displayName": "Gemini 4 Neon",
+          "score": 90.5,
+          "inputPer1M": 3,
+          "cachedInputPer1M": 0.15,
+          "outputPer1M": 15,
+          "multiplier": 20.72,
+          "multiplierOrigin": "community",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        },
+        {
+          "id": "gemini-4-hydrogen",
+          "displayName": "Gemini 4 Hydrogen",
+          "score": 84,
+          "inputPer1M": 1.5,
+          "cachedInputPer1M": 0.075,
+          "outputPer1M": 7.5,
+          "multiplier": 21.36,
+          "multiplierOrigin": "community",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "google-ai-ultra-100",
+      "providerId": "google",
+      "providerName": "Google",
+      "providerColor": "#4285F4",
+      "name": "Google AI Ultra",
+      "priceUsd": 99.99,
+      "tierBucket": "100",
+      "models": [
+        {
+          "id": "gemini-4-carbon",
+          "displayName": "Gemini 4 Carbon",
+          "score": 95,
+          "inputPer1M": 4,
+          "cachedInputPer1M": 0.2,
+          "outputPer1M": 20,
+          "multiplier": 13.68,
+          "multiplierOrigin": "community",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        },
+        {
+          "id": "gemini-4-neon",
+          "displayName": "Gemini 4 Neon",
+          "score": 90.5,
+          "inputPer1M": 3,
+          "cachedInputPer1M": 0.15,
+          "outputPer1M": 15,
+          "multiplier": 14.33,
+          "multiplierOrigin": "community",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        },
+        {
+          "id": "gemini-4-hydrogen",
+          "displayName": "Gemini 4 Hydrogen",
+          "score": 84,
+          "inputPer1M": 1.5,
+          "cachedInputPer1M": 0.075,
+          "outputPer1M": 7.5,
+          "multiplier": 14.33,
+          "multiplierOrigin": "community",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "google-ai-ultra-200",
+      "providerId": "google",
+      "providerName": "Google",
+      "providerColor": "#4285F4",
+      "name": "Google AI Ultra Max",
+      "priceUsd": 249.99,
+      "tierBucket": "200",
+      "models": [
+        {
+          "id": "gemini-4-carbon",
+          "displayName": "Gemini 4 Carbon",
+          "score": 95,
+          "inputPer1M": 4,
+          "cachedInputPer1M": 0.2,
+          "outputPer1M": 20,
+          "multiplier": 18.58,
+          "multiplierOrigin": "scaled",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        },
+        {
+          "id": "gemini-4-neon",
+          "displayName": "Gemini 4 Neon",
+          "score": 90.5,
+          "inputPer1M": 3,
+          "cachedInputPer1M": 0.15,
+          "outputPer1M": 15,
+          "multiplier": 24.85,
+          "multiplierOrigin": "scaled",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        },
+        {
+          "id": "gemini-4-hydrogen",
+          "displayName": "Gemini 4 Hydrogen",
+          "score": 84,
+          "inputPer1M": 1.5,
+          "cachedInputPer1M": 0.075,
+          "outputPer1M": 7.5,
+          "multiplier": 25.62,
+          "multiplierOrigin": "scaled",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "xai-supergrok-30",
+      "providerId": "xai",
+      "providerName": "xAI",
+      "providerColor": "#111827",
+      "name": "X Premium+ / Grok",
+      "priceUsd": 30,
+      "tierBucket": "20",
+      "models": [
+        {
+          "id": "grok-4.7",
+          "displayName": "Grok 4.7",
+          "score": 91.5,
+          "inputPer1M": 2,
+          "cachedInputPer1M": 0.5,
+          "outputPer1M": 6,
+          "multiplier": 30.8,
+          "multiplierOrigin": "community",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        },
+        {
+          "id": "grok-4.3",
+          "displayName": "Grok 4.3",
+          "score": 83,
+          "inputPer1M": 1.25,
+          "cachedInputPer1M": 0.2,
+          "outputPer1M": 2.5,
+          "multiplier": 30.8,
+          "multiplierOrigin": "community",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "xai-supergrok-heavy-200",
+      "providerId": "xai",
+      "providerName": "xAI",
+      "providerColor": "#111827",
+      "name": "SuperGrok Heavy",
+      "priceUsd": 300,
+      "tierBucket": "200",
+      "models": [
+        {
+          "id": "grok-4.7",
+          "displayName": "Grok 4.7",
+          "score": 91.5,
+          "inputPer1M": 2,
+          "cachedInputPer1M": 0.5,
+          "outputPer1M": 6,
+          "multiplier": 36.96,
+          "multiplierOrigin": "scaled",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        },
+        {
+          "id": "grok-4.3",
+          "displayName": "Grok 4.3",
+          "score": 83,
+          "inputPer1M": 1.25,
+          "cachedInputPer1M": 0.2,
+          "outputPer1M": 2.5,
+          "multiplier": 36.96,
+          "multiplierOrigin": "scaled",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        }
+      ]
+    }
+  ]
+}

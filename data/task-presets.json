@@ -1,0 +1,28 @@
+{
+  "presets": [
+    {
+      "id": "coding-agent",
+      "label": { "en": "Coding Agent", "ko": "코딩 에이전트" },
+      "description": { "en": "Multi-turn edit with prompt caching", "ko": "프롬프트 캐싱 포함 다중 턴 코딩" },
+      "inputTokens": 15000,
+      "cacheHitRate": 0.7,
+      "outputTokens": 2000
+    },
+    {
+      "id": "general-chat",
+      "label": { "en": "General Chat", "ko": "일반 질문" },
+      "description": { "en": "Everyday Q&A and drafting", "ko": "일상 질의응답 및 문서 작성" },
+      "inputTokens": 2000,
+      "cacheHitRate": 0.0,
+      "outputTokens": 1000
+    },
+    {
+      "id": "reasoning",
+      "label": { "en": "Deep Reasoning", "ko": "고난도 추론" },
+      "description": { "en": "Heavy thinking tokens per task", "ko": "사고(추론) 토큰 비중이 큰 작업" },
+      "inputTokens": 4000,
+      "cacheHitRate": 0.3,
+      "outputTokens": 6000
+    }
+  ]
+}

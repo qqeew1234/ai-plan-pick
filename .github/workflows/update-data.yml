@@ -1,0 +1,43 @@
+name: Update AI Plan Data
+
+on:
+  schedule:
+    - cron: "0 3 * * *" # Daily at 03:00 UTC (12:00 KST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fetch and merge pricing & plan data
+        run: npx tsx scripts/fetch-data.ts
+
+      - name: Verify build passes
+        run: npm run build
+
+      - name: Commit updated JSON if changed
+        run: |
+          if ! git diff --quiet public/data/; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/data/
+            git commit -m "chore(data): update pricing & plan data"
+            git push
+          else
+            echo "No data changes detected."
+          fi

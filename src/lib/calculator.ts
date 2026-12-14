@@ -1,0 +1,278 @@
+import type {
+  PlanEntry,
+  PlanModelEntry,
+  SelectionMode,
+  TaskConfig,
+  TierBucket,
+  ViewTab,
+} from './types.ts';
+
+export interface EvaluatedModel extends PlanModelEntry {
+  taskCost: number;
+  monthlyTasks: number;
+  tasksPerDollar: number;
+}
+
+export interface SelectedModelResult {
+  model: EvaluatedModel;
+  belowCutline: boolean;
+}
+
+export interface ComparisonRow {
+  rank: number;
+  isWinner: boolean;
+  planId: string;
+  providerId: string;
+  providerName: string;
+  providerColor: string;
+  planName: string;
+  priceUsd: number;
+  tierBucket: TierBucket;
+  model: EvaluatedModel;
+  belowCutline: boolean;
+  monthlyTasks: number;
+  displayMonthlyTasks: number;
+  tasksPerDollar: number;
+  relativePercent: number;
+  normalizedBy: 'monthlyTasks' | 'tasksPerDollar';
+}
+
+export interface ComputeOptions {
+  tab: ViewTab;
+  mode: SelectionMode;
+  task: TaskConfig;
+  cutlineRatio?: number;
+}
+
+export function classifyTierBucket(priceUsd: number): TierBucket {
+  if (priceUsd >= 19.99 && priceUsd <= 30) return '20';
+  if (priceUsd >= 90 && priceUsd <= 120) return '100';
+  if (priceUsd >= 190 && priceUsd <= 300) return '200';
+  return 'other';
+}
+
+export function calculateTaskCost(
+  model: Pick<PlanModelEntry, 'inputPer1M' | 'cachedInputPer1M' | 'outputPer1M'>,
+  task: TaskConfig
+): number {
+  const hitRate = Math.min(1, Math.max(0, Number.isFinite(task.cacheHitRate) ? task.cacheHitRate : 0));
+  const inputTokens = Math.max(0, Number.isFinite(task.inputTokens) ? task.inputTokens : 0);
+  const outputTokens = Math.max(0, Number.isFinite(task.outputTokens) ? task.outputTokens : 0);
+
+  const uncachedIn = inputTokens * (1 - hitRate);
+  const cachedIn = inputTokens * hitRate;
+
+  const cost =
+    (uncachedIn * model.inputPer1M +
+      cachedIn * model.cachedInputPer1M +
+      outputTokens * model.outputPer1M) /
+    1_000_000;
+
+  return Number.isFinite(cost) && cost > 0 ? cost : 0;
+}
+
+export function calculateMonthlyTasks(
+  priceUsd: number,
+  multiplier: number,
+  taskCost: number
+): number {
+  if (
+    !Number.isFinite(priceUsd) ||
+    !Number.isFinite(multiplier) ||
+    !Number.isFinite(taskCost) ||
+    priceUsd <= 0 ||
+    multiplier <= 0 ||
+    taskCost <= 0
+  ) {
+    return 0;
+  }
+
+  const tasks = (priceUsd * multiplier) / taskCost;
+  return Number.isFinite(tasks) && tasks > 0 ? tasks : 0;
+}
+
+export function filterPareto<T extends { score: number; monthlyTasks: number }>(
+  models: T[]
+): T[] {
+  return models.filter((a) => {
+    const isDominated = models.some(
+      (b) =>
+        b !== a &&
+        b.score >= a.score &&
+        b.monthlyTasks >= a.monthlyTasks &&
+        (b.score > a.score || b.monthlyTasks > a.monthlyTasks)
+    );
+    return !isDominated;
+  });
+}
+
+export function selectBestModel(
+  paretoModels: EvaluatedModel[],
+  mode: SelectionMode,
+  globalMaxScore: number,
+  cutlineRatio = 0.9
+): SelectedModelResult | null {
+  if (paretoModels.length === 0) return null;
+
+  if (mode === 'sota') {
+    const sorted = [...paretoModels].sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      return b.monthlyTasks - a.monthlyTasks;
+    });
+    return { model: sorted[0], belowCutline: false };
+  }
+
+  // Balanced mode: pass cutlineRatio of globalMaxScore, then pick highest monthlyTasks
+  const cutline = globalMaxScore * cutlineRatio;
+  const passing = paretoModels.filter((m) => m.score >= cutline);
+
+  if (passing.length > 0) {
+    const sorted = [...passing].sort((a, b) => {
+      if (b.monthlyTasks !== a.monthlyTasks) return b.monthlyTasks - a.monthlyTasks;
+      return b.score - a.score;
+    });
+    return { model: sorted[0], belowCutline: false };
+  }
+
+  // Fallback: highest score model in this plan, marked belowCutline
+  const fallbackSorted = [...paretoModels].sort((a, b) => {
+    if (b.score !== a.score) return b.score - a.score;
+    return b.monthlyTasks - a.monthlyTasks;
+  });
+  return { model: fallbackSorted[0], belowCutline: true };
+}
+
+export function formatMonthlyTasks(tasks: number): number {
+  if (!Number.isFinite(tasks) || tasks <= 0) return 0;
+  if (tasks < 100) return Math.round(tasks);
+  return Math.round(tasks / 10) * 10;
+}
+
+export function computeComparisonRows(
+  plans: PlanEntry[],
+  options: ComputeOptions
+): ComparisonRow[] {
+  const { tab, mode, task, cutlineRatio = 0.9 } = options;
+
+  const candidatePlans =
+    tab === 'best-tier' ? plans : plans.filter((p) => p.tierBucket === tab);
+
+  if (candidatePlans.length === 0) return [];
+
+  // Evaluate all models in candidate plans
+  const evaluatedPlans = candidatePlans.map((plan) => {
+    const evaluatedModels: EvaluatedModel[] = plan.models.map((m) => {
+      const taskCost = calculateTaskCost(m, task);
+      const monthlyTasks = calculateMonthlyTasks(plan.priceUsd, m.multiplier, taskCost);
+      const tasksPerDollar = plan.priceUsd > 0 ? monthlyTasks / plan.priceUsd : 0;
+      return {
+        ...m,
+        taskCost,
+        monthlyTasks,
+        tasksPerDollar,
+      };
+    });
+    return {
+      plan,
+      paretoModels: filterPareto(evaluatedModels),
+      allModels: evaluatedModels,
+    };
+  });
+
+  // Global max score across all models in the active comparison tab
+  let globalMaxScore = 0;
+  for (const ep of evaluatedPlans) {
+    for (const m of ep.allModels) {
+      if (m.score > globalMaxScore) globalMaxScore = m.score;
+    }
+  }
+
+  interface CandidateRow {
+    plan: PlanEntry;
+    selected: SelectedModelResult;
+  }
+
+  let selectedRows: CandidateRow[] = [];
+  for (const ep of evaluatedPlans) {
+    const selected = selectBestModel(ep.paretoModels, mode, globalMaxScore, cutlineRatio);
+    if (selected) {
+      selectedRows.push({ plan: ep.plan, selected });
+    }
+  }
+
+  // In Best Tier mode, pick 1 plan per provider with highest tasksPerDollar
+  if (tab === 'best-tier') {
+    const bestByProvider = new Map<string, CandidateRow>();
+    for (const row of selectedRows) {
+      const existing = bestByProvider.get(row.plan.providerId);
+      if (!existing) {
+        bestByProvider.set(row.plan.providerId, row);
+      } else {
+        const curVal = row.selected.model.tasksPerDollar;
+        const prevVal = existing.selected.model.tasksPerDollar;
+        if (
+          curVal > prevVal ||
+          (curVal === prevVal && row.selected.model.score > existing.selected.model.score)
+        ) {
+          bestByProvider.set(row.plan.providerId, row);
+        }
+      }
+    }
+    selectedRows = Array.from(bestByProvider.values());
+  }
+
+  const normalizedBy = tab === 'best-tier' ? 'tasksPerDollar' : 'monthlyTasks';
+
+  selectedRows.sort((a, b) => {
+    const metricA =
+      normalizedBy === 'tasksPerDollar'
+        ? a.selected.model.tasksPerDollar
+        : a.selected.model.monthlyTasks;
+    const metricB =
+      normalizedBy === 'tasksPerDollar'
+        ? b.selected.model.tasksPerDollar
+        : b.selected.model.monthlyTasks;
+    if (metricB !== metricA) return metricB - metricA;
+    return b.selected.model.score - a.selected.model.score;
+  });
+
+  const maxMetric =
+    selectedRows.length > 0
+      ? normalizedBy === 'tasksPerDollar'
+        ? selectedRows[0].selected.model.tasksPerDollar
+        : selectedRows[0].selected.model.monthlyTasks
+      : 0;
+
+  return selectedRows.map((entry, index) => {
+    const metric =
+      normalizedBy === 'tasksPerDollar'
+        ? entry.selected.model.tasksPerDollar
+        : entry.selected.model.monthlyTasks;
+
+    const relativePercent =
+      maxMetric > 0
+        ? index === 0
+          ? 100
+          : Math.round((metric / maxMetric) * 100)
+        : 0;
+
+    return {
+      rank: index + 1,
+      isWinner: index === 0 && maxMetric > 0,
+      planId: entry.plan.id,
+      providerId: entry.plan.providerId,
+      providerName: entry.plan.providerName,
+      providerColor: entry.plan.providerColor,
+      planName: entry.plan.name,
+      priceUsd: entry.plan.priceUsd,
+      tierBucket: entry.plan.tierBucket,
+      model: entry.selected.model,
+      belowCutline: entry.selected.belowCutline,
+      monthlyTasks: entry.selected.model.monthlyTasks,
+      displayMonthlyTasks: formatMonthlyTasks(entry.selected.model.monthlyTasks),
+      tasksPerDollar: entry.selected.model.tasksPerDollar,
+      relativePercent,
+      normalizedBy,
+    };
+  });
+}

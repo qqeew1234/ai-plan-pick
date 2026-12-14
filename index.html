@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var saved = localStorage.getItem('color-scheme');
+        if (saved === 'light' || saved === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = saved;
+        }
+      } catch (e) {}
+    </script>
+    <title>AiPlanPick — Compare $20, $100 &amp; $200 AI Plans by Real Task Volume</title>
+    <meta
+      name="description"
+      content="Compare ChatGPT, Claude, Gemini, and Grok monthly subscriptions side by side by estimated tasks per month. Best value plan = 100%. Updated daily."
+    />
+    <link rel="canonical" href="https://aiplanpick.yunyun.page/" />
+    <meta property="og:title" content="AiPlanPick — Compare $20, $100 & $200 AI Plans by Real Task Volume" />
+    <meta
+      property="og:description"
+      content="Compare ChatGPT, Claude, Gemini, and Grok monthly subscriptions side by side by estimated tasks per month. Best value plan = 100%. Updated daily."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://aiplanpick.yunyun.page/" />
+    <meta property="og:image" content="/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AiPlanPick — Compare $20, $100 & $200 AI Plans by Real Task Volume" />
+    <meta
+      name="twitter:description"
+      content="Compare real monthly task volume across $20, $100, and $200 AI subscriptions — best plan = 100%."
+    />
+    <meta name="twitter:image" content="/og-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "AiPlanPick",
+            "url": "https://aiplanpick.yunyun.page/",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "All",
+            "description": "Compare real monthly task volume across $20, $100, and $200 AI subscription plans using open API pricing and community usage multipliers.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How are subscription API multipliers calculated?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Each plan's estimated monthly API dollar value is computed as subscription price multiplied by its effective multiplier (from community benchmarks, official tier scaling, or manual measurements), then divided by the per-task API token cost."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can actual usage limits differ from these estimates?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Real-world quotas vary depending on prompt caching hit rates, context length, peak-hour dynamic rate limits, and provider policy changes."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does AiPlanPick choose which model to compare per plan?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Inside each subscription tier, dominated models are filtered out via a Pareto frontier over performance score and monthly tasks. SOTA mode picks the highest-scoring model; Balanced mode picks the highest-volume model scoring at least 90% of the tab's top model."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How often is pricing and plan data updated?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "An automated GitHub Actions pipeline fetches open-license API pricing and community multiplier tables once daily at 03:00 UTC with schema validation and fallback protection."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

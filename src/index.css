@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+
+  --bg-page: light-dark(#F8FAFC, #0F1419);
+  --bg-surface: light-dark(#FFFFFF, #161D26);
+  --bg-subtle: light-dark(#F1F5F9, #1E293B);
+  --border-subtle: light-dark(#E2E8F0, #263140);
+  --text-primary: light-dark(#0F172A, #F1F5F9);
+  --text-muted: light-dark(#475569, #94A3B8);
+  --accent-winner: light-dark(#059669, #10B981);
+  --accent-winner-bg: light-dark(#ECFDF5, rgba(16, 185, 129, 0.12));
+  --accent-winner-border: light-dark(#A7F3D0, rgba(16, 185, 129, 0.35));
+  --bar-default: light-dark(#3B82F6, #60A5FA);
+  --bar-track: light-dark(#E2E8F0, #263140);
+  --badge-bg: light-dark(#F1F5F9, #243040);
+  --badge-text: light-dark(#334155, #CBD5E1);
+  --warn-bg: light-dark(#FEF3C7, rgba(245, 158, 11, 0.16));
+  --warn-text: light-dark(#92400E, #FBBF24);
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+}
+
+html,
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', 'Pretendard Variable', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessible focus outline */
+:focus-visible {
+  outline: 2px solid var(--accent-winner);
+  outline-offset: 2px;
+}
+
+/* Budget Tabs: single non-wrapping row with bottom underline indicator (WCAG 1.4.1) */
+.budget-tablist {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--border-subtle);
+  gap: 0.25rem;
+}
+
+.budget-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+.budget-tab {
+  position: relative;
+  flex: none;
+  padding: 0.625rem 1rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 150ms ease;
+}
+
+.budget-tab:hover {
+  color: var(--text-primary);
+}
+
+.budget-tab[aria-selected='true'] {
+  color: var(--text-primary);
+}
+
+.budget-tab[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  border-block-end: 3px solid var(--accent-winner);
+}
+
+/* Responsive comparison table using @container queries (Modern Web Guidance) */
+.table-wrapper {
+  container-type: inline-size;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.comparison-table thead th {
+  padding: 0.75rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.comparison-table tbody tr {
+  transition: background-color 150ms ease;
+}
+
+.comparison-table tbody tr:not(:last-child) td,
+.comparison-table tbody tr:not(:last-child) th {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.comparison-table tbody th,
+.comparison-table tbody td {
+  padding: 0.9rem 1rem;
+  vertical-align: middle;
+}
+
+.comparison-table tbody tr.is-winner {
+  background: var(--accent-winner-bg);
+}
+
+.comparison-table tbody tr.is-winner th {
+  box-shadow: inset 3px 0 0 0 var(--accent-winner);
+}
+
+/* Progress bar width transition respecting prefers-reduced-motion */
+.capacity-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capacity-bar-fill {
+    transition: none;
+  }
+}
+
+/* Stacked card transform on narrow containers (< 640px, e.g. 375px mobile) */
+@container (width < 640px) {
+  .table-wrapper {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .comparison-table,
+  .comparison-table tbody,
+  .comparison-table tr,
+  .comparison-table th,
+  .comparison-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .comparison-table thead {
+    display: none;
+  }
+
+  .comparison-table tbody tr {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.75rem;
+    margin-block-end: 0.75rem;
+    overflow: hidden;
+  }
+
+  .comparison-table tbody tr.is-winner {
+    border-color: var(--accent-winner-border);
+    background: var(--accent-winner-bg);
+  }
+
+  .comparison-table tbody tr.is-winner th {
+    box-shadow: none;
+  }
+
+  .comparison-table tbody tr:not(:last-child) td,
+  .comparison-table tbody tr:not(:last-child) th {
+    border-bottom: 0;
+  }
+
+  .comparison-table tbody th {
+    padding: 0.875rem 1rem 0.625rem;
+    border-bottom: 1px solid var(--border-subtle) !important;
+  }
+
+  .comparison-table tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.55rem 1rem;
+  }
+
+  .comparison-table tbody td::before {
+    content: attr(data-label);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+
+  .comparison-table tbody td.bar-cell {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    padding-block: 0.65rem;
+  }
+
+  .comparison-table tbody td:last-child {
+    padding-bottom: 0.875rem;
+  }
+}
+
+/* Native range slider accent */
+input[type='range'] {
+  accent-color: var(--accent-winner);
+}

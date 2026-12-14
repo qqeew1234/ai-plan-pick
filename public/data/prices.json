@@ -1,0 +1,73 @@
+{
+  "updatedAt": "2026-12-14T12:28:33.255Z",
+  "source": "BerriAI/litellm (model_prices_and_context_window.json)",
+  "license": "MIT",
+  "models": {
+    "gpt-5.6-sol": {
+      "inputPer1M": 5,
+      "cachedInputPer1M": 0.5,
+      "outputPer1M": 30,
+      "priceOrigin": "litellm"
+    },
+    "gpt-5.6-terra": {
+      "inputPer1M": 2,
+      "cachedInputPer1M": 0.2,
+      "outputPer1M": 12,
+      "priceOrigin": "litellm"
+    },
+    "gpt-5.6-luna": {
+      "inputPer1M": 0.2,
+      "cachedInputPer1M": 0.02,
+      "outputPer1M": 1.2,
+      "priceOrigin": "litellm"
+    },
+    "claude-opus-5-5": {
+      "inputPer1M": 4,
+      "cachedInputPer1M": 0.2,
+      "outputPer1M": 20,
+      "priceOrigin": "litellm"
+    },
+    "claude-sonnet-5-5": {
+      "inputPer1M": 2,
+      "cachedInputPer1M": 0.1,
+      "outputPer1M": 10,
+      "priceOrigin": "litellm"
+    },
+    "claude-haiku-4-5": {
+      "inputPer1M": 1,
+      "cachedInputPer1M": 0.1,
+      "outputPer1M": 5,
+      "priceOrigin": "litellm"
+    },
+    "gemini/gemini-4-carbon": {
+      "inputPer1M": 4,
+      "cachedInputPer1M": 0.2,
+      "outputPer1M": 20,
+      "priceOrigin": "litellm"
+    },
+    "gemini/gemini-4-neon": {
+      "inputPer1M": 3,
+      "cachedInputPer1M": 0.15,
+      "outputPer1M": 15,
+      "priceOrigin": "litellm"
+    },
+    "gemini/gemini-4-hydrogen": {
+      "inputPer1M": 1.5,
+      "cachedInputPer1M": 0.075,
+      "outputPer1M": 7.5,
+      "priceOrigin": "litellm"
+    },
+    "xai/grok-4.7": {
+      "inputPer1M": 2,
+      "cachedInputPer1M": 0.5,
+      "outputPer1M": 6,
+      "priceOrigin": "litellm"
+    },
+    "xai/grok-4.3": {
+      "inputPer1M": 1.25,
+      "cachedInputPer1M": 0.2,
+      "outputPer1M": 2.5,
+      "priceOrigin": "litellm"
+    }
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "providers": [
+    { "id": "openai", "name": "OpenAI", "color": "#10A37F" },
+    { "id": "anthropic", "name": "Anthropic", "color": "#D97757" },
+    { "id": "google", "name": "Google", "color": "#4285F4" },
+    { "id": "xai", "name": "xAI", "color": "#111827" }
+  ],
+  "plans": [
+    {
+      "id": "openai-plus-20",
+      "providerId": "openai",
+      "name": "ChatGPT Plus",
+      "priceUsd": 20,
+      "tierBucket": "20",
+      "tierRatioFrom": null,
+      "models": [
+        {
+          "id": "gpt-5.6-sol",
+          "displayName": "GPT-5.6 Sol",
+          "priceKey": "gpt-5.6-sol",
+          "score": 94.0,
+          "scoreSource": "curated",
+          "multiplierOverride": null,
+          "multiplierFallback": 21.82,
+          "multiplierSource": "community",
+          "matchTokens": ["ChatGPT Plus", "gpt-5.6-sol"],
+          "fallbackPrice": { "inputPer1M": 5.0, "cachedInputPer1M": 0.5, "outputPer1M": 30.0 }
+        },
+        {
+          "id": "gpt-5.6-terra",
+          "displayName": "GPT-5.6 Terra",
+          "priceKey": "gpt-5.6-terra",
+          "score": 88.0,
+          "scoreSource": "curated",
+          "multiplierOverride": null,
+          "multiplierFallback": 21.82,
+          "multiplierSource": "community",
+          "matchTokens": ["ChatGPT Plus", "gpt-5.6-sol"],
+          "fallbackPrice": { "inputPer1M": 2.0, "cachedInputPer1M": 0.2, "outputPer1M": 12.0 }
+        },
+        {
+          "id": "gpt-5.6-luna",
+          "displayName": "GPT-5.6 Luna",
+          "priceKey": "gpt-5.6-luna",
+          "score": 76.0,
+          "scoreSource": "curated",
+          "multiplierOverride": null,
+          "multiplierFallback": 21.82,
+          "multiplierSource": "community",
+          "matchTokens": ["ChatGPT Plus", "gpt-5.6-sol"],
+          "fallbackPrice": { "inputPer1M": 0.2, "cachedInputPer1M": 0.02, "outputPer1M": 1.2 }
+        }
+      ]
+    },
+    {
+      "id": "openai-pro-100",
+      "providerId": "openai",
+      "name": "ChatGPT Pro 5x",
+      "priceUsd": 100,
+      "tierBucket": "100",
+      "tierRatioFrom": { "planId": "openai-plus-20", "ratio": 5 },
+      "models": []
+    },
+    {
+      "id": "openai-pro-200",
+      "providerId": "openai",
+      "name": "ChatGPT Pro",
+      "priceUsd": 200,
+      "tierBucket": "200",
+      "tierRatioFrom": { "planId": "openai-plus-20", "ratio": 15 },
+      "models": []
+    },
+    {
+      "id": "anthropic-pro-20",
+      "providerId": "anthropic",
+      "name": "Claude Pro",
+      "priceUsd": 20,
+      "tierBucket": "20",
+      "tierRatioFrom": null,
+      "models": [
+        {
+          "id": "claude-opus-5-5",
+          "displayName": "Claude Opus 5.5",
+          "priceKey": "claude-opus-5-5",
+          "score": 96.0,
+          "scoreSource": "curated",
+          "multiplierOverride": null,
+          "multiplierFallback": 47.6,
+          "multiplierSource": "community",
+          "matchTokens": ["Claude Pro", "claude-opus-5.5"],
+          "fallbackPrice": { "inputPer1M": 4.0, "cachedInputPer1M": 0.2, "outputPer1M": 20.0 }
+        },
+        {
+          "id": "claude-sonnet-5-5",
+          "displayName": "Claude Sonnet 5.5",
+          "priceKey": "claude-sonnet-5-5",
+          "score": 91.0,
+          "scoreSource": "curated",
+          "multiplierOverride": null,
+          "multiplierFallback": 47.6,
+          "multiplierSource": "community",
+          "matchTokens": ["Claude Pro", "claude-opus-5.5"],
+          "fallbackPrice": { "inputPer1M": 2.0, "cachedInputPer1M": 0.1, "outputPer1M": 10.0 }
+        },
+        {
+          "id": "claude-haiku-4-5",
+          "displayName": "Claude Haiku 4.5",
+          "priceKey": "claude-haiku-4-5",
+          "score": 79.0,
+          "scoreSource": "curated",
+          "multiplierOverride": null,
+          "multiplierFallback": 47.6,
+          "multiplierSource": "community",
+          "matchTokens": ["Claude Pro", "claude-opus-5.5"],
+          "fallbackPrice": { "inputPer1M": 1.0, "cachedInputPer1M": 0.1, "outputPer1M": 5.0 }
+        }
+      ]
+    },
+    {
+      "id": "anthropic-max-100",
+      "providerId": "anthropic",
+      "name": "Claude Max 5x",
+      "priceUsd": 100,
+      "tierBucket": "100",
+      "tierRatioFrom": { "planId": "anthropic-pro-20", "ratio": 5 },
+      "models": []
+    },
+    {
+      "id": "anthropic-max-200",
+      "providerId": "anthropic",
+      "name": "Claude Max 20x",
+      "priceUsd": 200,
+      "tierBucket": "200",
+      "tierRatioFrom": { "planId": "anthropic-pro-20", "ratio": 20 },
+      "models": []
+    },
+    {
+      "id": "google-ai-pro-20",
+      "providerId": "google",
+      "name": "Google AI Pro",
+      "priceUsd": 19.99,
+      "tierBucket": "20",
+      "tierRatioFrom": null,
+      "models": [
+        {
+          "id": "gemini-4-carbon",
+          "displayName": "Gemini 4 Carbon",
+          "priceKey": "gemini/gemini-4-carbon",
+          "score": 95.0,
+          "scoreSource": "curated",
+          "multiplierOverride": null,
+          "multiplierFallback": 15.49,
+          "multiplierSource": "community",
+          "matchTokens": ["Google AI Pro", "gemini-4-carbon"],
+          "fallbackPrice": { "inputPer1M": 4.0, "cachedInputPer1M": 0.2, "outputPer1M": 20.0 }
+        },
+        {
+          "id": "gemini-4-neon",
+          "displayName": "Gemini 4 Neon",
+          "priceKey": "gemini/gemini-4-neon",
+          "score": 90.5,
+          "scoreSource": "curated",
+          "multiplierOverride": null,
+          "multiplierFallback": 20.72,
+          "multiplierSource": "community",
+          "matchTokens": ["Google AI Pro", "gemini-4-neon"],
+          "fallbackPrice": { "inputPer1M": 3.0, "cachedInputPer1M": 0.15, "outputPer1M": 15.0 }
+        },
+        {
+          "id": "gemini-4-hydrogen",
+          "displayName": "Gemini 4 Hydrogen",
+          "priceKey": "gemini/gemini-4-hydrogen",
+          "score": 84.0,
+          "scoreSource": "curated",
+          "multiplierOverride": null,
+          "multiplierFallback": 21.36,
+          "multiplierSource": "community",
+          "matchTokens": ["Google AI Pro", "gemini-4-hydrogen"],
+          "fallbackPrice": { "inputPer1M": 1.5, "cachedInputPer1M": 0.075, "outputPer1M": 7.5 }
+        }
+      ]
+    },
+    {
+      "id": "google-ai-ultra-100",
+      "providerId": "google",
+      "name": "Google AI Ultra",
+      "priceUsd": 99.99,
+      "tierBucket": "100",
+      "tierRatioFrom": null,
+      "models": [
+        {
+          "id": "gemini-4-carbon",
+          "displayName": "Gemini 4 Carbon",
+          "priceKey": "gemini/gemini-4-carbon",
+          "score": 95.0,
+          "scoreSource": "curated",
+          "multiplierOverride": null,
+          "multiplierFallback": 13.68,
+          "multiplierSource": "community",
+          "matchTokens": ["Google AI Ultra", "gemini-4-carbon"],
+          "fallbackPrice": { "inputPer1M": 4.0, "cachedInputPer1M": 0.2, "outputPer1M": 20.0 }
+        },
+        {
+          "id": "gemini-4-neon",
+          "displayName": "Gemini 4 Neon",
+          "priceKey": "gemini/gemini-4-neon",
+          "score": 90.5,
+          "scoreSource": "curated",
+          "multiplierOverride": null,
+          "multiplierFallback": 14.33,
+          "multiplierSource": "community",
+          "matchTokens": ["Google AI Ultra", "gemini-4-neon"],
+          "fallbackPrice": { "inputPer1M": 3.0, "cachedInputPer1M": 0.15, "outputPer1M": 15.0 }
+        },
+        {
+          "id": "gemini-4-hydrogen",
+          "displayName": "Gemini 4 Hydrogen",
+          "priceKey": "gemini/gemini-4-hydrogen",
+          "score": 84.0,
+          "scoreSource": "curated",
+          "multiplierOverride": null,
+          "multiplierFallback": 15.5,
+          "multiplierSource": "community",
+          "matchTokens": ["Google AI Ultra", "gemini-4-neon"],
+          "fallbackPrice": { "inputPer1M": 1.5, "cachedInputPer1M": 0.075, "outputPer1M": 7.5 }
+        }
+      ]
+    },
+    {
+      "id": "google-ai-ultra-200",
+      "providerId": "google",
+      "name": "Google AI Ultra Max",
+      "priceUsd": 249.99,
+      "tierBucket": "200",
+      "tierRatioFrom": { "planId": "google-ai-pro-20", "ratio": 15 },
+      "models": []
+    },
+    {
+      "id": "xai-supergrok-30",
+      "providerId": "xai",
+      "name": "X Premium+ / Grok",
+      "priceUsd": 30,
+      "tierBucket": "20",
+      "tierRatioFrom": null,
+      "models": [
+        {
+          "id": "grok-4.7",
+          "displayName": "Grok 4.7",
+          "priceKey": "xai/grok-4.7",
+          "score": 91.5,
+          "scoreSource": "curated",
+          "multiplierOverride": null,
+          "multiplierFallback": 30.8,
+          "multiplierSource": "community",
+          "matchTokens": ["X Premium", "grok-4.7"],
+          "fallbackPrice": { "inputPer1M": 2.0, "cachedInputPer1M": 0.5, "outputPer1M": 6.0 }
+        },
+        {
+          "id": "grok-4.3",
+          "displayName": "Grok 4.3",
+          "priceKey": "xai/grok-4.3",
+          "score": 83.0,
+          "scoreSource": "curated",
+          "multiplierOverride": null,
+          "multiplierFallback": 30.8,
+          "multiplierSource": "community",
+          "matchTokens": ["X Premium", "grok-4.7"],
+          "fallbackPrice": { "inputPer1M": 1.25, "cachedInputPer1M": 0.2, "outputPer1M": 2.5 }
+        }
+      ]
+    },
+    {
+      "id": "xai-supergrok-heavy-200",
+      "providerId": "xai",
+      "name": "SuperGrok Heavy",
+      "priceUsd": 300,
+      "tierBucket": "200",
+      "tierRatioFrom": { "planId": "xai-supergrok-30", "ratio": 12 },
+      "models": []
+    }
+  ]
+}
