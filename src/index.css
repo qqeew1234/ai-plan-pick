@@ -18,6 +18,8 @@
   --accent-winner-on: light-dark(#FFFFFF, #0B2922);
   --accent-winner-bg: light-dark(#E1F1E9, rgba(53, 196, 156, 0.14));
   --accent-winner-border: light-dark(#9FD4C1, rgba(53, 196, 156, 0.42));
+  /* Deep green for text on the winner tint (Stitch: accent on-tint) */
+  --accent-winner-deep: light-dark(#0B3D33, #A7F3DC);
   --bar-default: light-dark(#454B54, #A7B0BC);
   --bar-graphite: light-dark(#454B54, #A7B0BC);
   --bar-track: light-dark(#ECEAE2, #22262E);
@@ -101,6 +103,13 @@ h3 {
   background-color: var(--bg-surface);
   color: var(--text-primary);
   box-shadow: var(--shadow-segment);
+}
+
+/* Compact segmented buttons (header language toggle, per Stitch mock) */
+.seg-btn-sm {
+  padding: 4px 10px;
+  font-size: 12px;
+  line-height: 16px;
 }
 
 /* Budget Tabs: single non-wrapping row with bottom underline indicator (WCAG 1.4.1) */

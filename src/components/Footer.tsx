@@ -11,12 +11,12 @@ export function Footer({ t, sources }: FooterProps) {
   const ccSources = sources.filter((s) => !s.license.toUpperCase().includes('MIT'));
 
   return (
-    <footer className="mt-10 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-      <div className="mx-auto max-w-[72rem] space-y-2.5 px-4 py-6 text-xs leading-relaxed text-[var(--text-muted)] sm:px-6">
+    <footer className="mt-8 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+      <div className="mx-auto max-w-[72rem] space-y-2.5 px-4 py-6 text-xs leading-5 text-[var(--text-muted)] sm:px-6">
         <div className="space-y-1">
           {mitSources.length > 0 && (
             <p>
-              {t.footerApiPrices} —{' '}
+              {t.footerApiPrices}{' '}
               {mitSources.map((src, idx) => (
                 <span key={src.name}>
                   {idx > 0 ? ' / ' : ''}
@@ -35,7 +35,7 @@ export function Footer({ t, sources }: FooterProps) {
           )}
           {ccSources.length > 0 && (
             <p>
-              {t.footerMultipliers} —{' '}
+              {t.footerMultipliers}{' '}
               {ccSources.map((src, idx) => (
                 <span key={src.name}>
                   {idx > 0 ? ' / ' : ''}

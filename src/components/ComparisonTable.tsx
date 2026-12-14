@@ -87,13 +87,13 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                             aria-hidden="true"
                           />
                           <div className="min-w-0">
-                            <div className="flex flex-wrap items-center gap-1.5">
-                              <span className="font-semibold text-[var(--text-primary)]">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="text-[15px] font-semibold text-[var(--text-primary)]">
                                 {row.planName}
                               </span>
                               {row.isWinner && (
                                 <span
-                                  className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold"
+                                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold"
                                   style={{
                                     backgroundColor: 'var(--accent-winner)',
                                     color: 'var(--accent-winner-on)',
@@ -104,7 +104,7 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                                 </span>
                               )}
                             </div>
-                            <div className="text-xs text-[var(--text-muted)]">
+                            <div className="mt-0.5 text-[13px] text-[var(--text-muted)]">
                               {row.providerName} ·{' '}
                               <span className="tabular-nums font-medium text-[var(--text-primary)]">
                                 {formatPrice(row.priceUsd)}
@@ -119,11 +119,11 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                     <td data-label={t.colModel}>
                       <div className="flex flex-col items-end gap-1 sm:items-start">
                         <div className="flex flex-wrap items-center justify-end gap-1.5 sm:justify-start">
-                          <span className="font-medium text-[var(--text-primary)]">
+                          <span className="text-[14px] font-medium text-[var(--text-primary)]">
                             {row.model.displayName}
                           </span>
                           <span
-                            className="rounded px-1.5 py-0.5 text-[11px] font-medium"
+                            className="rounded-[6px] px-1.5 py-0.5 text-[11px] font-semibold"
                             style={{
                               backgroundColor: 'var(--badge-bg)',
                               color: 'var(--badge-text)',
@@ -133,7 +133,7 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                           </span>
                           {row.belowCutline && (
                             <span
-                              className="rounded px-1.5 py-0.5 text-[11px] font-medium"
+                              className="rounded-[6px] px-1.5 py-0.5 text-[11px] font-semibold"
                               style={{
                                 backgroundColor: 'var(--warn-bg)',
                                 color: 'var(--warn-text)',
@@ -148,7 +148,7 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                             type="button"
                             onClick={() => toggleExpand(row.planId)}
                             aria-expanded={isExpanded}
-                            className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--text-primary)] cursor-pointer"
                           >
                             <ChevronDown
                               className={`h-3 w-3 transition-transform ${
@@ -163,7 +163,7 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                     </td>
 
                     <td data-label={t.colScore} className="sm:text-right">
-                      <span className="tabular-nums text-sm font-semibold text-[var(--text-primary)]">
+                      <span className="tabular-nums text-[15px] font-semibold text-[var(--text-primary)]">
                         {row.model.score.toFixed(1)}
                       </span>
                     </td>
@@ -196,9 +196,9 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                           )}
                         </div>
                         <span
-                          className={`tabular-nums w-12 text-right text-sm font-bold ${
+                          className={`tabular-nums w-12 text-right text-[14px] font-bold ${
                             row.isWinner
-                              ? 'text-[var(--accent-winner)]'
+                              ? 'text-[var(--accent-winner-deep)]'
                               : row.belowCutline
                                 ? 'text-[var(--text-muted)]'
                                 : 'text-[var(--text-primary)]'
@@ -215,7 +215,13 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                     >
                       {metric === 'api-value' ? (
                         <div className="text-right">
-                          <div className="tabular-nums text-[15px] font-bold text-[var(--text-primary)]">
+                          <div
+                            className={`tabular-nums text-[15px] font-bold ${
+                              row.belowCutline
+                                ? 'text-[var(--text-muted)]'
+                                : 'text-[var(--text-primary)]'
+                            }`}
+                          >
                             ×{row.model.multiplier.toFixed(1)}
                           </div>
                           <div className="tabular-nums text-xs text-[var(--text-muted)]">
@@ -224,7 +230,13 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                         </div>
                       ) : (
                         <div className="text-right">
-                          <div className="tabular-nums text-[15px] font-bold text-[var(--text-primary)]">
+                          <div
+                            className={`tabular-nums text-[15px] font-bold ${
+                              row.belowCutline
+                                ? 'text-[var(--text-muted)]'
+                                : 'text-[var(--text-primary)]'
+                            }`}
+                          >
                             {t.approxTasks(row.displayMonthlyTasks.toLocaleString())}
                           </div>
                           <div className="tabular-nums text-xs text-[var(--text-muted)]">
@@ -240,6 +252,19 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                   {isExpanded && hasMultiple && (
                     <tr className="pareto-detail-row">
                       <td colSpan={5} className="pareto-detail-cell">
+                        <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+                          <span className="font-bold uppercase tracking-wider">
+                            {t.paretoFrontierTitle(
+                              row.planName,
+                              `${formatPrice(row.priceUsd)}${t.perMonth}`
+                            )}
+                          </span>
+                          {mode === 'balanced' && row.cutlineScore > 0 && (
+                            <span className="tabular-nums">
+                              {t.cutlineScoreNote(row.cutlineScore.toFixed(1))}
+                            </span>
+                          )}
+                        </div>
                         <div className="grid gap-1.5">
                           {row.paretoModels.map((m) => {
                             const selected = m.id === row.model.id;
@@ -249,19 +274,29 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                               m.score < row.cutlineScore;
                             const effectiveCost =
                               m.multiplier > 0 ? m.taskCost / m.multiplier : m.taskCost;
+                            const strongText =
+                              isBelowCutline && !selected
+                                ? 'text-[var(--text-muted)]'
+                                : 'text-[var(--text-primary)]';
                             return (
                               <div
                                 key={m.id}
-                                className={`flex flex-wrap items-center justify-between gap-2 rounded-lg px-3 py-2 text-xs ${
+                                className={`flex flex-wrap items-center justify-between gap-3 rounded-lg border px-3.5 py-2.5 text-xs ${
                                   selected
-                                    ? 'border border-[var(--accent-winner-border)] bg-[var(--accent-winner-bg)]'
-                                    : `bg-[var(--bg-surface)] border border-[var(--border-subtle)] ${
-                                        isBelowCutline ? 'opacity-70' : ''
-                                      }`
+                                    ? 'border-[var(--accent-winner)] bg-[var(--accent-winner-bg)]'
+                                    : isBelowCutline
+                                      ? 'border-[var(--border-subtle)] bg-[var(--bg-whisper-low)]'
+                                      : 'border-[var(--border-subtle)] bg-[var(--bg-surface)]'
                                 }`}
                               >
                                 <div className="flex items-center gap-2">
-                                  <span className="font-semibold text-[var(--text-primary)]">
+                                  <span
+                                    className={`font-semibold ${
+                                      isBelowCutline && !selected
+                                        ? 'text-[var(--text-muted)]'
+                                        : 'text-[var(--text-primary)]'
+                                    }`}
+                                  >
                                     {m.displayName}
                                   </span>
                                   {selected && (
@@ -290,23 +325,23 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                                 <div className="tabular-nums flex flex-wrap items-center gap-4 text-[var(--text-muted)]">
                                   <span>
                                     {t.colScore}:{' '}
-                                    <strong className="text-[var(--text-primary)]">
+                                    <strong className={strongText}>
                                       {m.score.toFixed(1)}
                                     </strong>
                                   </span>
                                   <span>
-                                    <strong className="text-[var(--text-primary)]">
+                                    <strong className={strongText}>
                                       ×{m.multiplier.toFixed(1)}
                                     </strong>
                                   </span>
                                   <span>
                                     {t.costPerTask}:{' '}
-                                    <strong className="text-[var(--text-primary)]">
+                                    <strong className={strongText}>
                                       {formatCostPerTask(effectiveCost)}
                                     </strong>
                                   </span>
                                   <span>
-                                    <strong className="text-[var(--text-primary)]">
+                                    <strong className={strongText}>
                                       {t.approxTasks(
                                         formatMonthlyTasks(m.monthlyTasks).toLocaleString()
                                       )}

@@ -104,7 +104,7 @@ export function ControlBar({
           })}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2.5">
           {/* Metric Toggle: Monthly Tasks vs API Value / $1 */}
           <div className="seg-group" role="group" aria-label={t.metricLabel}>
             <button
@@ -151,22 +151,31 @@ export function ControlBar({
 
       {/* Inline Cutline Slider when Balanced mode is active */}
       {mode === 'balanced' && (
-        <div className="flex flex-wrap items-center gap-3 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-[13px]">
-          <span className="font-medium text-[var(--text-muted)]">{t.cutlineLabel}</span>
-          <input
-            type="range"
-            min={CUTLINE_MIN_PERCENT}
-            max={CUTLINE_MAX_PERCENT}
-            step={1}
-            value={Math.round(cutlineRatio * 100)}
-            onChange={(e) => onCutlineRatioChange(Number(e.target.value) / 100)}
-            aria-label={t.cutlineLabel}
-            className="w-36 cursor-pointer sm:w-44"
-          />
-          <span className="tabular-nums font-semibold text-[var(--text-primary)]">
-            ≥ {Math.round(cutlineRatio * 100)}%
-            {cutlineScore > 0 ? ` (${cutlineScore.toFixed(1)}+)` : ''}
-          </span>
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 text-[13px]">
+          <div className="flex flex-wrap items-center gap-3">
+            <label
+              htmlFor="cutline-slider"
+              className="text-xs font-bold uppercase tracking-[0.04em] text-[var(--text-muted)]"
+            >
+              {t.cutlineLabel}
+            </label>
+            <input
+              id="cutline-slider"
+              type="range"
+              min={CUTLINE_MIN_PERCENT}
+              max={CUTLINE_MAX_PERCENT}
+              step={1}
+              value={Math.round(cutlineRatio * 100)}
+              onChange={(e) => onCutlineRatioChange(Number(e.target.value) / 100)}
+              aria-label={t.cutlineLabel}
+              className="w-40 cursor-pointer sm:w-52"
+            />
+            <span className="tabular-nums font-semibold text-[var(--text-primary)]">
+              ≥ {Math.round(cutlineRatio * 100)}%
+              {cutlineScore > 0 ? ` (${cutlineScore.toFixed(1)}+)` : ''}
+            </span>
+          </div>
+          <span className="text-xs text-[var(--text-muted)]">{t.cutlineHint}</span>
         </div>
       )}
 
@@ -215,7 +224,8 @@ export function ControlBar({
                 type="button"
                 onClick={() => setSlidersOpen((o) => !o)}
                 aria-expanded={slidersOpen}
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-[13px] font-semibold text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+                aria-controls="custom-tokens-panel"
+                className="inline-flex min-h-9 items-center gap-1.5 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-[13px] font-semibold text-[var(--text-primary)] cursor-pointer"
               >
                 <SlidersHorizontal className="h-3.5 w-3.5" />
                 <span>{t.customizeTokens}</span>
@@ -227,11 +237,14 @@ export function ControlBar({
           </div>
 
           {slidersOpen && (
-            <div className="grid gap-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:grid-cols-3">
-              <label className="block space-y-1.5">
-                <div className="flex items-center justify-between text-xs font-medium">
-                  <span className="text-[var(--text-muted)]">{t.inputTokens}</span>
-                  <span className="tabular-nums font-semibold text-[var(--text-primary)]">
+            <div
+              id="custom-tokens-panel"
+              className="grid gap-5 rounded-[16px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:grid-cols-3 sm:p-5"
+            >
+              <label className="block space-y-2">
+                <div className="flex items-center justify-between text-[13px]">
+                  <span className="font-medium text-[var(--text-muted)]">{t.inputTokens}</span>
+                  <span className="tabular-nums font-bold text-[var(--text-primary)]">
                     {task.inputTokens.toLocaleString()}
                   </span>
                 </div>
@@ -246,10 +259,10 @@ export function ControlBar({
                 />
               </label>
 
-              <label className="block space-y-1.5">
-                <div className="flex items-center justify-between text-xs font-medium">
-                  <span className="text-[var(--text-muted)]">{t.cacheHitRate}</span>
-                  <span className="tabular-nums font-semibold text-[var(--text-primary)]">
+              <label className="block space-y-2">
+                <div className="flex items-center justify-between text-[13px]">
+                  <span className="font-medium text-[var(--text-muted)]">{t.cacheHitRate}</span>
+                  <span className="tabular-nums font-bold text-[var(--text-primary)]">
                     {Math.round(task.cacheHitRate * 100)}%
                   </span>
                 </div>
@@ -266,10 +279,10 @@ export function ControlBar({
                 />
               </label>
 
-              <label className="block space-y-1.5">
-                <div className="flex items-center justify-between text-xs font-medium">
-                  <span className="text-[var(--text-muted)]">{t.outputTokens}</span>
-                  <span className="tabular-nums font-semibold text-[var(--text-primary)]">
+              <label className="block space-y-2">
+                <div className="flex items-center justify-between text-[13px]">
+                  <span className="font-medium text-[var(--text-muted)]">{t.outputTokens}</span>
+                  <span className="tabular-nums font-bold text-[var(--text-primary)]">
                     {task.outputTokens.toLocaleString()}
                   </span>
                 </div>

@@ -71,20 +71,20 @@ export function Header({ lang, onLangChange, t }: HeaderProps) {
         <div className="min-w-0">
           <div className="flex items-center gap-2.5">
             <LogoMark className="h-8 w-8 shrink-0" />
-            <h1 className="text-[22px] font-extrabold leading-7 tracking-tight text-[var(--text-primary)]">
+            <h1 className="text-[22px] font-extrabold leading-tight tracking-[-0.02em] text-[var(--text-primary)]">
               AiPlanPick
             </h1>
           </div>
-          <p className="mt-0.5 text-[13px] leading-5 text-[var(--text-muted)]">{t.tagline}</p>
+          <p className="mt-1 text-[13px] leading-[18px] text-[var(--text-muted)]">{t.tagline}</p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           <div className="seg-group" role="group" aria-label="Language">
             <button
               type="button"
               onClick={() => onLangChange('en')}
               aria-pressed={lang === 'en'}
-              className="seg-btn"
+              className="seg-btn seg-btn-sm"
             >
               EN
             </button>
@@ -92,7 +92,7 @@ export function Header({ lang, onLangChange, t }: HeaderProps) {
               type="button"
               onClick={() => onLangChange('ko')}
               aria-pressed={lang === 'ko'}
-              className="seg-btn"
+              className="seg-btn seg-btn-sm"
             >
               KO
             </button>

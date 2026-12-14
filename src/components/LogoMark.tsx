@@ -21,9 +21,9 @@ export function LogoMark({ className = 'h-8 w-8 shrink-0' }: LogoMarkProps) {
         stroke="#26292F"
         strokeWidth="1"
       />
-      <rect x="6" y="7.5" width="20" height="4.5" rx="2.25" fill="#35C49C" />
-      <rect x="6" y="14.25" width="13.5" height="4" rx="2" fill="#A7B0BC" />
-      <rect x="6" y="20.75" width="8.5" height="4" rx="2" fill="#59606A" />
+      <rect x="6" y="7.5" width="20" height="4.5" rx="2.25" fill="#0E7C66" />
+      <rect x="6" y="14.25" width="13.5" height="4" rx="2" fill="#59606A" />
+      <rect x="6" y="20.75" width="8.5" height="4" rx="2" fill="#9AA3AD" />
     </svg>
   );
 }

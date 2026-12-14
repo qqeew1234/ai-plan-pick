@@ -19,6 +19,9 @@ export interface Translations {
   monthlyApiValueSub: (usd: string) => string;
   multiplierSub: (m: string) => string;
   cutlineLabel: string;
+  cutlineHint: string;
+  paretoFrontierTitle: (plan: string, price: string) => string;
+  cutlineScoreNote: (score: string) => string;
   showModels: (n: number) => string;
   costPerTask: string;
   selectedBadge: string;
@@ -88,6 +91,9 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     monthlyApiValueSub: (usd) => `$${usd}/mo API value`,
     multiplierSub: (m) => `×${m} API value`,
     cutlineLabel: 'Min score cutline',
+    cutlineHint: 'Models below threshold are marked amber',
+    paretoFrontierTitle: (plan, price) => `Pareto Frontier Models — ${plan} (${price})`,
+    cutlineScoreNote: (score) => `Cutline: ≥ ${score} score`,
     showModels: (n) => `${n} models`,
     costPerTask: 'Cost / task',
     selectedBadge: 'Selected',
@@ -151,9 +157,8 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         a: 'A scheduled GitHub Actions workflow runs daily at 03:00 UTC to fetch updated API prices and community multipliers. If an upstream source changes format or fails, AiPlanPick safely retains the last verified values.',
       },
     ],
-    footerApiPrices: 'API Prices: BerriAI/litellm (MIT) / pydantic/genai-prices (MIT)',
-    footerMultipliers:
-      'Subscription Multipliers: mahonzhan/awesome-coding-plan (CC BY 4.0) + AiPlanPick estimates',
+    footerApiPrices: 'API Prices:',
+    footerMultipliers: 'Subscription Multipliers:',
     footerModifiedNote: 'Modified and reprocessed by AiPlanPick for normalized comparison.',
     footerDisclaimer:
       'Disclaimer: Estimated task volumes are approximations and may vary with usage patterns, prompt cache hit rates, and provider policy changes.',
@@ -182,6 +187,9 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     monthlyApiValueSub: (usd) => `월 $${usd} API 가치`,
     multiplierSub: (m) => `API ×${m}배`,
     cutlineLabel: '최소 성능 컷라인',
+    cutlineHint: '컷라인 미만 모델은 앰버로 표시됩니다',
+    paretoFrontierTitle: (plan, price) => `파레토 프론티어 모델 — ${plan} (${price})`,
+    cutlineScoreNote: (score) => `컷라인: ≥ ${score}점`,
     showModels: (n) => `모델 ${n}개`,
     costPerTask: '작업당 비용',
     selectedBadge: '선택됨',
@@ -245,9 +253,8 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         a: 'GitHub Actions가 매일 UTC 03:00(한국 시간 낮 12:00)에 최신 단가와 배수 데이터를 자동 수집·검증합니다. 외부 문서 구조가 바뀌어도 기존 정상 값을 안전하게 유지합니다.',
       },
     ],
-    footerApiPrices: 'API 단가: BerriAI/litellm (MIT) / pydantic/genai-prices (MIT)',
-    footerMultipliers:
-      '구독 배수: mahonzhan/awesome-coding-plan (CC BY 4.0) + AiPlanPick 보정치',
+    footerApiPrices: 'API 단가:',
+    footerMultipliers: '구독 배수:',
     footerModifiedNote: '원본 데이터를 AiPlanPick 기준에 맞게 변경 및 재가공하여 사용합니다.',
     footerDisclaimer:
       '면책 고지: 표시된 월 예상 작업량은 추정치이며 실제 할당량은 사용 패턴, 캐시 적중률, 제공사 정책 변경에 따라 달라질 수 있습니다.',
