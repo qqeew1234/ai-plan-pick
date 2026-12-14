@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>AiPlanPick — Compare $20, $100 &amp; $200 AI Plans by Real Task Volume</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Outfit', 'Pretendard Variable', 'sans-serif'],
+            headline: ['Outfit', 'Pretendard Variable', 'sans-serif'],
+            body: ['Pretendard Variable', 'Outfit', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            porcelain: '#F5F4EF',
+            surface: '#FFFFFF',
+            whisper: '#ECEAE2',
+            hairline: '#D9D7CC',
+            ink: '#17191D',
+            slate: '#59606A',
+            signal: '#0E7C66',
+            'signal-tint': '#E1F1E9',
+            graphite: '#454B54',
+            amber: '#B45309',
+            'amber-tint': '#FBF0DC',
+          },
+          borderRadius: {
+            sm: '6px',
+            md: '10px',
+            lg: '16px',
+            xl: '20px',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root,
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg-canvas: #F5F4EF;
+      --bg-surface: #FFFFFF;
+      --bg-whisper: #ECEAE2;
+      --bg-whisper-low: #F0EEE6;
+      --bg-whisper-high: #E2E0D4;
+      --border-hairline: #D9D7CC;
+      --border-variant: #C9C7B8;
+      --text-ink: #17191D;
+      --text-muted: #59606A;
+      --accent-signal: #0E7C66;
+      --accent-on: #FFFFFF;
+      --accent-tint: #E1F1E9;
+      --accent-on-tint: #0B3D33;
+      --accent-tint-border: #9FD4C1;
+      --bar-graphite: #454B54;
+      --bar-track: #ECEAE2;
+      --badge-bg: #ECEAE2;
+      --badge-text: #26292F;
+      --warn-bg: #FBF0DC;
+      --warn-text: #7A3A06;
+      --warn-accent: #B45309;
+      --shadow-segment: 0 1px 2px rgba(23, 25, 29, 0.06);
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-canvas: #101216;
+      --bg-surface: #1A1D23;
+      --bg-whisper: #22262E;
+      --bg-whisper-low: #1E2229;
+      --bg-whisper-high: #2A2F3A;
+      --border-hairline: #30353F;
+      --border-variant: #3D4350;
+      --text-ink: #F1F2EC;
+      --text-muted: #9AA3AD;
+      --accent-signal: #35C49C;
+      --accent-on: #0B2922;
+      --accent-tint: rgba(53, 196, 156, 0.14);
+      --accent-on-tint: #A7F3DC;
+      --accent-tint-border: rgba(53, 196, 156, 0.42);
+      --bar-graphite: #A7B0BC;
+      --bar-track: #22262E;
+      --badge-bg: #262B35;
+      --badge-text: #D1D6DE;
+      --warn-bg: rgba(245, 181, 68, 0.14);
+      --warn-text: #F5B544;
+      --warn-accent: #F5B544;
+      --shadow-segment: 0 1px 2px rgba(0, 0, 0, 0.28);
+    }
+
+    html, body {
+      background-color: var(--bg-canvas);
+      color: var(--text-ink);
+      font-family: 'Pretendard Variable', 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .font-outfit {
+      font-family: 'Outfit', 'Pretendard Variable', sans-serif;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-signal);
+      outline-offset: 2px;
+    }
+
+    /* Segmented controls */
+    .seg-group {
+      display: inline-flex;
+      background-color: var(--bg-whisper);
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border-radius: 6px;
+      padding: 6px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 18px;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease, transform 100ms ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover {
+      color: var(--text-ink);
+    }
+
+    .seg-btn:active {
+      transform: translateY(-1px);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background-color: var(--bg-surface);
+      color: var(--text-ink);
+      box-shadow: var(--shadow-segment);
+    }
+
+    /* Budget tier tabs */
+    .budget-tablist {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--border-hairline);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .budget-tablist::-webkit-scrollbar {
+      display: none;
+    }
+
+    .budget-tab {
+      position: relative;
+      flex: none;
+      padding: 10px 16px;
+      font-family: 'Outfit', 'Pretendard Variable', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 150ms ease;
+    }
+
+    .budget-tab:hover {
+      color: var(--text-ink);
+    }
+
+    .budget-tab[aria-selected="true"] {
+      color: var(--text-ink);
+    }
+
+    .budget-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: -1px;
+      height: 3px;
+      background-color: var(--accent-signal);
+    }
+
+    /* Preset chips */
+    .preset-chip {
+      border-radius: 9999px;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+      white-space: nowrap;
+    }
+
+    .preset-chip:hover {
+      color: var(--text-ink);
+      border-color: var(--border-variant);
+    }
+
+    .preset-chip[aria-pressed="true"] {
+      background-color: var(--accent-tint);
+      border-color: var(--accent-signal);
+      color: var(--text-ink);
+    }
+
+    /* Native range slider */
+    input[type="range"] {
+      accent-color: var(--accent-signal);
+      cursor: pointer;
+    }
+
+    /* Comparison table */
+    .table-wrapper {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      overflow-x: auto;
+      container-type: inline-size;
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: left;
+    }
+
+    .comparison-table thead th {
+      background-color: var(--bg-whisper);
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 12px 16px;
+      font-family: 'Outfit', 'Pretendard Variable', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 18px;
+      white-space: nowrap;
+    }
+
+    .comparison-table tbody tr {
+      transition: background-color 150ms ease;
+    }
+
+    .comparison-table tbody tr:not(.is-winner):not(.pareto-detail-row):hover {
+      background-color: var(--bg-whisper-low);
+    }
+
+    .comparison-table tbody tr:not(:last-child) th,
+    .comparison-table tbody tr:not(:last-child) td {
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .comparison-table tbody th,
+    .comparison-table tbody td {
+      padding: 14px 16px;
+      vertical-align: middle;
+    }
+
+    .comparison-table tbody tr.is-winner {
+      background-color: var(--accent-tint);
+    }
+
+    .comparison-table tbody tr.is-winner th {
+      box-shadow: inset 3px 0 0 0 var(--accent-signal);
+    }
+
+    .comparison-table tbody tr.is-below-cutline {
+      background-color: var(--bg-surface);
+    }
+
+    .comparison-table tbody tr.pareto-detail-row {
+      background-color: var(--bg-whisper-low);
+    }
+
+    .comparison-table tbody td.pareto-detail-cell {
+      padding: 14px 16px;
+    }
+
+    .capacity-bar-fill {
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .capacity-bar-fill {
+        transition: none;
+      }
+    }
+
+    /* Mobile stacked cards at <640px container width */
+    @container not (min-width: 640px) {
+      .table-wrapper {
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        overflow: visible;
+      }
+
+      .comparison-table,
+      .comparison-table tbody,
+      .comparison-table tr,
+      .comparison-table th,
+      .comparison-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .comparison-table thead {
+        display: none;
+      }
+
+      .comparison-table tbody tr {
+        background-color: var(--bg-surface);
+        border: 1px solid var(--border-hairline);
+        border-radius: 16px;
+        margin-bottom: 12px;
+        overflow: hidden;
+      }
+
+      .comparison-table tbody tr.is-winner {
+        background-color: var(--accent-tint);
+        border-color: var(--accent-tint-border);
+      }
+
+      .comparison-table tbody tr.is-winner th {
+        box-shadow: none;
+      }
+
+      .comparison-table tbody tr:not(:last-child) th,
+      .comparison-table tbody tr:not(:last-child) td {
+        border-bottom: 0;
+      }
+
+      .comparison-table tbody th {
+        padding: 14px 16px 10px;
+        border-bottom: 1px solid var(--border-hairline) !important;
+      }
+
+      .comparison-table tbody td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 9px 16px;
+      }
+
+      .comparison-table tbody td::before {
+        content: attr(data-label);
+        color: var(--text-muted);
+        font-size: 12px;
+        font-weight: 600;
+        flex-shrink: 0;
+      }
+
+      .comparison-table tbody td.bar-cell {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding-block: 10px;
+      }
+
+      .comparison-table tbody td:last-child {
+        padding-bottom: 14px;
+      }
+
+      .comparison-table tbody tr.pareto-detail-row {
+        margin-top: -6px;
+        margin-bottom: 12px;
+      }
+
+      .comparison-table tbody td.pareto-detail-cell {
+        display: block;
+        padding: 12px;
+      }
+
+      .comparison-table tbody td.pareto-detail-cell::before {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <a href="#comparison-table" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[10px] focus:bg-[var(--bg-surface)] focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--text-ink)]">
+    Skip to comparison table
+  </a>
+
+  <!-- 1. Sticky Header -->
+  <header class="sticky top-0 z-30 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+    <div class="mx-auto flex max-w-[72rem] flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+      <!-- Left-aligned brand block -->
+      <div class="min-w-0">
+        <div class="flex items-center gap-2.5">
+          <!-- Dark rounded-square logo mark with three stacked horizontal bars: green, graphite, gray -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" class="h-8 w-8 shrink-0" aria-hidden="true">
+            <rect x="1" y="1" width="30" height="30" rx="7" fill="#17191D" stroke="#26292F" stroke-width="1" />
+            <rect x="6" y="7.5" width="20" height="4.5" rx="2.25" fill="#0E7C66" />
+            <rect x="6" y="14.25" width="13.5" height="4" rx="2" fill="#59606A" />
+            <rect x="6" y="20.75" width="8.5" height="4" rx="2" fill="#9AA3AD" />
+          </svg>
+          <span class="font-outfit text-[22px] font-extrabold leading-tight tracking-[-0.02em] text-[var(--text-ink)]">AiPlanPick</span>
+        </div>
+        <p id="header-tagline" class="mt-1 text-[13px] leading-[18px] text-[var(--text-muted)]">
+          Compare real task volume across $20, $100, and $200 AI plans — best plan = 100%
+        </p>
+      </div>
+
+      <!-- Right controls: EN/KO pill + Sun/Moon icon button -->
+      <div class="flex items-center gap-2.5">
+        <div class="seg-group" role="group" aria-label="Language">
+          <button type="button" id="lang-en" aria-pressed="true" class="seg-btn !px-2.5 !py-1 !text-xs">EN</button>
+          <button type="button" id="lang-ko" aria-pressed="false" class="seg-btn !px-2.5 !py-1 !text-xs">KO</button>
+        </div>
+        <button type="button" id="theme-toggle" aria-label="Switch to dark theme" title="Switch to dark theme" class="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-muted)] transition-colors hover:text-[var(--text-ink)] cursor-pointer">
+          <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Column (centered, max-w 72rem) -->
+  <main class="mx-auto w-full max-w-[72rem] flex-1 space-y-6 px-4 py-6 sm:px-6">
+
+    <!-- 2. Control Bar -->
+    <section aria-label="Comparison controls" class="space-y-3.5">
+      <!-- Row 1: Budget tier tabs + Segmented toggles -->
+      <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div role="tablist" aria-label="Budget tier" class="budget-tablist">
+          <button type="button" role="tab" data-tier="20" aria-selected="true" class="budget-tab tabular-nums">$20</button>
+          <button type="button" role="tab" data-tier="100" aria-selected="false" class="budget-tab tabular-nums">$100</button>
+          <button type="button" role="tab" data-tier="200" aria-selected="false" class="budget-tab tabular-nums">$200</button>
+          <button type="button" role="tab" data-tier="best" aria-selected="false" class="budget-tab">Best Tier</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="seg-group" role="group" aria-label="Compare metric">
+            <button type="button" data-metric="tasks" aria-pressed="true" class="seg-btn">Monthly Tasks</button>
+            <button type="button" data-metric="api" aria-pressed="false" class="seg-btn">API Value / $1</button>
+          </div>
+          <div class="seg-group" role="group" aria-label="Model selection mode">
+            <button type="button" data-mode="balanced" aria-pressed="true" class="seg-btn">Balanced</button>
+            <button type="button" data-mode="sota" aria-pressed="false" class="seg-btn">SOTA</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Bordered cutline slider strip -->
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2.5 text-[13px]">
+        <div class="flex flex-wrap items-center gap-3">
+          <label for="cutline-slider" class="font-outfit text-xs font-bold uppercase tracking-[0.04em] text-[var(--text-muted)]">
+            Min score cutline
+          </label>
+          <input id="cutline-slider" type="range" min="75" max="98" step="1" value="90" class="w-40 sm:w-52">
+          <span id="cutline-readout" class="tabular-nums font-semibold text-[var(--text-ink)]">≥ 90% (57.6+)</span>
+        </div>
+        <span class="text-xs text-[var(--text-muted)]">Models below threshold are marked amber</span>
+      </div>
+
+      <!-- Row 3: Task preset chips + Reset + Customize tokens & cache disclosure -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Task presets">
+          <button type="button" data-preset="light" aria-pressed="false" class="preset-chip">Light coding</button>
+          <button type="button" data-preset="standard" aria-pressed="true" class="preset-chip">Standard coding</button>
+          <button type="button" data-preset="heavy" aria-pressed="false" class="preset-chip">Heavy agentic</button>
+          <button type="button" id="reset-btn" class="inline-flex items-center gap-1 rounded-[10px] px-2.5 py-1.5 text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-ink)] transition-colors cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span>Reset</span>
+          </button>
+        </div>
+
+        <button type="button" id="toggle-custom-tokens" aria-expanded="true" aria-controls="custom-tokens-panel" class="inline-flex items-center gap-1.5 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 text-[13px] font-semibold text-[var(--text-ink)] transition-colors cursor-pointer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="21" x2="14" y1="4" y2="4" /><line x1="10" x2="3" y1="4" y2="4" />
+            <line x1="21" x2="12" y1="12" y2="12" /><line x1="8" x2="3" y1="12" y2="12" />
+            <line x1="21" x2="16" y1="20" y2="20" /><line x1="12" x2="3" y1="20" y2="20" />
+            <line x1="14" x2="14" y1="2" y2="6" /><line x1="8" x2="8" y1="10" y2="14" /><line x1="16" x2="16" y1="18" y2="22" />
+          </svg>
+          <span>Customize tokens &amp; cache</span>
+          <svg id="custom-tokens-chevron" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-200" style="transform: rotate(180deg);" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Collapsible 3-column Custom Token Sliders Panel (Expanded) -->
+      <div id="custom-tokens-panel" class="rounded-[16px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:p-5">
+        <div class="grid gap-5 sm:grid-cols-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-[13px]">
+              <label for="slider-input" class="font-medium text-[var(--text-muted)]">Input tokens</label>
+              <span id="val-input" class="tabular-nums font-bold text-[var(--text-ink)]">15,000</span>
+            </div>
+            <input id="slider-input" type="range" min="1000" max="40000" step="500" value="15000" class="w-full">
+          </div>
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-[13px]">
+              <label for="slider-cache" class="font-medium text-[var(--text-muted)]">Cache hit rate</label>
+              <span id="val-cache" class="tabular-nums font-bold text-[var(--text-ink)]">70%</span>
+            </div>
+            <input id="slider-cache" type="range" min="0" max="90" step="5" value="70" class="w-full">
+          </div>
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-[13px]">
+              <label for="slider-output" class="font-medium text-[var(--text-muted)]">Output tokens</label>
+              <span id="val-output" class="tabular-nums font-bold text-[var(--text-ink)]">2,000</span>
+            </div>
+            <input id="slider-output" type="range" min="500" max="10000" step="250" value="2000" class="w-full">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Comparison Table (Hero) -->
+    <section id="comparison-table" aria-label="Plan comparison table">
+      <div class="table-wrapper">
+        <table class="comparison-table">
+          <caption class="sr-only">AI subscription plan comparison normalized by estimated monthly task volume</caption>
+          <thead>
+            <tr>
+              <th scope="col">Plan / Provider</th>
+              <th scope="col">Pareto-Optimal Model</th>
+              <th scope="col" class="text-right">Score</th>
+              <th scope="col" class="w-[34%]">Relative Volume</th>
+              <th scope="col" class="text-right">Est. Monthly Tasks</th>
+            </tr>
+          </thead>
+          <tbody id="table-body">
+            <!-- Row 1: Winner -->
+            <tr class="is-winner">
+              <th scope="row" class="font-normal">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background-color: #D97757;" aria-hidden="true"></span>
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-[15px] font-semibold text-[var(--text-ink)]">Claude Pro</span>
+                      <span class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold" style="background-color: var(--accent-signal); color: var(--accent-on);">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" /><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                          <path d="M4 22h16" /><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+                        </svg>
+                        #1 Best
+                      </span>
+                    </div>
+                    <div class="mt-0.5 text-[13px] text-[var(--text-muted)]">
+                      Anthropic · <span class="tabular-nums font-medium text-[var(--text-ink)]">$20/mo</span>
+                    </div>
+                  </div>
+                </div>
+              </th>
+              <td data-label="Pareto-Optimal Model">
+                <div class="flex flex-col items-end gap-1 sm:items-start">
+                  <div class="flex flex-wrap items-center justify-end gap-1.5 sm:justify-start">
+                    <span class="text-[14px] font-medium text-[var(--text-ink)]">Claude Sonnet 4.6</span>
+                    <span class="rounded-[6px] px-1.5 py-0.5 text-[11px] font-semibold" style="background-color: var(--badge-bg); color: var(--badge-text);">Measured</span>
+                  </div>
+                  <button type="button" id="pareto-toggle-btn" aria-expanded="true" aria-controls="pareto-detail-row" class="inline-flex items-center gap-1 text-xs font-semibold text-[var(--text-ink)] transition-colors cursor-pointer">
+                    <svg id="pareto-chevron" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-200" style="transform: rotate(180deg);" aria-hidden="true">
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                    <span>5 models</span>
+                  </button>
+                </div>
+              </td>
+              <td data-label="Score" class="sm:text-right">
+                <span class="tabular-nums text-[15px] font-semibold text-[var(--text-ink)]">61.4</span>
+              </td>
+              <td data-label="Relative Volume" class="bar-cell">
+                <div class="flex items-center gap-3">
+                  <div class="h-3 min-w-[96px] flex-1 overflow-hidden rounded-full" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Claude Pro 100%" style="background-color: var(--bar-track);">
+                    <div class="capacity-bar-fill" style="width: 100%; background-color: var(--accent-signal);"></div>
+                  </div>
+                  <span class="tabular-nums w-12 text-right text-[14px] font-bold" style="color: var(--accent-on-tint);">100%</span>
+                </div>
+              </td>
+              <td data-label="Est. Monthly Tasks" class="sm:text-right">
+                <div class="text-right">
+                  <div class="tabular-nums text-[15px] font-bold text-[var(--text-ink)]">~14,200 tasks</div>
+                  <div class="tabular-nums text-[12px] text-[var(--text-muted)]">×42.8 API value</div>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Expandable Pareto Detail Sub-row for Claude Pro (5 models, Expanded) -->
+            <tr id="pareto-detail-row" class="pareto-detail-row">
+              <td colspan="5" class="pareto-detail-cell">
+                <div class="space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+                    <span class="font-outfit font-bold uppercase tracking-wider">Pareto Frontier Models — Claude Pro ($20/mo)</span>
+                    <span class="tabular-nums">Cutline: ≥ 57.6 score</span>
+                  </div>
+                  <div class="space-y-1.5">
+                    <!-- Selected model row -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg border px-3.5 py-2.5 text-xs" style="background-color: var(--accent-tint); border-color: var(--accent-signal);">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <span class="font-semibold text-[var(--text-ink)]">Claude Sonnet 4.6</span>
+                        <span class="rounded-md px-2 py-0.5 text-[11px] font-bold" style="background-color: var(--accent-signal); color: var(--accent-on);">Selected</span>
+                      </div>
+                      <div class="flex flex-wrap items-center gap-x-5 gap-y-1 tabular-nums text-[var(--text-ink)]">
+                        <span>Score <strong>61.4</strong></span>
+                        <span class="text-[var(--text-muted)]">×42.8</span>
+                        <span class="text-[var(--text-muted)]">$0.060/task</span>
+                        <span class="font-bold">~14,200 tasks</span>
+                      </div>
+                    </div>
+                    <!-- Alternative model 1 -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-xs">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <span class="font-semibold text-[var(--text-ink)]">Claude Opus 4.6</span>
+                      </div>
+                      <div class="flex flex-wrap items-center gap-x-5 gap-y-1 tabular-nums text-[var(--text-ink)]">
+                        <span>Score <strong>64.0</strong></span>
+                        <span class="text-[var(--text-muted)]">×18.4</span>
+                        <span class="text-[var(--text-muted)]">$0.074/task</span>
+                        <span class="font-semibold">~4,950 tasks</span>
+                      </div>
+                    </div>
+                    <!-- Alternative model 2 -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-xs">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <span class="font-semibold text-[var(--text-ink)]">Claude Sonnet 4.5</span>
+                      </div>
+                      <div class="flex flex-wrap items-center gap-x-5 gap-y-1 tabular-nums text-[var(--text-ink)]">
+                        <span>Score <strong>58.2</strong></span>
+                        <span class="text-[var(--text-muted)]">×39.0</span>
+                        <span class="text-[var(--text-muted)]">$0.060/task</span>
+                        <span class="font-semibold">~12,940 tasks</span>
+                      </div>
+                    </div>
+                    <!-- Alternative model 3 -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-xs">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <span class="font-semibold text-[var(--text-ink)]">Claude Opus 4.5</span>
+                      </div>
+                      <div class="flex flex-wrap items-center gap-x-5 gap-y-1 tabular-nums text-[var(--text-ink)]">
+                        <span>Score <strong>62.1</strong></span>
+                        <span class="text-[var(--text-muted)]">×14.2</span>
+                        <span class="text-[var(--text-muted)]">$0.074/task</span>
+                        <span class="font-semibold">~3,820 tasks</span>
+                      </div>
+                    </div>
+                    <!-- Unselected dimmed model with amber Below cutline badge -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-whisper-low)] px-3.5 py-2.5 text-xs">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <span class="font-medium text-[var(--text-muted)]">Claude Haiku 4.5</span>
+                        <span class="rounded-md px-1.5 py-0.5 text-[11px] font-semibold" style="background-color: var(--warn-bg); color: var(--warn-text);">Below cutline</span>
+                      </div>
+                      <div class="flex flex-wrap items-center gap-x-5 gap-y-1 tabular-nums text-[var(--text-muted)]">
+                        <span>Score <strong>51.4</strong></span>
+                        <span>×52.0</span>
+                        <span>$0.019/task</span>
+                        <span class="font-semibold">~54,700 tasks</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 2: Google AI Pro (Graphite bar) -->
+            <tr>
+              <th scope="row" class="font-normal">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background-color: #4285F4;" aria-hidden="true"></span>
+                  <div class="min-w-0">
+                    <div class="text-[15px] font-semibold text-[var(--text-ink)]">Google AI Pro</div>
+                    <div class="mt-0.5 text-[13px] text-[var(--text-muted)]">
+                      Google · <span class="tabular-nums font-medium text-[var(--text-ink)]">$19.99/mo</span>
+                    </div>
+                  </div>
+                </div>
+              </th>
+              <td data-label="Pareto-Optimal Model">
+                <div class="flex flex-wrap items-center justify-end gap-1.5 sm:justify-start">
+                  <span class="text-[14px] font-medium text-[var(--text-ink)]">Gemini 3.1 Pro</span>
+                  <span class="rounded-[6px] px-1.5 py-0.5 text-[11px] font-semibold" style="background-color: var(--badge-bg); color: var(--badge-text);">Scaled</span>
+                </div>
+              </td>
+              <td data-label="Score" class="sm:text-right">
+                <span class="tabular-nums text-[15px] font-semibold text-[var(--text-ink)]">62.8</span>
+              </td>
+              <td data-label="Relative Volume" class="bar-cell">
+                <div class="flex items-center gap-3">
+                  <div class="h-3 min-w-[96px] flex-1 overflow-hidden rounded-full" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Google AI Pro 64%" style="background-color: var(--bar-track);">
+                    <div class="capacity-bar-fill" style="width: 64%; background-color: var(--bar-graphite);"></div>
+                  </div>
+                  <span class="tabular-nums w-12 text-right text-[14px] font-bold text-[var(--text-ink)]">64%</span>
+                </div>
+              </td>
+              <td data-label="Est. Monthly Tasks" class="sm:text-right">
+                <div class="text-right">
+                  <div class="tabular-nums text-[15px] font-bold text-[var(--text-ink)]">~9,090 tasks</div>
+                  <div class="tabular-nums text-[12px] text-[var(--text-muted)]">×22.4 API value</div>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 3: ChatGPT Plus (Graphite bar) -->
+            <tr>
+              <th scope="row" class="font-normal">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background-color: #10A37F;" aria-hidden="true"></span>
+                  <div class="min-w-0">
+                    <div class="text-[15px] font-semibold text-[var(--text-ink)]">ChatGPT Plus</div>
+                    <div class="mt-0.5 text-[13px] text-[var(--text-muted)]">
+                      OpenAI · <span class="tabular-nums font-medium text-[var(--text-ink)]">$20/mo</span>
+                    </div>
+                  </div>
+                </div>
+              </th>
+              <td data-label="Pareto-Optimal Model">
+                <div class="flex flex-wrap items-center justify-end gap-1.5 sm:justify-start">
+                  <span class="text-[14px] font-medium text-[var(--text-ink)]">GPT-5.3 Codex</span>
+                  <span class="rounded-[6px] px-1.5 py-0.5 text-[11px] font-semibold" style="background-color: var(--badge-bg); color: var(--badge-text);">Community</span>
+                </div>
+              </td>
+              <td data-label="Score" class="sm:text-right">
+                <span class="tabular-nums text-[15px] font-semibold text-[var(--text-ink)]">64.0</span>
+              </td>
+              <td data-label="Relative Volume" class="bar-cell">
+                <div class="flex items-center gap-3">
+                  <div class="h-3 min-w-[96px] flex-1 overflow-hidden rounded-full" role="progressbar" aria-valuenow="41" aria-valuemin="0" aria-valuemax="100" aria-label="ChatGPT Plus 41%" style="background-color: var(--bar-track);">
+                    <div class="capacity-bar-fill" style="width: 41%; background-color: var(--bar-graphite);"></div>
+                  </div>
+                  <span class="tabular-nums w-12 text-right text-[14px] font-bold text-[var(--text-ink)]">41%</span>
+                </div>
+              </td>
+              <td data-label="Est. Monthly Tasks" class="sm:text-right">
+                <div class="text-right">
+                  <div class="tabular-nums text-[15px] font-bold text-[var(--text-ink)]">~5,820 tasks</div>
+                  <div class="tabular-nums text-[12px] text-[var(--text-muted)]">×20.1 API value</div>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 4: Cursor Pro (Graphite bar) -->
+            <tr>
+              <th scope="row" class="font-normal">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background-color: #6B7280;" aria-hidden="true"></span>
+                  <div class="min-w-0">
+                    <div class="text-[15px] font-semibold text-[var(--text-ink)]">Cursor Pro</div>
+                    <div class="mt-0.5 text-[13px] text-[var(--text-muted)]">
+                      Anysphere · <span class="tabular-nums font-medium text-[var(--text-ink)]">$20/mo</span>
+                    </div>
+                  </div>
+                </div>
+              </th>
+              <td data-label="Pareto-Optimal Model">
+                <div class="flex flex-wrap items-center justify-end gap-1.5 sm:justify-start">
+                  <span class="text-[14px] font-medium text-[var(--text-ink)]">Claude Sonnet 4.6</span>
+                  <span class="rounded-[6px] px-1.5 py-0.5 text-[11px] font-semibold" style="background-color: var(--badge-bg); color: var(--badge-text);">Measured</span>
+                </div>
+              </td>
+              <td data-label="Score" class="sm:text-right">
+                <span class="tabular-nums text-[15px] font-semibold text-[var(--text-ink)]">61.4</span>
+              </td>
+              <td data-label="Relative Volume" class="bar-cell">
+                <div class="flex items-center gap-3">
+                  <div class="h-3 min-w-[96px] flex-1 overflow-hidden rounded-full" role="progressbar" aria-valuenow="29" aria-valuemin="0" aria-valuemax="100" aria-label="Cursor Pro 29%" style="background-color: var(--bar-track);">
+                    <div class="capacity-bar-fill" style="width: 29%; background-color: var(--bar-graphite);"></div>
+                  </div>
+                  <span class="tabular-nums w-12 text-right text-[14px] font-bold text-[var(--text-ink)]">29%</span>
+                </div>
+              </td>
+              <td data-label="Est. Monthly Tasks" class="sm:text-right">
+                <div class="text-right">
+                  <div class="tabular-nums text-[15px] font-bold text-[var(--text-ink)]">~4,120 tasks</div>
+                  <div class="tabular-nums text-[12px] text-[var(--text-muted)]">×12.5 API value</div>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 5: Below cutline row (Amber badge, em-dash, empty bar) -->
+            <tr class="is-below-cutline">
+              <th scope="row" class="font-normal">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background-color: #26292F;" aria-hidden="true"></span>
+                  <div class="min-w-0">
+                    <div class="text-[15px] font-semibold text-[var(--text-ink)]">X Premium+ / Grok</div>
+                    <div class="mt-0.5 text-[13px] text-[var(--text-muted)]">
+                      xAI · <span class="tabular-nums font-medium text-[var(--text-ink)]">$30/mo</span>
+                    </div>
+                  </div>
+                </div>
+              </th>
+              <td data-label="Pareto-Optimal Model">
+                <div class="flex flex-wrap items-center justify-end gap-1.5 sm:justify-start">
+                  <span class="text-[14px] font-medium text-[var(--text-ink)]">Grok 4.2</span>
+                  <span class="rounded-[6px] px-1.5 py-0.5 text-[11px] font-semibold" style="background-color: var(--badge-bg); color: var(--badge-text);">Community</span>
+                  <span class="rounded-[6px] px-1.5 py-0.5 text-[11px] font-semibold" style="background-color: var(--warn-bg); color: var(--warn-text);">Below cutline</span>
+                </div>
+              </td>
+              <td data-label="Score" class="sm:text-right">
+                <span class="tabular-nums text-[15px] font-semibold text-[var(--text-ink)]">48.2</span>
+              </td>
+              <td data-label="Relative Volume" class="bar-cell">
+                <div class="flex items-center gap-3">
+                  <div class="h-3 min-w-[96px] flex-1 overflow-hidden rounded-full" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="X Premium+ / Grok Below cutline" style="background-color: var(--bar-track);"></div>
+                  <span class="tabular-nums w-12 text-right text-[14px] font-bold text-[var(--text-muted)]">—</span>
+                </div>
+              </td>
+              <td data-label="Est. Monthly Tasks" class="sm:text-right">
+                <div class="text-right">
+                  <div class="tabular-nums text-[15px] font-bold text-[var(--text-muted)]">~28,400 tasks</div>
+                  <div class="tabular-nums text-[12px] text-[var(--text-muted)]">×29.0 API value</div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Advertisement Placeholder Band (below table only) -->
+    <aside aria-label="Advertisement space" data-ad-slot="below-table" class="flex min-h-[90px] w-full items-center justify-center rounded-[16px] border border-dashed border-[var(--border-hairline)] bg-[var(--bg-whisper-low)] px-4 py-3 text-xs font-medium text-[var(--text-muted)]">
+      <span>Advertisement space</span>
+    </aside>
+
+    <!-- 5. Summary Strip, Methodology, Data Sources, FAQ -->
+    <div class="space-y-6">
+      <!-- Summary Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2.5 text-[13px] text-[var(--text-muted)]">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span class="font-semibold text-[var(--text-ink)]">Active workload:</span>
+          <span id="summary-input" class="tabular-nums">Input tokens: 12,000</span>
+          <span id="summary-cache" class="tabular-nums">Cache hit rate: 65%</span>
+          <span id="summary-output" class="tabular-nums">Output tokens: 2,500</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="tabular-nums">Data updated: 2026-12-14</span>
+          <span class="inline-flex items-center gap-1.5 font-semibold" style="color: var(--accent-signal);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" />
+            </svg>
+            Live sync OK
+          </span>
+        </div>
+      </div>
+
+      <!-- Methodology -->
+      <section aria-labelledby="methodology-heading" class="space-y-5 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-6">
+        <div class="space-y-1.5">
+          <h2 id="methodology-heading" class="font-outfit text-[20px] font-bold leading-[28px] tracking-[-0.01em] text-[var(--text-ink)]">
+            Methodology
+          </h2>
+          <p class="max-w-[65ch] text-[15px] leading-[24px] text-[var(--text-muted)]">
+            AiPlanPick converts monthly AI subscription plans into comparable task capacity using open API token prices and observed subscription value multipliers.
+          </p>
+        </div>
+
+        <!-- Two explanation panels (mono formula block | Pareto selection) -->
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="min-w-0 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-whisper)] p-4">
+            <h3 class="font-outfit text-[15px] font-bold text-[var(--text-ink)]">Core formulas</h3>
+            <pre class="font-mono-code mt-2.5 overflow-x-auto text-[13px] font-medium leading-5 text-[var(--text-ink)]">taskCost = (uncachedIn × priceIn
+          + cachedIn   × priceCached
+          + output     × priceOut) / 1,000,000
+
+monthlyTasks = (planPrice × multiplier) / taskCost</pre>
+          </div>
+          <div class="min-w-0 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-whisper)] p-4">
+            <h3 class="font-outfit text-[15px] font-bold text-[var(--text-ink)]">Automatic Pareto model selection</h3>
+            <p class="mt-2.5 text-[13px] leading-5 text-[var(--text-muted)]">
+              Within each subscription tier, dominated models (lower score and lower volume/multiplier than another model in the same plan) are automatically pruned. SOTA mode picks the top-of-frontier flagship model per plan; Balanced mode picks the highest-volume model meeting your score cutline (default 90% of the tab leader).
+            </p>
+          </div>
+        </div>
+
+        <!-- Preset cards row (bordered panels with dividers) -->
+        <div class="space-y-2.5">
+          <h3 class="font-outfit text-[13px] font-bold uppercase tracking-[0.04em] text-[var(--text-muted)]">
+            Workload presets
+          </h3>
+          <div class="divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-hairline)] grid sm:grid-cols-3 rounded-[10px] border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+            <div class="p-3.5 text-[13px]">
+              <div class="font-semibold text-[var(--text-ink)]">Light coding</div>
+              <div class="mt-0.5 text-[var(--text-muted)]">Quick edits, explanations, and single-file Q&amp;A</div>
+              <div class="tabular-nums mt-2 text-xs font-medium text-[var(--text-muted)]">In 4,000 · Cache 40% · Out 1,200</div>
+            </div>
+            <div class="p-3.5 text-[13px]">
+              <div class="font-semibold text-[var(--text-ink)]">Standard coding</div>
+              <div class="mt-0.5 text-[var(--text-muted)]">Multi-turn IDE edits with warm prompt cache</div>
+              <div class="tabular-nums mt-2 text-xs font-medium text-[var(--text-muted)]">In 12,000 · Cache 65% · Out 2,500</div>
+            </div>
+            <div class="p-3.5 text-[13px]">
+              <div class="font-semibold text-[var(--text-ink)]">Heavy agentic</div>
+              <div class="mt-0.5 text-[var(--text-muted)]">Autonomous repo loops and extended reasoning</div>
+              <div class="tabular-nums mt-2 text-xs font-medium text-[var(--text-muted)]">In 28,000 · Cache 80% · Out 4,500</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Data Sources -->
+      <section aria-labelledby="sources-heading" class="space-y-3 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-6">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="sources-heading" class="font-outfit text-[20px] font-bold leading-[28px] tracking-[-0.01em] text-[var(--text-ink)]">
+            Data Sources &amp; Open Licenses
+          </h2>
+          <span class="tabular-nums text-xs font-medium text-[var(--text-muted)]">Data updated: 2026-12-14 13:41 UTC</span>
+        </div>
+        <p class="max-w-[65ch] text-[15px] leading-[24px] text-[var(--text-muted)]">
+          All pricing and multiplier datasets are derived from open-licensed repositories, validated with schema checks, and reprocessed by AiPlanPick for normalized comparison.
+        </p>
+        <ul class="divide-y divide-[var(--border-hairline)] text-[14px]">
+          <li class="flex flex-wrap items-center justify-between gap-2 py-3">
+            <a href="https://github.com/BerriAI/litellm" target="_blank" rel="noopener noreferrer" class="inline-flex min-w-0 max-w-full items-center gap-1.5 font-semibold text-[var(--text-ink)] hover:underline">
+              <span class="min-w-0 break-all sm:break-normal">BerriAI/litellm (model_prices_and_context_window.json)</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-[var(--text-muted)]" aria-hidden="true">
+                <path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              </svg>
+            </a>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="rounded-[6px] px-2 py-0.5 font-semibold" style="background-color: var(--badge-bg); color: var(--badge-text);">MIT</span>
+              <span class="text-[var(--text-muted)]">Modified / reprocessed</span>
+            </div>
+          </li>
+          <li class="flex flex-wrap items-center justify-between gap-2 py-3">
+            <a href="https://github.com/pydantic/genai-prices" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-semibold text-[var(--text-ink)] hover:underline">
+              <span>pydantic/genai-prices</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--text-muted)]" aria-hidden="true">
+                <path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              </svg>
+            </a>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="rounded-[6px] px-2 py-0.5 font-semibold" style="background-color: var(--badge-bg); color: var(--badge-text);">MIT</span>
+              <span class="text-[var(--text-muted)]">Modified / reprocessed</span>
+            </div>
+          </li>
+          <li class="flex flex-wrap items-center justify-between gap-2 py-3">
+            <a href="https://github.com/mahonzhan/awesome-coding-plan" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-semibold text-[var(--text-ink)] hover:underline">
+              <span>mahonzhan/awesome-coding-plan</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-[var(--text-muted)]" aria-hidden="true">
+                <path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              </svg>
+            </a>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="rounded-[6px] px-2 py-0.5 font-semibold" style="background-color: var(--badge-bg); color: var(--badge-text);">CC BY 4.0</span>
+              <span class="text-[var(--text-muted)]">Modified / reprocessed</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- FAQ Accordion -->
+      <section aria-labelledby="faq-heading" class="space-y-3 rounded-[16px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-6">
+        <h2 id="faq-heading" class="font-outfit text-[20px] font-bold leading-[28px] tracking-[-0.01em] text-[var(--text-ink)]">
+          Frequently Asked Questions
+        </h2>
+        <div class="divide-y divide-[var(--border-hairline)]">
+          <details class="group py-3.5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-semibold text-[var(--text-ink)]">
+              <span>How are subscription API multipliers calculated?</span>
+              <span class="text-lg font-normal text-[var(--text-muted)] transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-2.5 max-w-[65ch] text-[14px] leading-[22px] text-[var(--text-muted)]">
+              Each plan has an effective monthly API budget estimated as subscription price multiplied by its multiplier (sourced from community coding-plan benchmarks, official tier scaling ratios, or manual measurements). Dividing that budget by the per-task API cost yields estimated monthly tasks.
+            </p>
+          </details>
+          <details class="group py-3.5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-semibold text-[var(--text-ink)]">
+              <span>Why can my actual usage limits differ?</span>
+              <span class="text-lg font-normal text-[var(--text-muted)] transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-2.5 max-w-[65ch] text-[14px] leading-[22px] text-[var(--text-muted)]">
+              Provider rate limits depend on rolling 5-hour or weekly windows, prompt cache hit rates, long-context overhead, peak-time throttling, and policy updates. Treat these numbers as directional benchmarks rather than contractual guarantees.
+            </p>
+          </details>
+          <details class="group py-3.5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-semibold text-[var(--text-ink)]">
+              <span>What is the difference between SOTA and Balanced mode, and Monthly Tasks vs API Value / $1?</span>
+              <span class="text-lg font-normal text-[var(--text-muted)] transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-2.5 max-w-[65ch] text-[14px] leading-[22px] text-[var(--text-muted)]">
+              SOTA compares the top model on each plan’s Pareto frontier (highest performance). Balanced selects the highest-volume model meeting your score cutline (default 90%, adjustable). Monthly Tasks factors in token pricing for your chosen workload, while API Value / $1 compares raw list-price API dollars received per subscription dollar.
+            </p>
+          </details>
+          <details class="group py-3.5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[15px] font-semibold text-[var(--text-ink)]">
+              <span>How often is the data refreshed?</span>
+              <span class="text-lg font-normal text-[var(--text-muted)] transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-2.5 max-w-[65ch] text-[14px] leading-[22px] text-[var(--text-muted)]">
+              A scheduled workflow runs daily at 03:00 UTC to fetch updated API prices and community multipliers. If an upstream source changes format or fails, AiPlanPick safely retains the last verified values.
+            </p>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <!-- 6. Second Advertisement Band -->
+    <aside aria-label="Advertisement space" data-ad-slot="above-footer" class="flex min-h-[90px] w-full items-center justify-center rounded-[16px] border border-dashed border-[var(--border-hairline)] bg-[var(--bg-whisper-low)] px-4 py-3 text-xs font-medium text-[var(--text-muted)]">
+      <span>Advertisement space</span>
+    </aside>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-8 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+    <div class="mx-auto max-w-[72rem] space-y-2.5 px-4 py-6 text-xs leading-[20px] text-[var(--text-muted)] sm:px-6">
+      <div class="space-y-1">
+        <p>
+          API Prices: <a href="https://github.com/BerriAI/litellm" target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--text-ink)]">BerriAI/litellm</a> (MIT) / <a href="https://github.com/pydantic/genai-prices" target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--text-ink)]">pydantic/genai-prices</a> (MIT)
+        </p>
+        <p>
+          Subscription Multipliers: <a href="https://github.com/mahonzhan/awesome-coding-plan" target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--text-ink)]">mahonzhan/awesome-coding-plan</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--text-ink)]">CC BY 4.0</a>) + AiPlanPick estimates. Modified and reprocessed for normalized comparison.
+        </p>
+      </div>
+      <p class="pt-1 text-[11px]">
+        Disclaimer: Estimated task volumes are layout placeholders and approximations that may vary with usage patterns, prompt cache hit rates, and provider policy changes.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Theme toggle (light <-> dark)
+      var root = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      var iconMoon = document.getElementById('icon-moon');
+      var iconSun = document.getElementById('icon-sun');
+
+      themeBtn.addEventListener('click', function () {
+        var isDark = root.getAttribute('data-theme') === 'dark';
+        var next = isDark ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        iconMoon.classList.toggle('hidden', next === 'dark');
+        iconSun.classList.toggle('hidden', next === 'light');
+        themeBtn.setAttribute('aria-label', next === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+        themeBtn.setAttribute('title', next === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      });
+
+      // EN/KO language toggle
+      var langEn = document.getElementById('lang-en');
+      var langKo = document.getElementById('lang-ko');
+      var tagline = document.getElementById('header-tagline');
+      function setLang(lang) {
+        langEn.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+        langKo.setAttribute('aria-pressed', lang === 'ko' ? 'true' : 'false');
+        tagline.textContent = lang === 'ko'
+          ? '$20, $100, $200 AI 구독제의 월간 실제 작업량을 비교합니다 — 최고 플랜 = 100%'
+          : 'Compare real task volume across $20, $100, and $200 AI plans — best plan = 100%';
+      }
+      langEn.addEventListener('click', function () { setLang('en'); });
+      langKo.addEventListener('click', function () { setLang('ko'); });
+
+      // Budget tier tabs
+      var tabs = document.querySelectorAll('.budget-tab');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) { t.setAttribute('aria-selected', 'false'); });
+          tab.setAttribute('aria-selected', 'true');
+        });
+      });
+
+      // Segmented toggles
+      document.querySelectorAll('.seg-group[aria-label="Compare metric"] .seg-btn, .seg-group[aria-label="Model selection mode"] .seg-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var siblings = btn.parentElement.querySelectorAll('.seg-btn');
+          siblings.forEach(function (s) { s.setAttribute('aria-pressed', 'false'); });
+          btn.setAttribute('aria-pressed', 'true');
+        });
+      });
+
+      // Cutline slider
+      var cutlineSlider = document.getElementById('cutline-slider');
+      var cutlineReadout = document.getElementById('cutline-readout');
+      cutlineSlider.addEventListener('input', function () {
+        var pct = Number(cutlineSlider.value);
+        var scoreMin = (64.0 * pct / 100).toFixed(1);
+        cutlineReadout.textContent = '≥ ' + pct + '% (' + scoreMin + '+)';
+      });
+
+      // Presets & Custom tokens panel
+      var presets = {
+        light: { input: 4000, cache: 40, output: 1200 },
+        standard: { input: 12000, cache: 65, output: 2500 },
+        heavy: { input: 28000, cache: 80, output: 4500 }
+      };
+      var presetChips = document.querySelectorAll('.preset-chip');
+      var sliderInput = document.getElementById('slider-input');
+      var sliderCache = document.getElementById('slider-cache');
+      var sliderOutput = document.getElementById('slider-output');
+      var valInput = document.getElementById('val-input');
+      var valCache = document.getElementById('val-cache');
+      var valOutput = document.getElementById('val-output');
+      var summaryInput = document.getElementById('summary-input');
+      var summaryCache = document.getElementById('summary-cache');
+      var summaryOutput = document.getElementById('summary-output');
+
+      function updateTokenDisplays(inp, cac, out) {
+        valInput.textContent = Number(inp).toLocaleString();
+        valCache.textContent = cac + '%';
+        valOutput.textContent = Number(out).toLocaleString();
+        summaryInput.textContent = 'Input tokens: ' + Number(inp).toLocaleString();
+        summaryCache.textContent = 'Cache hit rate: ' + cac + '%';
+        summaryOutput.textContent = 'Output tokens: ' + Number(out).toLocaleString();
+      }
+
+      presetChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          presetChips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+          chip.setAttribute('aria-pressed', 'true');
+          var p = presets[chip.getAttribute('data-preset')];
+          sliderInput.value = p.input;
+          sliderCache.value = p.cache;
+          sliderOutput.value = p.output;
+          updateTokenDisplays(p.input, p.cache, p.output);
+        });
+      });
+
+      [sliderInput, sliderCache, sliderOutput].forEach(function (s) {
+        s.addEventListener('input', function () {
+          updateTokenDisplays(sliderInput.value, sliderCache.value, sliderOutput.value);
+        });
+      });
+
+      document.getElementById('reset-btn').addEventListener('click', function () {
+        presetChips.forEach(function (c) {
+          c.setAttribute('aria-pressed', c.getAttribute('data-preset') === 'standard' ? 'true' : 'false');
+        });
+        sliderInput.value = 12000;
+        sliderCache.value = 65;
+        sliderOutput.value = 2500;
+        updateTokenDisplays(12000, 65, 2500);
+        cutlineSlider.value = 90;
+        cutlineReadout.textContent = '≥ 90% (57.6+)';
+      });
+
+      // Customize tokens & cache disclosure
+      var toggleCustomBtn = document.getElementById('toggle-custom-tokens');
+      var customPanel = document.getElementById('custom-tokens-panel');
+      var customChevron = document.getElementById('custom-tokens-chevron');
+      toggleCustomBtn.addEventListener('click', function () {
+        var expanded = toggleCustomBtn.getAttribute('aria-expanded') === 'true';
+        toggleCustomBtn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        customPanel.hidden = expanded;
+        customChevron.style.transform = expanded ? 'rotate(0deg)' : 'rotate(180deg)';
+      });
+
+      // Expandable "5 models" Pareto disclosure
+      var paretoBtn = document.getElementById('pareto-toggle-btn');
+      var paretoRow = document.getElementById('pareto-detail-row');
+      var paretoChevron = document.getElementById('pareto-chevron');
+      paretoBtn.addEventListener('click', function () {
+        var expanded = paretoBtn.getAttribute('aria-expanded') === 'true';
+        paretoBtn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        paretoRow.hidden = expanded;
+        paretoChevron.style.transform = expanded ? 'rotate(0deg)' : 'rotate(180deg)';
+      });
+    })();
+  </script>
+</body>
+</html>

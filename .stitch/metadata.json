@@ -1,0 +1,52 @@
+{
+  "projectId": "9578996192696626960",
+  "title": "AiPlanPick Redesign v2",
+  "projectType": "DESIGN_V2",
+  "deviceType": "DESKTOP",
+  "lastSyncTime": "2026-12-14T16:12:09Z",
+  "designSystem": {
+    "name": "AiPlanPick Signal Ledger",
+    "file": ".stitch/DESIGN.md",
+    "canvasNode": "projects/9578996192696626960/canvasNodes/node_9472177248305703036",
+    "accent": "#0E7C66",
+    "fonts": ["Outfit", "Pretendard Variable", "JetBrains Mono"]
+  },
+  "screens": {
+    "desktop": {
+      "canvasNode": "projects/9578996192696626960/canvasNodes/node_13862878929280590662",
+      "sourceUri": "screens/aiplanpick-ledger/AiPlanPickLedger.html",
+      "localFile": ".stitch/designs/desktop.html",
+      "deviceType": "DESKTOP",
+      "width": 1280,
+      "note": "Includes expanded Pareto detail + custom token slider panel states"
+    },
+    "mobile": {
+      "canvasNode": "projects/9578996192696626960/canvasNodes/node_10832499271238170579",
+      "sourceUri": "screens/aiplanpick-ledger-mobile/AiPlanPickLedgerMobile.html",
+      "localFile": ".stitch/designs/mobile.html",
+      "deviceType": "MOBILE",
+      "width": 390
+    },
+    "before": {
+      "canvasNode": "projects/9578996192696626960/canvasNodes/node_6890141548164417817",
+      "sourceUri": "screens/node_6890141548164417817/index.html",
+      "localFile": ".stitch/home-before.html",
+      "deviceType": "DESKTOP",
+      "note": "Pre-redesign snapshot uploaded as reference"
+    }
+  },
+  "legacyExploration": {
+    "projectId": "4648299805654442139",
+    "projectType": "PROJECT_DESIGN (legacy V1)",
+    "designSystemAssetId": "cf02e7644a9c41c59dbdab0842953a07",
+    "screens": {
+      "desktopMain": "7bc8ec447e3f4f819892b4e998293139",
+      "variantDataDense": "255be287a0af4233ace842e1e5ffbe67",
+      "variantWinnerSpotlight": "d06d3e99ace740319789e4ae9632afb9",
+      "variantCardForward": "efc8a46105dd49d2aa45a32ff79e5571",
+      "mobile": "6c2feaa11a5f411da83d9aa067b8ebf7",
+      "expandedStates": "67bc0a57610b498d9dc4d096b397ce54"
+    },
+    "decision": "Original Signal Ledger direction selected; Card-Forward rejected (table semantics lost), Winner Spotlight rejected (duplicated winner treatment), Data-Dense rejected (cool canvas drift from tokens). Legacy project cannot be upgraded via API, so final screens were regenerated in the V2 project."
+  }
+}
