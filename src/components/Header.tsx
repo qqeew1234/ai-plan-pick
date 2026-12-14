@@ -67,7 +67,7 @@ export function Header({ lang, onLangChange, t }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-      <div className="mx-auto flex max-w-[72rem] flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+      <div className="mx-auto flex max-w-[72rem] flex-wrap items-center justify-between gap-4 px-4 py-3.5 max-md:flex-col max-md:items-stretch max-md:gap-2.5 sm:px-6">
         <div className="min-w-0">
           <div className="flex items-center gap-2.5">
             <LogoMark className="h-8 w-8 shrink-0" />
@@ -78,7 +78,7 @@ export function Header({ lang, onLangChange, t }: HeaderProps) {
           <p className="mt-1 text-[13px] leading-[18px] text-[var(--text-muted)]">{t.tagline}</p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2.5 max-md:w-full max-md:justify-between">
           <div className="seg-group" role="group" aria-label="Language">
             <button
               type="button"
@@ -103,7 +103,7 @@ export function Header({ lang, onLangChange, t }: HeaderProps) {
             onClick={toggleTheme}
             aria-label={renderedScheme === 'dark' ? t.themeToLight : t.themeToDark}
             title={renderedScheme === 'dark' ? t.themeToLight : t.themeToDark}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer md:h-9 md:w-9"
           >
             {renderedScheme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>

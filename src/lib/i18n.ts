@@ -21,6 +21,7 @@ export interface Translations {
   cutlineLabel: string;
   cutlineHint: string;
   paretoFrontierTitle: (plan: string, price: string) => string;
+  paretoFrontierTitleMobile: (n: number) => string;
   cutlineScoreNote: (score: string) => string;
   showModels: (n: number) => string;
   costPerTask: string;
@@ -93,6 +94,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     cutlineLabel: 'Min score cutline',
     cutlineHint: 'Models below threshold are marked amber',
     paretoFrontierTitle: (plan, price) => `Pareto Frontier Models — ${plan} (${price})`,
+    paretoFrontierTitleMobile: (n) => `Pareto Frontier (${n} models)`,
     cutlineScoreNote: (score) => `Cutline: ≥ ${score} score`,
     showModels: (n) => `${n} models`,
     costPerTask: 'Cost / task',
@@ -189,6 +191,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     cutlineLabel: '최소 성능 컷라인',
     cutlineHint: '컷라인 미만 모델은 앰버로 표시됩니다',
     paretoFrontierTitle: (plan, price) => `파레토 프론티어 모델 — ${plan} (${price})`,
+    paretoFrontierTitleMobile: (n) => `파레토 프론티어 (모델 ${n}개)`,
     cutlineScoreNote: (score) => `컷라인: ≥ ${score}점`,
     showModels: (n) => `모델 ${n}개`,
     costPerTask: '작업당 비용',

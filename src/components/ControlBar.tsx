@@ -104,7 +104,7 @@ export function ControlBar({
           })}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="control-segs flex flex-wrap items-center gap-2.5">
           {/* Metric Toggle: Monthly Tasks vs API Value / $1 */}
           <div className="seg-group" role="group" aria-label={t.metricLabel}>
             <button
@@ -151,11 +151,11 @@ export function ControlBar({
 
       {/* Inline Cutline Slider when Balanced mode is active */}
       {mode === 'balanced' && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 text-[13px]">
-          <div className="flex flex-wrap items-center gap-3">
+        <div className="cutline-strip flex flex-wrap items-center justify-between gap-3 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 text-[13px]">
+          <div className="cutline-main flex flex-wrap items-center gap-3">
             <label
               htmlFor="cutline-slider"
-              className="text-xs font-bold uppercase tracking-[0.04em] text-[var(--text-muted)]"
+              className="cutline-label text-xs font-bold uppercase tracking-[0.04em] text-[var(--text-muted)]"
             >
               {t.cutlineLabel}
             </label>
@@ -170,12 +170,12 @@ export function ControlBar({
               aria-label={t.cutlineLabel}
               className="w-40 cursor-pointer sm:w-52"
             />
-            <span className="tabular-nums font-semibold text-[var(--text-primary)]">
+            <span className="cutline-readout tabular-nums font-semibold text-[var(--text-primary)]">
               ≥ {Math.round(cutlineRatio * 100)}%
               {cutlineScore > 0 ? ` (${cutlineScore.toFixed(1)}+)` : ''}
             </span>
           </div>
-          <span className="text-xs text-[var(--text-muted)]">{t.cutlineHint}</span>
+          <span className="cutline-hint text-xs text-[var(--text-muted)]">{t.cutlineHint}</span>
         </div>
       )}
 
@@ -197,7 +197,7 @@ export function ControlBar({
                     onClick={() => onPresetSelect(preset)}
                     aria-pressed={active}
                     title={preset.description[lang]}
-                    className={`inline-flex min-h-9 items-center rounded-full border px-3.5 py-1.5 text-[13px] font-semibold transition-colors cursor-pointer ${
+                    className={`inline-flex min-h-10 items-center rounded-full border px-3.5 py-1.5 text-[13px] font-semibold transition-colors cursor-pointer sm:min-h-9 ${
                       active
                         ? 'border-[var(--accent-winner)] bg-[var(--accent-winner-bg)] text-[var(--text-primary)]'
                         : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
@@ -225,7 +225,7 @@ export function ControlBar({
                 onClick={() => setSlidersOpen((o) => !o)}
                 aria-expanded={slidersOpen}
                 aria-controls="custom-tokens-panel"
-                className="inline-flex min-h-9 items-center gap-1.5 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-[13px] font-semibold text-[var(--text-primary)] cursor-pointer"
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-[10px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-[13px] font-semibold text-[var(--text-primary)] cursor-pointer sm:min-h-9"
               >
                 <SlidersHorizontal className="h-3.5 w-3.5" />
                 <span>{t.customizeTokens}</span>

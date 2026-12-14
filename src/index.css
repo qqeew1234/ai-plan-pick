@@ -222,6 +222,12 @@ h3 {
   padding: 14px 16px;
 }
 
+/* Mobile-only labels (Stitch mobile mock): hidden on desktop rows */
+.bar-cell-label,
+.pareto-title-mobile {
+  display: none;
+}
+
 /* Progress bar width transition respecting prefers-reduced-motion */
 .capacity-bar-fill {
   height: 100%;
@@ -289,7 +295,7 @@ h3 {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 9px 16px;
+    padding: 7px 16px;
   }
 
   .comparison-table tbody td::before {
@@ -307,13 +313,59 @@ h3 {
     padding-block: 10px;
   }
 
+  /* Relative volume (mobile mock): label + percent row, full-width bar below */
+  .comparison-table tbody td.bar-cell::before {
+    display: none;
+  }
+
+  .bar-cell-inner {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+  }
+
+  .bar-cell-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .bar-percent {
+    margin-left: auto;
+    width: auto;
+  }
+
+  .capacity-track {
+    order: 3;
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .comparison-table tbody tr.is-winner .capacity-track {
+    background-color: var(--bg-surface) !important;
+  }
+
+  .comparison-table tbody tr.is-winner .origin-badge {
+    background-color: var(--bg-surface) !important;
+  }
+
+  /* Pareto toggle (mobile mock): >=40px touch target, deep-green text */
+  .pareto-toggle {
+    min-height: 40px;
+    padding-inline: 6px;
+    color: var(--accent-winner-deep);
+  }
+
   .comparison-table tbody td:last-child {
     padding-bottom: 14px;
   }
 
+  /* Pareto detail (mobile mock): compact inset panel, divide-y model rows */
   .comparison-table tbody tr.pareto-detail-row {
-    margin-block-start: -6px;
-    margin-block-end: 12px;
+    margin: -4px 12px 12px;
+    border: 1px solid var(--accent-winner-border);
+    border-radius: 8px;
+    background: var(--bg-surface);
   }
 
   .comparison-table tbody td.pareto-detail-cell {
@@ -322,6 +374,106 @@ h3 {
   }
 
   .comparison-table tbody td.pareto-detail-cell::before {
+    display: none;
+  }
+
+  .pareto-title-desktop {
+    display: none;
+  }
+
+  .pareto-title-mobile {
+    display: inline;
+  }
+
+  .pareto-cutline-note {
+    display: none;
+  }
+
+  .pareto-list {
+    gap: 0;
+  }
+
+  .pareto-model-row {
+    border: 0 !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    padding: 8px 0 !important;
+  }
+
+  .pareto-model-row:last-child {
+    border-bottom: 0 !important;
+  }
+
+  .pareto-metric-label,
+  .pareto-mult,
+  .pareto-cost {
+    display: none;
+  }
+
+  .pareto-metrics {
+    gap: 6px;
+  }
+
+  .pareto-tasks::before {
+    content: '·\00a0';
+    color: var(--text-muted);
+  }
+}
+
+/* Mobile header + controls (Stitch mobile screen, <768px viewport) */
+@media (max-width: 767px) {
+  .seg-btn-sm {
+    min-height: 40px;
+  }
+
+  /* Metric/mode segmented groups stack full-width */
+  .control-segs {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .control-segs .seg-group {
+    display: flex;
+    width: 100%;
+  }
+
+  .control-segs .seg-btn {
+    flex: 1 1 0%;
+  }
+
+  /* Cutline strip (mobile mock): label/readout row, full-width slider below */
+  .cutline-strip {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cutline-main {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 4px;
+    width: 100%;
+  }
+
+  .cutline-label {
+    grid-column: 1;
+  }
+
+  .cutline-readout {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .cutline-main input[type='range'] {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .cutline-hint {
     display: none;
   }
 }

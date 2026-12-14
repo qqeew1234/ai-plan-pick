@@ -1,52 +1,56 @@
 {
-  "projectId": "9578996192696626960",
-  "title": "AiPlanPick Redesign v2",
-  "projectType": "DESIGN_V2",
+  "projectId": "4648299805654442139",
+  "title": "AiPlanPick Redesign",
+  "projectType": "PROJECT_DESIGN (legacy)",
   "deviceType": "DESKTOP",
-  "lastSyncTime": "2026-12-14T16:19:45Z",
+  "lastSyncTime": "2026-12-14T16:35:13Z",
+  "fetchNote": "Re-fetched via Stitch MCP project_get (title 'AiPlanPick Redesign', updated 2026-12-14T16:30:28Z). Legacy PROJECT_DESIGN projects reject file_get/canvas_list (BatchGetFiles requires a canvas project; screen_get was removed from the MCP catalog), so screen HTML cannot be downloaded via MCP. Design tokens were verified against designTheme.designMd (Signal Ledger, primary #0E7C66, Outfit/Pretendard Variable/JetBrains Mono), identical to .stitch/DESIGN.md frontmatter. Visual source of truth remains the etag-verified snapshot in .stitch/designs/ synced 2026-12-14 from the regenerated V2 project 9578996192696626960 (no longer found via project_list on 2026-12-15).",
   "designSystem": {
     "name": "AiPlanPick Signal Ledger",
     "file": ".stitch/DESIGN.md",
-    "canvasNode": "projects/9578996192696626960/canvasNodes/node_9472177248305703036",
     "accent": "#0E7C66",
     "fonts": ["Outfit", "Pretendard Variable", "JetBrains Mono"]
   },
   "screens": {
-    "desktop": {
-      "canvasNode": "projects/9578996192696626960/canvasNodes/node_13862878929280590662",
-      "sourceUri": "screens/aiplanpick-ledger/AiPlanPickLedger.html",
+    "desktopDefinitive": {
+      "screenId": "263c99bb4db842a88ddef0d17806645a",
+      "label": "AiPlanPick — Definitive Signal Ledger",
       "localFile": ".stitch/designs/desktop.html",
       "deviceType": "DESKTOP",
       "width": 1280,
-      "note": "Includes expanded Pareto detail + custom token slider panel states"
+      "height": 2070,
+      "note": "Includes expanded Pareto detail + custom token slider panel states; hidden=false (current)"
+    },
+    "desktopDefinitiveDark": {
+      "screenId": "709e73ede6644c539f46c62a26048e7c",
+      "label": "AiPlanPick — Definitive Signal Ledger (Dark Mode)",
+      "localFile": ".stitch/designs/desktop.html (dark CSS variables)",
+      "deviceType": "DESKTOP",
+      "width": 1280,
+      "height": 2071,
+      "note": "hidden=false (current)"
     },
     "mobile": {
-      "canvasNode": "projects/9578996192696626960/canvasNodes/node_10832499271238170579",
-      "sourceUri": "screens/aiplanpick-ledger-mobile/AiPlanPickLedgerMobile.html",
+      "screenId": "6c2feaa11a5f411da83d9aa067b8ebf7",
+      "label": "AiPlanPick — Mobile Signal Ledger",
       "localFile": ".stitch/designs/mobile.html",
       "deviceType": "MOBILE",
-      "width": 390
+      "width": 390,
+      "height": 3250
     },
     "before": {
-      "canvasNode": "projects/9578996192696626960/canvasNodes/node_6890141548164417817",
-      "sourceUri": "screens/node_6890141548164417817/index.html",
       "localFile": ".stitch/home-before.html",
       "deviceType": "DESKTOP",
       "note": "Pre-redesign snapshot uploaded as reference"
     }
   },
-  "legacyExploration": {
-    "projectId": "4648299805654442139",
-    "projectType": "PROJECT_DESIGN (legacy V1)",
-    "designSystemAssetId": "cf02e7644a9c41c59dbdab0842953a07",
-    "screens": {
-      "desktopMain": "7bc8ec447e3f4f819892b4e998293139",
-      "variantDataDense": "255be287a0af4233ace842e1e5ffbe67",
-      "variantWinnerSpotlight": "d06d3e99ace740319789e4ae9632afb9",
-      "variantCardForward": "efc8a46105dd49d2aa45a32ff79e5571",
-      "mobile": "6c2feaa11a5f411da83d9aa067b8ebf7",
-      "expandedStates": "67bc0a57610b498d9dc4d096b397ce54"
-    },
-    "decision": "Original Signal Ledger direction selected; Card-Forward rejected (table semantics lost), Winner Spotlight rejected (duplicated winner treatment), Data-Dense rejected (cool canvas drift from tokens). Legacy project cannot be upgraded via API, so final screens were regenerated in the V2 project."
+  "hiddenVariants": {
+    "desktopMain": "7bc8ec447e3f4f819892b4e998293139",
+    "variantDataDense": "255be287a0af4233ace842e1e5ffbe67",
+    "variantWinnerSpotlight": "d06d3e99ace740319789e4ae9632afb9",
+    "variantCardForward": "efc8a46105dd49d2aa45a32ff79e5571",
+    "expandedStates": "7036148497141278029",
+    "mobileCrop": "11700363550919465785",
+    "decision": "Definitive Signal Ledger selected; Card-Forward rejected (table semantics lost), Winner Spotlight rejected (duplicated winner treatment), Data-Dense rejected (cool canvas drift from tokens)."
   }
 }

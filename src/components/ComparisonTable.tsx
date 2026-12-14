@@ -123,7 +123,7 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                             {row.model.displayName}
                           </span>
                           <span
-                            className="rounded-[6px] px-1.5 py-0.5 text-[11px] font-semibold"
+                            className="origin-badge rounded-[6px] px-1.5 py-0.5 text-[11px] font-semibold"
                             style={{
                               backgroundColor: 'var(--badge-bg)',
                               color: 'var(--badge-text)',
@@ -148,7 +148,7 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                             type="button"
                             onClick={() => toggleExpand(row.planId)}
                             aria-expanded={isExpanded}
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--text-primary)] cursor-pointer"
+                            className="pareto-toggle inline-flex items-center gap-1 text-xs font-semibold text-[var(--text-primary)] cursor-pointer"
                           >
                             <ChevronDown
                               className={`h-3 w-3 transition-transform ${
@@ -169,9 +169,12 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                     </td>
 
                     <td data-label={t.colRelative} className="bar-cell">
-                      <div className="flex items-center gap-3">
+                      <div className="bar-cell-inner flex items-center gap-3">
+                        <span className="bar-cell-label" aria-hidden="true">
+                          {t.colRelative}
+                        </span>
                         <div
-                          className="h-3 min-w-[96px] flex-1 overflow-hidden rounded-full"
+                          className="capacity-track h-3 min-w-[96px] flex-1 overflow-hidden rounded-full"
                           style={{ backgroundColor: 'var(--bar-track)' }}
                           role="progressbar"
                           aria-valuenow={row.belowCutline ? 0 : row.relativePercent}
@@ -196,7 +199,7 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                           )}
                         </div>
                         <span
-                          className={`tabular-nums w-12 text-right text-[14px] font-bold ${
+                          className={`bar-percent tabular-nums w-12 text-right text-[14px] font-bold ${
                             row.isWinner
                               ? 'text-[var(--accent-winner-deep)]'
                               : row.belowCutline
@@ -254,18 +257,23 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                       <td colSpan={5} className="pareto-detail-cell">
                         <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
                           <span className="font-bold uppercase tracking-wider">
-                            {t.paretoFrontierTitle(
-                              row.planName,
-                              `${formatPrice(row.priceUsd)}${t.perMonth}`
-                            )}
+                            <span className="pareto-title-desktop">
+                              {t.paretoFrontierTitle(
+                                row.planName,
+                                `${formatPrice(row.priceUsd)}${t.perMonth}`
+                              )}
+                            </span>
+                            <span className="pareto-title-mobile">
+                              {t.paretoFrontierTitleMobile(row.paretoModels.length)}
+                            </span>
                           </span>
                           {mode === 'balanced' && row.cutlineScore > 0 && (
-                            <span className="tabular-nums">
+                            <span className="pareto-cutline-note tabular-nums">
                               {t.cutlineScoreNote(row.cutlineScore.toFixed(1))}
                             </span>
                           )}
                         </div>
-                        <div className="grid gap-1.5">
+                        <div className="pareto-list grid gap-1.5">
                           {row.paretoModels.map((m) => {
                             const selected = m.id === row.model.id;
                             const isBelowCutline =
@@ -281,7 +289,7 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                             return (
                               <div
                                 key={m.id}
-                                className={`flex flex-wrap items-center justify-between gap-3 rounded-lg border px-3.5 py-2.5 text-xs ${
+                                className={`pareto-model-row flex flex-wrap items-center justify-between gap-3 rounded-lg border px-3.5 py-2.5 text-xs ${
                                   selected
                                     ? 'border-[var(--accent-winner)] bg-[var(--accent-winner-bg)]'
                                     : isBelowCutline
@@ -322,25 +330,25 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                                     </span>
                                   )}
                                 </div>
-                                <div className="tabular-nums flex flex-wrap items-center gap-4 text-[var(--text-muted)]">
-                                  <span>
-                                    {t.colScore}:{' '}
+                                <div className="pareto-metrics tabular-nums flex flex-wrap items-center gap-4 text-[var(--text-muted)]">
+                                  <span className="pareto-metric">
+                                    <span className="pareto-metric-label">{t.colScore}: </span>
                                     <strong className={strongText}>
                                       {m.score.toFixed(1)}
                                     </strong>
                                   </span>
-                                  <span>
+                                  <span className="pareto-metric pareto-mult">
                                     <strong className={strongText}>
                                       ×{m.multiplier.toFixed(1)}
                                     </strong>
                                   </span>
-                                  <span>
-                                    {t.costPerTask}:{' '}
+                                  <span className="pareto-metric pareto-cost">
+                                    <span className="pareto-metric-label">{t.costPerTask}: </span>
                                     <strong className={strongText}>
                                       {formatCostPerTask(effectiveCost)}
                                     </strong>
                                   </span>
-                                  <span>
+                                  <span className="pareto-metric pareto-tasks">
                                     <strong className={strongText}>
                                       {t.approxTasks(
                                         formatMonthlyTasks(m.monthlyTasks).toLocaleString()
