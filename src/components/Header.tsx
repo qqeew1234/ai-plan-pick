@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
+import { LogoMark } from './LogoMark.tsx';
 import type { Lang } from '../lib/types.ts';
 import type { Translations } from '../lib/i18n.ts';
 
@@ -69,13 +70,7 @@ export function Header({ lang, onLangChange, t }: HeaderProps) {
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
         <div className="min-w-0">
           <div className="flex items-center gap-2.5">
-            <span
-              className="inline-flex h-7 w-7 items-center justify-center rounded-md text-sm font-bold text-white"
-              style={{ backgroundColor: 'var(--accent-winner)' }}
-              aria-hidden="true"
-            >
-              A
-            </span>
+            <LogoMark className="h-8 w-8 shrink-0" />
             <h1 className="text-xl font-bold tracking-tight text-[var(--text-primary)]">
               AiPlanPick
             </h1>
