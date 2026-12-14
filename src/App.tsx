@@ -38,7 +38,7 @@ export default function App() {
   const [lang, setLang] = useState<Lang>(getInitialLang);
   const [data, setData] = useState<PlansLatest>(INITIAL_PLANS);
   const [tab, setTab] = useState<ViewTab>('20');
-  const [mode, setMode] = useState<SelectionMode>('sota');
+  const [mode, setMode] = useState<SelectionMode>('balanced');
   const [metric, setMetric] = useState<CompareMetric>('tasks');
   const [cutlineRatio, setCutlineRatio] = useState<number>(0.9);
   const [activePresetId, setActivePresetId] = useState<string>(PRESETS[0].id);
@@ -149,7 +149,7 @@ export default function App() {
           onResetCustom={handleResetCustom}
         />
 
-        <ComparisonTable rows={rows} activeTab={tab} metric={metric} t={t} />
+        <ComparisonTable rows={rows} activeTab={tab} mode={mode} metric={metric} t={t} />
 
         {/* Ad Slot 1: Below main comparison table, never above */}
         <AdSlot slotId="below-table" label={t.adPlaceholder} />

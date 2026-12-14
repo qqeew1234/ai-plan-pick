@@ -2,11 +2,12 @@ import { Fragment, useState } from 'react';
 import { ChevronDown, Trophy } from 'lucide-react';
 import { formatMonthlyTasks, type ComparisonRow } from '../lib/calculator.ts';
 import type { Translations } from '../lib/i18n.ts';
-import type { CompareMetric, ViewTab } from '../lib/types.ts';
+import type { CompareMetric, SelectionMode, ViewTab } from '../lib/types.ts';
 
 interface ComparisonTableProps {
   rows: ComparisonRow[];
   activeTab: ViewTab;
+  mode: SelectionMode;
   metric: CompareMetric;
   t: Translations;
 }
@@ -22,7 +23,7 @@ function formatCostPerTask(cost: number): string {
   return `$${cost.toFixed(3)}`;
 }
 
-export function ComparisonTable({ rows, activeTab, metric, t }: ComparisonTableProps) {
+export function ComparisonTable({ rows, activeTab, mode, metric, t }: ComparisonTableProps) {
   const [expandedPlanIds, setExpandedPlanIds] = useState<Record<string, boolean>>({});
 
   const toggleExpand = (planId: string) => {
@@ -231,6 +232,10 @@ export function ComparisonTable({ rows, activeTab, metric, t }: ComparisonTableP
                         <div className="grid gap-1.5">
                           {row.paretoModels.map((m) => {
                             const selected = m.id === row.model.id;
+                            const isBelowCutline =
+                              mode === 'balanced' &&
+                              row.cutlineScore > 0 &&
+                              m.score < row.cutlineScore;
                             const effectiveCost =
                               m.multiplier > 0 ? m.taskCost / m.multiplier : m.taskCost;
                             return (
@@ -239,7 +244,9 @@ export function ComparisonTable({ rows, activeTab, metric, t }: ComparisonTableP
                                 className={`flex flex-wrap items-center justify-between gap-2 rounded-lg px-3 py-2 text-xs ${
                                   selected
                                     ? 'border border-[var(--accent-winner-border)] bg-[var(--accent-winner-bg)]'
-                                    : 'bg-[var(--bg-surface)] border border-[var(--border-subtle)]'
+                                    : `bg-[var(--bg-surface)] border border-[var(--border-subtle)] ${
+                                        isBelowCutline ? 'opacity-70' : ''
+                                      }`
                                 }`}
                               >
                                 <div className="flex items-center gap-2">
@@ -252,6 +259,17 @@ export function ComparisonTable({ rows, activeTab, metric, t }: ComparisonTableP
                                       style={{ backgroundColor: 'var(--accent-winner)' }}
                                     >
                                       {t.selectedBadge}
+                                    </span>
+                                  )}
+                                  {isBelowCutline && !selected && (
+                                    <span
+                                      className="rounded px-1.5 py-0.5 text-[10px] font-medium"
+                                      style={{
+                                        backgroundColor: 'var(--warn-bg)',
+                                        color: 'var(--warn-text)',
+                                      }}
+                                    >
+                                      {t.belowCutline}
                                     </span>
                                   )}
                                 </div>

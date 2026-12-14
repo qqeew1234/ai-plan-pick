@@ -130,25 +130,12 @@ export function ControlBar({
             </button>
           </div>
 
-          {/* Selection Mode Toggle: SOTA (Pareto top) vs Balanced */}
+          {/* Selection Mode Toggle: Balanced (default) vs SOTA (Pareto top) */}
           <div
             className="inline-flex rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-1"
             role="group"
             aria-label={t.modeLabel}
           >
-            <button
-              type="button"
-              onClick={() => onModeChange('sota')}
-              aria-pressed={mode === 'sota'}
-              title={t.modeSotaHint}
-              className={`rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                mode === 'sota'
-                  ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
-                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-              }`}
-            >
-              {t.modeSota}
-            </button>
             <button
               type="button"
               onClick={() => onModeChange('balanced')}
@@ -161,6 +148,19 @@ export function ControlBar({
               }`}
             >
               {t.modeBalanced}
+            </button>
+            <button
+              type="button"
+              onClick={() => onModeChange('sota')}
+              aria-pressed={mode === 'sota'}
+              title={t.modeSotaHint}
+              className={`rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                mode === 'sota'
+                  ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              {t.modeSota}
             </button>
           </div>
         </div>
