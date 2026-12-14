@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T12:28:33.255Z",
+  "updatedAt": "2026-12-14T12:50:48.855Z",
   "source": "BerriAI/litellm (model_prices_and_context_window.json)",
   "license": "MIT",
   "models": {
@@ -55,6 +55,12 @@
       "inputPer1M": 1.5,
       "cachedInputPer1M": 0.075,
       "outputPer1M": 7.5,
+      "priceOrigin": "litellm"
+    },
+    "gemini/gemini-3.8-flash": {
+      "inputPer1M": 0.75,
+      "cachedInputPer1M": 0.075,
+      "outputPer1M": 3.75,
       "priceOrigin": "litellm"
     },
     "xai/grok-4.7": {

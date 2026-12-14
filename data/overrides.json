@@ -177,6 +177,18 @@
           "multiplierSource": "community",
           "matchTokens": ["Google AI Pro", "gemini-4-hydrogen"],
           "fallbackPrice": { "inputPer1M": 1.5, "cachedInputPer1M": 0.075, "outputPer1M": 7.5 }
+        },
+        {
+          "id": "gemini-3.8-flash",
+          "displayName": "Gemini 3.8 Flash",
+          "priceKey": "gemini/gemini-3.8-flash",
+          "score": 78.5,
+          "scoreSource": "curated",
+          "multiplierOverride": null,
+          "multiplierFallback": 21.36,
+          "multiplierSource": "community",
+          "matchTokens": ["Google AI Pro", "gemini-4-hydrogen"],
+          "fallbackPrice": { "inputPer1M": 0.75, "cachedInputPer1M": 0.075, "outputPer1M": 3.75 }
         }
       ]
     },
@@ -223,6 +235,18 @@
           "multiplierSource": "community",
           "matchTokens": ["Google AI Ultra", "gemini-4-neon"],
           "fallbackPrice": { "inputPer1M": 1.5, "cachedInputPer1M": 0.075, "outputPer1M": 7.5 }
+        },
+        {
+          "id": "gemini-3.8-flash",
+          "displayName": "Gemini 3.8 Flash",
+          "priceKey": "gemini/gemini-3.8-flash",
+          "score": 78.5,
+          "scoreSource": "curated",
+          "multiplierOverride": null,
+          "multiplierFallback": 15.5,
+          "multiplierSource": "community",
+          "matchTokens": ["Google AI Ultra", "gemini-4-neon"],
+          "fallbackPrice": { "inputPer1M": 0.75, "cachedInputPer1M": 0.075, "outputPer1M": 3.75 }
         }
       ]
     },

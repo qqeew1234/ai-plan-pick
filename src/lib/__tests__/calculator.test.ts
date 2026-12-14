@@ -90,21 +90,35 @@ describe('calculator.ts', () => {
     expect(ids).not.toContain('dominated');
   });
 
-  it('selects highest score in SOTA mode and highest volume above cutline in Balanced mode', () => {
+  it('selects highest volume in Max Volume, highest score in SOTA, and respects custom cutline in Balanced mode', () => {
     const pareto = [
       makeModel({ id: 'flagship', score: 96, monthlyTasks: 500 }),
       makeModel({ id: 'balanced', score: 90, monthlyTasks: 1400 }),
-      makeModel({ id: 'cheap', score: 75, monthlyTasks: 5000 }),
+      makeModel({ id: 'cheap', score: 78, monthlyTasks: 5000 }),
     ];
+
+    const maxVol = selectBestModel(pareto, 'max-volume', 96, 0.9);
+    expect(maxVol?.model.id).toBe('cheap');
+    expect(maxVol?.belowCutline).toBe(false);
 
     const sota = selectBestModel(pareto, 'sota', 96, 0.9);
     expect(sota?.model.id).toBe('flagship');
     expect(sota?.belowCutline).toBe(false);
 
-    // 90% of 96 = 86.4 -> balanced (90) passes, cheap (75) fails
-    const balanced = selectBestModel(pareto, 'balanced', 96, 0.9);
-    expect(balanced?.model.id).toBe('balanced');
-    expect(balanced?.belowCutline).toBe(false);
+    // 90% of 96 = 86.4 -> balanced (90) passes, cheap (78) fails
+    const balanced90 = selectBestModel(pareto, 'balanced', 96, 0.9);
+    expect(balanced90?.model.id).toBe('balanced');
+    expect(balanced90?.belowCutline).toBe(false);
+
+    // 80% of 96 = 76.8 -> cheap (78) passes and wins on volume
+    const balanced80 = selectBestModel(pareto, 'balanced', 96, 0.8);
+    expect(balanced80?.model.id).toBe('cheap');
+    expect(balanced80?.belowCutline).toBe(false);
+
+    // 95% of 96 = 91.2 -> only flagship (96) passes
+    const balanced95 = selectBestModel(pareto, 'balanced', 96, 0.95);
+    expect(balanced95?.model.id).toBe('flagship');
+    expect(balanced95?.belowCutline).toBe(false);
   });
 
   it('marks belowCutline when no model in a plan meets the 90% global cutline', () => {
@@ -217,5 +231,56 @@ describe('calculator.ts', () => {
     expect(bestTier[0].normalizedBy).toBe('tasksPerDollar');
     expect(bestTier[1].planId).toBe('prov-b-20');
     expect(bestTier[1].relativePercent).toBe(25);
+  });
+
+  it('populates paretoModels sorted descending by monthlyTasks and computes cutlineScore', () => {
+    const plans: PlanEntry[] = [
+      {
+        id: 'p1',
+        providerId: 'openai',
+        providerName: 'OpenAI',
+        providerColor: '#10A37F',
+        name: 'Plus',
+        priceUsd: 20,
+        tierBucket: '20',
+        models: [
+          {
+            id: 'flagship',
+            displayName: 'Flagship',
+            score: 95,
+            inputPer1M: 5,
+            cachedInputPer1M: 0.5,
+            outputPer1M: 30,
+            multiplier: 20,
+            multiplierOrigin: 'community',
+            priceOrigin: 'litellm',
+            lastVerifiedAt: '2026-12-14',
+          },
+          {
+            id: 'fast',
+            displayName: 'Fast',
+            score: 78,
+            inputPer1M: 0.5,
+            cachedInputPer1M: 0.05,
+            outputPer1M: 2,
+            multiplier: 20,
+            multiplierOrigin: 'community',
+            priceOrigin: 'litellm',
+            lastVerifiedAt: '2026-12-14',
+          },
+        ],
+      },
+    ];
+
+    const rows = computeComparisonRows(plans, {
+      tab: '20',
+      mode: 'max-volume',
+      task: { inputTokens: 10000, cacheHitRate: 0.5, outputTokens: 1000 },
+      cutlineRatio: 0.9,
+    });
+
+    expect(rows[0].model.id).toBe('fast');
+    expect(rows[0].paretoModels.map((m) => m.id)).toEqual(['fast', 'flagship']);
+    expect(rows[0].cutlineScore).toBe(85.5);
   });
 });

@@ -10,6 +10,9 @@ interface ControlBarProps {
   onTabChange: (tab: ViewTab) => void;
   mode: SelectionMode;
   onModeChange: (mode: SelectionMode) => void;
+  cutlineRatio: number;
+  cutlineScore: number;
+  onCutlineRatioChange: (ratio: number) => void;
   presets: TaskPreset[];
   activePresetId: string;
   onPresetSelect: (preset: TaskPreset) => void;
@@ -28,6 +31,9 @@ export function ControlBar({
   onTabChange,
   mode,
   onModeChange,
+  cutlineRatio,
+  cutlineScore,
+  onCutlineRatioChange,
   presets,
   activePresetId,
   onPresetSelect,
@@ -87,16 +93,16 @@ export function ControlBar({
         >
           <button
             type="button"
-            onClick={() => onModeChange('sota')}
-            aria-pressed={mode === 'sota'}
-            title={t.modeSotaHint}
+            onClick={() => onModeChange('max-volume')}
+            aria-pressed={mode === 'max-volume'}
+            title={t.modeMaxVolumeHint}
             className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-              mode === 'sota'
+              mode === 'max-volume'
                 ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
                 : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
             }`}
           >
-            {t.modeSota}
+            {t.modeMaxVolume}
           </button>
           <button
             type="button"
@@ -111,8 +117,42 @@ export function ControlBar({
           >
             {t.modeBalanced}
           </button>
+          <button
+            type="button"
+            onClick={() => onModeChange('sota')}
+            aria-pressed={mode === 'sota'}
+            title={t.modeSotaHint}
+            className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+              mode === 'sota'
+                ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
+                : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+            }`}
+          >
+            {t.modeSota}
+          </button>
         </div>
       </div>
+
+      {/* Inline Cutline Slider when Balanced mode is active */}
+      {mode === 'balanced' && (
+        <div className="flex flex-wrap items-center gap-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs">
+          <span className="font-medium text-[var(--text-muted)]">{t.cutlineLabel}</span>
+          <input
+            type="range"
+            min={70}
+            max={98}
+            step={2}
+            value={Math.round(cutlineRatio * 100)}
+            onChange={(e) => onCutlineRatioChange(Number(e.target.value) / 100)}
+            aria-label={t.cutlineLabel}
+            className="w-36 cursor-pointer sm:w-44"
+          />
+          <span className="tabular-nums font-semibold text-[var(--text-primary)]">
+            ≥ {Math.round(cutlineRatio * 100)}%
+            {cutlineScore > 0 ? ` (${cutlineScore.toFixed(1)}+)` : ''}
+          </span>
+        </div>
+      )}
 
       {/* Row 2: Task Presets + Collapsible Custom Token Sliders */}
       <div className="flex flex-wrap items-center justify-between gap-2.5">

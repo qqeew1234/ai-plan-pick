@@ -29,6 +29,8 @@ export interface ComparisonRow {
   priceUsd: number;
   tierBucket: TierBucket;
   model: EvaluatedModel;
+  paretoModels: EvaluatedModel[];
+  cutlineScore: number;
   belowCutline: boolean;
   monthlyTasks: number;
   displayMonthlyTasks: number;
@@ -114,6 +116,14 @@ export function selectBestModel(
 ): SelectedModelResult | null {
   if (paretoModels.length === 0) return null;
 
+  if (mode === 'max-volume') {
+    const sorted = [...paretoModels].sort((a, b) => {
+      if (b.monthlyTasks !== a.monthlyTasks) return b.monthlyTasks - a.monthlyTasks;
+      return b.score - a.score;
+    });
+    return { model: sorted[0], belowCutline: false };
+  }
+
   if (mode === 'sota') {
     const sorted = [...paretoModels].sort((a, b) => {
       if (b.score !== a.score) return b.score - a.score;
@@ -190,13 +200,18 @@ export function computeComparisonRows(
   interface CandidateRow {
     plan: PlanEntry;
     selected: SelectedModelResult;
+    paretoModels: EvaluatedModel[];
   }
 
   let selectedRows: CandidateRow[] = [];
   for (const ep of evaluatedPlans) {
     const selected = selectBestModel(ep.paretoModels, mode, globalMaxScore, cutlineRatio);
     if (selected) {
-      selectedRows.push({ plan: ep.plan, selected });
+      const sortedPareto = [...ep.paretoModels].sort((a, b) => {
+        if (b.monthlyTasks !== a.monthlyTasks) return b.monthlyTasks - a.monthlyTasks;
+        return b.score - a.score;
+      });
+      selectedRows.push({ plan: ep.plan, selected, paretoModels: sortedPareto });
     }
   }
 
@@ -256,6 +271,8 @@ export function computeComparisonRows(
           : Math.round((metric / maxMetric) * 100)
         : 0;
 
+    const cutlineScore = Math.round(globalMaxScore * cutlineRatio * 10) / 10;
+
     return {
       rank: index + 1,
       isWinner: index === 0 && maxMetric > 0,
@@ -267,6 +284,8 @@ export function computeComparisonRows(
       priceUsd: entry.plan.priceUsd,
       tierBucket: entry.plan.tierBucket,
       model: entry.selected.model,
+      paretoModels: entry.paretoModels,
+      cutlineScore,
       belowCutline: entry.selected.belowCutline,
       monthlyTasks: entry.selected.model.monthlyTasks,
       displayMonthlyTasks: formatMonthlyTasks(entry.selected.model.monthlyTasks),

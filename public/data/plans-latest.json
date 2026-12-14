@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T12:28:33.255Z",
+  "updatedAt": "2026-12-14T12:50:48.855Z",
   "dataHealth": {
     "pricesStatus": "ok",
     "multipliersStatus": "ok",
@@ -353,6 +353,18 @@
           "multiplierOrigin": "community",
           "priceOrigin": "litellm",
           "lastVerifiedAt": "2026-12-14"
+        },
+        {
+          "id": "gemini-3.8-flash",
+          "displayName": "Gemini 3.8 Flash",
+          "score": 78.5,
+          "inputPer1M": 0.75,
+          "cachedInputPer1M": 0.075,
+          "outputPer1M": 3.75,
+          "multiplier": 21.36,
+          "multiplierOrigin": "community",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
         }
       ]
     },
@@ -400,6 +412,18 @@
           "multiplierOrigin": "community",
           "priceOrigin": "litellm",
           "lastVerifiedAt": "2026-12-14"
+        },
+        {
+          "id": "gemini-3.8-flash",
+          "displayName": "Gemini 3.8 Flash",
+          "score": 78.5,
+          "inputPer1M": 0.75,
+          "cachedInputPer1M": 0.075,
+          "outputPer1M": 3.75,
+          "multiplier": 14.33,
+          "multiplierOrigin": "community",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
         }
       ]
     },
@@ -443,6 +467,18 @@
           "inputPer1M": 1.5,
           "cachedInputPer1M": 0.075,
           "outputPer1M": 7.5,
+          "multiplier": 25.62,
+          "multiplierOrigin": "scaled",
+          "priceOrigin": "litellm",
+          "lastVerifiedAt": "2026-12-14"
+        },
+        {
+          "id": "gemini-3.8-flash",
+          "displayName": "Gemini 3.8 Flash",
+          "score": 78.5,
+          "inputPer1M": 0.75,
+          "cachedInputPer1M": 0.075,
+          "outputPer1M": 3.75,
           "multiplier": 25.62,
           "multiplierOrigin": "scaled",
           "priceOrigin": "litellm",

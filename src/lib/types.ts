@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 export type TierBucket = '20' | '100' | '200' | 'other';
 export type ViewTab = '20' | '100' | '200' | 'best-tier';
-export type SelectionMode = 'sota' | 'balanced';
+export type SelectionMode = 'max-volume' | 'balanced' | 'sota';
 export type MultiplierOrigin = 'override' | 'community' | 'scaled' | 'fallback';
 export type PriceOrigin = 'litellm' | 'litellm-estimated-cache' | 'fallback' | 'override';
 export type Lang = 'en' | 'ko';

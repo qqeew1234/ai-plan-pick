@@ -1,5 +1,6 @@
-import { Trophy } from 'lucide-react';
-import type { ComparisonRow } from '../lib/calculator.ts';
+import { Fragment, useState } from 'react';
+import { ChevronDown, Trophy } from 'lucide-react';
+import { formatMonthlyTasks, type ComparisonRow } from '../lib/calculator.ts';
 import type { Translations } from '../lib/i18n.ts';
 import type { ViewTab } from '../lib/types.ts';
 
@@ -13,7 +14,20 @@ function formatPrice(priceUsd: number): string {
   return Number.isInteger(priceUsd) ? `$${priceUsd}` : `$${priceUsd.toFixed(2)}`;
 }
 
+function formatCostPerTask(cost: number): string {
+  if (cost <= 0 || !Number.isFinite(cost)) return '$0';
+  if (cost < 0.001) return `$${cost.toFixed(5)}`;
+  if (cost < 0.01) return `$${cost.toFixed(4)}`;
+  return `$${cost.toFixed(3)}`;
+}
+
 export function ComparisonTable({ rows, activeTab, t }: ComparisonTableProps) {
+  const [expandedPlanIds, setExpandedPlanIds] = useState<Record<string, boolean>>({});
+
+  const toggleExpand = (planId: string) => {
+    setExpandedPlanIds((prev) => ({ ...prev, [planId]: !prev[planId] }));
+  };
+
   if (rows.length === 0) {
     return (
       <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 text-center text-sm text-[var(--text-muted)]">
@@ -23,11 +37,7 @@ export function ComparisonTable({ rows, activeTab, t }: ComparisonTableProps) {
   }
 
   return (
-    <div
-      id="comparison-table"
-      role="tabpanel"
-      aria-labelledby={`tab-${activeTab}`}
-    >
+    <div id="comparison-table" role="tabpanel" aria-labelledby={`tab-${activeTab}`}>
       <div
         tabIndex={0}
         role="region"
@@ -54,129 +64,213 @@ export function ComparisonTable({ rows, activeTab, t }: ComparisonTableProps) {
             </tr>
           </thead>
           <tbody>
-            {rows.map((row) => (
-              <tr key={row.planId} className={row.isWinner ? 'is-winner' : undefined}>
-                <th scope="row" className="font-normal">
-                  <div className="flex items-center justify-between gap-2 sm:justify-start">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span
-                        className="h-2.5 w-2.5 shrink-0 rounded-full"
-                        style={{
-                          backgroundColor:
-                            row.providerId === 'xai'
-                              ? 'light-dark(#111827, #E2E8F0)'
-                              : row.providerColor,
-                        }}
-                        aria-hidden="true"
-                      />
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="font-semibold text-[var(--text-primary)]">
-                            {row.planName}
+            {rows.map((row) => {
+              const isExpanded = Boolean(expandedPlanIds[row.planId]);
+              const hasMultiple = row.paretoModels.length > 1;
+
+              return (
+                <Fragment key={row.planId}>
+                  <tr className={row.isWinner ? 'is-winner' : undefined}>
+                    <th scope="row" className="font-normal">
+                      <div className="flex items-center justify-between gap-2 sm:justify-start">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <span
+                            className="h-2.5 w-2.5 shrink-0 rounded-full"
+                            style={{
+                              backgroundColor:
+                                row.providerId === 'xai'
+                                  ? 'light-dark(#111827, #E2E8F0)'
+                                  : row.providerColor,
+                            }}
+                            aria-hidden="true"
+                          />
+                          <div className="min-w-0">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="font-semibold text-[var(--text-primary)]">
+                                {row.planName}
+                              </span>
+                              {row.isWinner && (
+                                <span
+                                  className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold text-white"
+                                  style={{ backgroundColor: 'var(--accent-winner)' }}
+                                >
+                                  <Trophy className="h-3 w-3" aria-hidden="true" />
+                                  {t.winnerBadge}
+                                </span>
+                              )}
+                            </div>
+                            <div className="text-xs text-[var(--text-muted)]">
+                              {row.providerName} ·{' '}
+                              <span className="tabular-nums font-medium text-[var(--text-primary)]">
+                                {formatPrice(row.priceUsd)}
+                                {t.perMonth}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </th>
+
+                    <td data-label={t.colModel}>
+                      <div className="flex flex-col items-end gap-1 sm:items-start">
+                        <div className="flex flex-wrap items-center justify-end gap-1.5 sm:justify-start">
+                          <span className="font-medium text-[var(--text-primary)]">
+                            {row.model.displayName}
                           </span>
-                          {row.isWinner && (
+                          <span
+                            className="rounded px-1.5 py-0.5 text-[11px] font-medium"
+                            style={{
+                              backgroundColor: 'var(--badge-bg)',
+                              color: 'var(--badge-text)',
+                            }}
+                          >
+                            {t.origins[row.model.multiplierOrigin]}
+                          </span>
+                          {row.belowCutline && (
                             <span
-                              className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold text-white"
-                              style={{ backgroundColor: 'var(--accent-winner)' }}
+                              className="rounded px-1.5 py-0.5 text-[11px] font-medium"
+                              style={{
+                                backgroundColor: 'var(--warn-bg)',
+                                color: 'var(--warn-text)',
+                              }}
                             >
-                              <Trophy className="h-3 w-3" aria-hidden="true" />
-                              {t.winnerBadge}
+                              {t.belowCutline}
                             </span>
                           )}
                         </div>
-                        <div className="text-xs text-[var(--text-muted)]">
-                          {row.providerName} ·{' '}
-                          <span className="tabular-nums font-medium text-[var(--text-primary)]">
-                            {formatPrice(row.priceUsd)}
-                            {t.perMonth}
-                          </span>
-                        </div>
+                        {hasMultiple && (
+                          <button
+                            type="button"
+                            onClick={() => toggleExpand(row.planId)}
+                            aria-expanded={isExpanded}
+                            className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+                          >
+                            <ChevronDown
+                              className={`h-3 w-3 transition-transform ${
+                                isExpanded ? 'rotate-180' : ''
+                              }`}
+                              aria-hidden="true"
+                            />
+                            <span>{t.showModels(row.paretoModels.length)}</span>
+                          </button>
+                        )}
                       </div>
-                    </div>
-                  </div>
-                </th>
+                    </td>
 
-                <td data-label={t.colModel}>
-                  <div className="flex flex-wrap items-center justify-end gap-1.5 sm:justify-start">
-                    <span className="font-medium text-[var(--text-primary)]">
-                      {row.model.displayName}
-                    </span>
-                    <span
-                      className="rounded px-1.5 py-0.5 text-[11px] font-medium"
-                      style={{
-                        backgroundColor: 'var(--badge-bg)',
-                        color: 'var(--badge-text)',
-                      }}
-                    >
-                      {t.origins[row.model.multiplierOrigin]}
-                    </span>
-                    {row.belowCutline && (
-                      <span
-                        className="rounded px-1.5 py-0.5 text-[11px] font-medium"
-                        style={{
-                          backgroundColor: 'var(--warn-bg)',
-                          color: 'var(--warn-text)',
-                        }}
-                      >
-                        {t.belowCutline}
+                    <td data-label={t.colScore} className="sm:text-right">
+                      <span className="tabular-nums text-sm font-semibold text-[var(--text-primary)]">
+                        {row.model.score.toFixed(1)}
                       </span>
-                    )}
-                  </div>
-                </td>
+                    </td>
 
-                <td data-label={t.colScore} className="sm:text-right">
-                  <span className="tabular-nums text-sm font-semibold text-[var(--text-primary)]">
-                    {row.model.score.toFixed(1)}
-                  </span>
-                </td>
-
-                <td data-label={t.colRelative} className="bar-cell">
-                  <div className="flex items-center gap-3">
-                    <div
-                      className="h-3 flex-1 overflow-hidden rounded-full"
-                      style={{ backgroundColor: 'var(--bar-track)' }}
-                      role="progressbar"
-                      aria-valuenow={row.relativePercent}
-                      aria-valuemin={0}
-                      aria-valuemax={100}
-                      aria-label={`${row.planName} ${row.relativePercent}%`}
-                    >
-                      <div
-                        className="capacity-bar-fill"
-                        style={{
-                          width: `${Math.max(row.relativePercent, 2)}%`,
-                          backgroundColor: row.isWinner
-                            ? 'var(--accent-winner)'
-                            : 'var(--bar-default)',
-                        }}
-                      />
-                    </div>
-                    <span
-                      className={`tabular-nums w-11 text-right text-sm font-bold ${
-                        row.isWinner
-                          ? 'text-[var(--accent-winner)]'
-                          : 'text-[var(--text-primary)]'
-                      }`}
-                    >
-                      {row.relativePercent}%
-                    </span>
-                  </div>
-                </td>
-
-                <td data-label={t.colMonthlyTasks} className="sm:text-right">
-                  <div className="text-right">
-                    <div className="tabular-nums text-sm font-semibold text-[var(--text-primary)]">
-                      {t.approxTasks(row.displayMonthlyTasks.toLocaleString())}
-                    </div>
-                    {row.normalizedBy === 'tasksPerDollar' && (
-                      <div className="tabular-nums text-xs text-[var(--text-muted)]">
-                        {t.perDollarSub(Math.round(row.tasksPerDollar).toLocaleString())}
+                    <td data-label={t.colRelative} className="bar-cell">
+                      <div className="flex items-center gap-3">
+                        <div
+                          className="h-3 flex-1 overflow-hidden rounded-full"
+                          style={{ backgroundColor: 'var(--bar-track)' }}
+                          role="progressbar"
+                          aria-valuenow={row.relativePercent}
+                          aria-valuemin={0}
+                          aria-valuemax={100}
+                          aria-label={`${row.planName} ${row.relativePercent}%`}
+                        >
+                          <div
+                            className="capacity-bar-fill"
+                            style={{
+                              width: `${Math.max(row.relativePercent, 2)}%`,
+                              backgroundColor: row.isWinner
+                                ? 'var(--accent-winner)'
+                                : 'var(--bar-default)',
+                            }}
+                          />
+                        </div>
+                        <span
+                          className={`tabular-nums w-11 text-right text-sm font-bold ${
+                            row.isWinner
+                              ? 'text-[var(--accent-winner)]'
+                              : 'text-[var(--text-primary)]'
+                          }`}
+                        >
+                          {row.relativePercent}%
+                        </span>
                       </div>
-                    )}
-                  </div>
-                </td>
-              </tr>
-            ))}
+                    </td>
+
+                    <td data-label={t.colMonthlyTasks} className="sm:text-right">
+                      <div className="text-right">
+                        <div className="tabular-nums text-sm font-semibold text-[var(--text-primary)]">
+                          {t.approxTasks(row.displayMonthlyTasks.toLocaleString())}
+                        </div>
+                        {row.normalizedBy === 'tasksPerDollar' && (
+                          <div className="tabular-nums text-xs text-[var(--text-muted)]">
+                            {t.perDollarSub(Math.round(row.tasksPerDollar).toLocaleString())}
+                          </div>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+
+                  {isExpanded && hasMultiple && (
+                    <tr className="pareto-detail-row">
+                      <td colSpan={5} className="pareto-detail-cell">
+                        <div className="grid gap-1.5">
+                          {row.paretoModels.map((m) => {
+                            const selected = m.id === row.model.id;
+                            const effectiveCost =
+                              m.multiplier > 0 ? m.taskCost / m.multiplier : m.taskCost;
+                            return (
+                              <div
+                                key={m.id}
+                                className={`flex flex-wrap items-center justify-between gap-2 rounded-lg px-3 py-2 text-xs ${
+                                  selected
+                                    ? 'border border-[var(--accent-winner-border)] bg-[var(--accent-winner-bg)]'
+                                    : 'bg-[var(--bg-surface)] border border-[var(--border-subtle)]'
+                                }`}
+                              >
+                                <div className="flex items-center gap-2">
+                                  <span className="font-semibold text-[var(--text-primary)]">
+                                    {m.displayName}
+                                  </span>
+                                  {selected && (
+                                    <span
+                                      className="rounded px-1.5 py-0.5 text-[10px] font-semibold text-white"
+                                      style={{ backgroundColor: 'var(--accent-winner)' }}
+                                    >
+                                      {t.selectedBadge}
+                                    </span>
+                                  )}
+                                </div>
+                                <div className="tabular-nums flex flex-wrap items-center gap-4 text-[var(--text-muted)]">
+                                  <span>
+                                    {t.colScore}:{' '}
+                                    <strong className="text-[var(--text-primary)]">
+                                      {m.score.toFixed(1)}
+                                    </strong>
+                                  </span>
+                                  <span>
+                                    {t.costPerTask}:{' '}
+                                    <strong className="text-[var(--text-primary)]">
+                                      {formatCostPerTask(effectiveCost)}
+                                    </strong>
+                                  </span>
+                                  <span>
+                                    <strong className="text-[var(--text-primary)]">
+                                      {t.approxTasks(
+                                        formatMonthlyTasks(m.monthlyTasks).toLocaleString()
+                                      )}
+                                    </strong>
+                                  </span>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </td>
+                    </tr>
+                  )}
+                </Fragment>
+              );
+            })}
           </tbody>
         </table>
       </div>

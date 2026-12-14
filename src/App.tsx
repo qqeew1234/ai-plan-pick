@@ -37,7 +37,8 @@ export default function App() {
   const [lang, setLang] = useState<Lang>(getInitialLang);
   const [data, setData] = useState<PlansLatest>(INITIAL_PLANS);
   const [tab, setTab] = useState<ViewTab>('20');
-  const [mode, setMode] = useState<SelectionMode>('sota');
+  const [mode, setMode] = useState<SelectionMode>('max-volume');
+  const [cutlineRatio, setCutlineRatio] = useState<number>(0.9);
   const [activePresetId, setActivePresetId] = useState<string>(PRESETS[0].id);
   const [task, setTask] = useState<TaskConfig>({
     inputTokens: PRESETS[0].inputTokens,
@@ -105,10 +106,12 @@ export default function App() {
         tab,
         mode,
         task,
-        cutlineRatio: 0.9,
+        cutlineRatio,
       }),
-    [data.plans, tab, mode, task]
+    [data.plans, tab, mode, task, cutlineRatio]
   );
+
+  const cutlineScore = rows[0]?.cutlineScore ?? 0;
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -129,6 +132,9 @@ export default function App() {
           onTabChange={setTab}
           mode={mode}
           onModeChange={setMode}
+          cutlineRatio={cutlineRatio}
+          cutlineScore={cutlineScore}
+          onCutlineRatioChange={setCutlineRatio}
           presets={PRESETS}
           activePresetId={activePresetId}
           onPresetSelect={handlePresetSelect}

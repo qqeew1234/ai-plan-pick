@@ -8,10 +8,16 @@ export interface Translations {
   tabs: Record<ViewTab, string>;
   budgetLabel: string;
   modeLabel: string;
+  modeMaxVolume: string;
+  modeMaxVolumeHint: string;
   modeSota: string;
   modeSotaHint: string;
   modeBalanced: string;
   modeBalancedHint: string;
+  cutlineLabel: string;
+  showModels: (n: number) => string;
+  costPerTask: string;
+  selectedBadge: string;
   presetLabel: string;
   customizeTokens: string;
   resetPreset: string;
@@ -67,10 +73,16 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     },
     budgetLabel: 'Budget tier',
     modeLabel: 'Model selection',
+    modeMaxVolume: 'Max Volume',
+    modeMaxVolumeHint: 'Most tasks per plan',
     modeSota: 'SOTA',
     modeSotaHint: 'Highest score',
     modeBalanced: 'Balanced',
-    modeBalancedHint: 'Max volume ≥ 90% score',
+    modeBalancedHint: 'Max volume above cutline',
+    cutlineLabel: 'Min score cutline',
+    showModels: (n) => `${n} models`,
+    costPerTask: 'Cost / task',
+    selectedBadge: 'Selected',
     presetLabel: 'Task workload',
     customizeTokens: 'Customize tokens & cache',
     resetPreset: 'Reset',
@@ -106,7 +118,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     methodologyFormulaTitle: 'Core formulas',
     methodologyParetoTitle: 'Automatic Pareto model selection',
     methodologyParetoBody:
-      'Within each subscription tier, inferior models (lower score and fewer monthly tasks than another model in the same plan) are automatically removed. SOTA mode picks the top-scoring model; Balanced mode picks the highest-volume model scoring at least 90% of the tab leader. In Best Tier mode, each provider is represented by its single highest tasks-per-dollar tier.',
+      'Within each subscription tier, inferior models (lower score and fewer monthly tasks than another model in the same plan) are automatically removed. Max Volume mode picks the highest-volume Pareto model per plan; Balanced mode picks the highest-volume model meeting your configurable score cutline (default 90% of the tab leader); SOTA mode picks the top-scoring flagship model. In Best Tier mode, each provider is represented by its single highest tasks-per-dollar tier.',
     methodologyPresetsTitle: 'Standard task presets',
     sourcesTitle: 'Data Sources & Open Licenses',
     sourcesNote:
@@ -123,8 +135,8 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         a: 'Provider rate limits depend on rolling 5-hour or weekly windows, prompt cache hit rates, long-context overhead, peak-time throttling, and policy updates. Treat these numbers as directional benchmarks rather than contractual guarantees.',
       },
       {
-        q: 'What is the difference between SOTA and Balanced mode?',
-        a: 'SOTA selects the single highest-scoring model available inside each plan. Balanced finds all Pareto-optimal models scoring at least 90% of the highest-scoring model in the current view and selects the one delivering the most monthly tasks.',
+        q: 'What is the difference between Max Volume, Balanced, and SOTA mode?',
+        a: 'Max Volume selects the Pareto-optimal model with the highest monthly task capacity inside each plan. Balanced lets you set a minimum quality cutline (default 90% of the tab leader) and picks the highest-volume model above it. SOTA selects the single highest-scoring flagship model per plan.',
       },
       {
         q: 'How often is the data refreshed?',
@@ -151,10 +163,16 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     },
     budgetLabel: '예산 티어',
     modeLabel: '모델 선발 모드',
+    modeMaxVolume: '최대 작업량',
+    modeMaxVolumeHint: '플랜별 최다 작업량 모델',
     modeSota: 'SOTA (최고 성능)',
     modeSotaHint: '최고 성능 모델',
-    modeBalanced: 'Balanced (실무 가성비)',
-    modeBalancedHint: '상위 90% 컷라인 최다 작업량',
+    modeBalanced: 'Balanced (가성비)',
+    modeBalancedHint: '성능 컷라인 이상 최다 작업량',
+    cutlineLabel: '최소 성능 컷라인',
+    showModels: (n) => `모델 ${n}개`,
+    costPerTask: '작업당 비용',
+    selectedBadge: '선택됨',
     presetLabel: '작업 프리셋',
     customizeTokens: '토큰 수 · 캐시율 직접 조정',
     resetPreset: '초기화',
@@ -190,7 +208,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     methodologyFormulaTitle: '핵심 계산 공식',
     methodologyParetoTitle: '파레토 프론티어 자동 선발',
     methodologyParetoBody:
-      '각 요금제 내에서 성능과 월 작업량이 모두 뒤처지는 열등 모델을 자동으로 제외합니다. SOTA 모드는 최고 성능 모델 1개를, Balanced 모드는 현재 탭 최고점의 90% 이상을 통과한 모델 중 월 작업량이 가장 많은 모델 1개를 선택합니다. Best Tier 탭에서는 각 제공사별로 $1당 작업량이 가장 높은 티어 1개만 자동 비교합니다.',
+      '각 요금제 내에서 성능과 월 작업량이 모두 뒤처지는 열등 모델을 자동으로 제외합니다. 최대 작업량 모드는 플랜 내 월 작업량이 가장 많은 파레토 모델을, Balanced 모드는 설정한 성능 컷라인(기본 90%)을 통과한 모델 중 월 작업량이 가장 많은 모델을, SOTA 모드는 최고 성능 모델 1개를 선택합니다. Best Tier 탭에서는 각 제공사별로 $1당 작업량이 가장 높은 티어 1개만 자동 비교합니다.',
     methodologyPresetsTitle: '표준 작업 프리셋',
     sourcesTitle: '데이터 출처 및 라이선스',
     sourcesNote:
@@ -207,8 +225,8 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         a: '네. 실제 할당량은 5시간·주간 롤링 제한, 프롬프트 캐시 적중률, 컨텍스트 길이, 피크 시간대 동적 제한 및 제공사 정책 변경에 따라 달라질 수 있습니다.',
       },
       {
-        q: 'SOTA 모드와 Balanced 모드의 차이는 무엇인가요?',
-        a: 'SOTA 모드는 각 구독제에서 성능 지수가 가장 높은 플래그십 모델 1개를 비교합니다. Balanced 모드는 현재 탭 최고 성능 모델의 90% 이상 컷라인을 통과한 파레토 모델 중 작업량이 가장 많은 실무 가성비 모델을 자동 선택합니다.',
+        q: '최대 작업량, Balanced, SOTA 모드의 차이는 무엇인가요?',
+        a: '최대 작업량 모드는 각 구독제 내에서 월 예상 작업량이 가장 많은 파레토 모델을 보여줍니다. Balanced 모드는 최소 성능 컷라인(기본 90%, 슬라이더로 조절 가능)을 넘는 모델 중 작업량이 가장 많은 모델을, SOTA 모드는 최고 성능 플래그십 모델 1개를 선택합니다.',
       },
       {
         q: '데이터는 얼마나 자주 갱신되나요?',
