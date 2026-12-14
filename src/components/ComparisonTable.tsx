@@ -2,11 +2,12 @@ import { Fragment, useState } from 'react';
 import { ChevronDown, Trophy } from 'lucide-react';
 import { formatMonthlyTasks, type ComparisonRow } from '../lib/calculator.ts';
 import type { Translations } from '../lib/i18n.ts';
-import type { ViewTab } from '../lib/types.ts';
+import type { CompareMetric, ViewTab } from '../lib/types.ts';
 
 interface ComparisonTableProps {
   rows: ComparisonRow[];
   activeTab: ViewTab;
+  metric: CompareMetric;
   t: Translations;
 }
 
@@ -21,7 +22,7 @@ function formatCostPerTask(cost: number): string {
   return `$${cost.toFixed(3)}`;
 }
 
-export function ComparisonTable({ rows, activeTab, t }: ComparisonTableProps) {
+export function ComparisonTable({ rows, activeTab, metric, t }: ComparisonTableProps) {
   const [expandedPlanIds, setExpandedPlanIds] = useState<Record<string, boolean>>({});
 
   const toggleExpand = (planId: string) => {
@@ -59,7 +60,7 @@ export function ComparisonTable({ rows, activeTab, t }: ComparisonTableProps) {
                 {t.colRelative}
               </th>
               <th scope="col" className="text-right">
-                {t.colMonthlyTasks}
+                {metric === 'api-value' ? t.colApiValue : t.colMonthlyTasks}
               </th>
             </tr>
           </thead>
@@ -196,17 +197,31 @@ export function ComparisonTable({ rows, activeTab, t }: ComparisonTableProps) {
                       </div>
                     </td>
 
-                    <td data-label={t.colMonthlyTasks} className="sm:text-right">
-                      <div className="text-right">
-                        <div className="tabular-nums text-sm font-semibold text-[var(--text-primary)]">
-                          {t.approxTasks(row.displayMonthlyTasks.toLocaleString())}
-                        </div>
-                        {row.normalizedBy === 'tasksPerDollar' && (
-                          <div className="tabular-nums text-xs text-[var(--text-muted)]">
-                            {t.perDollarSub(Math.round(row.tasksPerDollar).toLocaleString())}
+                    <td
+                      data-label={metric === 'api-value' ? t.colApiValue : t.colMonthlyTasks}
+                      className="sm:text-right"
+                    >
+                      {metric === 'api-value' ? (
+                        <div className="text-right">
+                          <div className="tabular-nums text-sm font-bold text-[var(--text-primary)]">
+                            ×{row.model.multiplier.toFixed(1)}
                           </div>
-                        )}
-                      </div>
+                          <div className="tabular-nums text-xs text-[var(--text-muted)]">
+                            {t.monthlyApiValueSub(row.monthlyApiValueUsd.toLocaleString())}
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="text-right">
+                          <div className="tabular-nums text-sm font-semibold text-[var(--text-primary)]">
+                            {t.approxTasks(row.displayMonthlyTasks.toLocaleString())}
+                          </div>
+                          <div className="tabular-nums text-xs text-[var(--text-muted)]">
+                            {row.normalizedBy === 'tasksPerDollar'
+                              ? t.perDollarSub(Math.round(row.tasksPerDollar).toLocaleString())
+                              : t.multiplierSub(row.model.multiplier.toFixed(1))}
+                          </div>
+                        </div>
+                      )}
                     </td>
                   </tr>
 
@@ -245,6 +260,11 @@ export function ComparisonTable({ rows, activeTab, t }: ComparisonTableProps) {
                                     {t.colScore}:{' '}
                                     <strong className="text-[var(--text-primary)]">
                                       {m.score.toFixed(1)}
+                                    </strong>
+                                  </span>
+                                  <span>
+                                    <strong className="text-[var(--text-primary)]">
+                                      ×{m.multiplier.toFixed(1)}
                                     </strong>
                                   </span>
                                   <span>

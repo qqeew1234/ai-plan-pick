@@ -1,6 +1,13 @@
 import { useRef, useState } from 'react';
 import { ChevronDown, RotateCcw, SlidersHorizontal } from 'lucide-react';
-import type { Lang, SelectionMode, TaskConfig, TaskPreset, ViewTab } from '../lib/types.ts';
+import type {
+  CompareMetric,
+  Lang,
+  SelectionMode,
+  TaskConfig,
+  TaskPreset,
+  ViewTab,
+} from '../lib/types.ts';
 import type { Translations } from '../lib/i18n.ts';
 
 interface ControlBarProps {
@@ -10,6 +17,8 @@ interface ControlBarProps {
   onTabChange: (tab: ViewTab) => void;
   mode: SelectionMode;
   onModeChange: (mode: SelectionMode) => void;
+  metric: CompareMetric;
+  onMetricChange: (metric: CompareMetric) => void;
   cutlineRatio: number;
   cutlineScore: number;
   onCutlineRatioChange: (ratio: number) => void;
@@ -31,6 +40,8 @@ export function ControlBar({
   onTabChange,
   mode,
   onModeChange,
+  metric,
+  onMetricChange,
   cutlineRatio,
   cutlineScore,
   onCutlineRatioChange,
@@ -59,9 +70,9 @@ export function ControlBar({
   };
 
   return (
-    <section aria-label={t.budgetLabel} className="space-y-4">
-      {/* Row 1: Budget Tabs + Mode Toggle */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+    <section aria-label={t.budgetLabel} className="space-y-3.5">
+      {/* Row 1: Budget Tabs + Metric & Mode Toggles */}
+      <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
         <div role="tablist" aria-label={t.budgetLabel} className="budget-tablist">
           {TABS.map((tabKey, idx) => {
             const selected = tab === tabKey;
@@ -86,50 +97,72 @@ export function ControlBar({
           })}
         </div>
 
-        <div
-          className="inline-flex self-start rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-1 sm:self-auto"
-          role="group"
-          aria-label={t.modeLabel}
-        >
-          <button
-            type="button"
-            onClick={() => onModeChange('max-volume')}
-            aria-pressed={mode === 'max-volume'}
-            title={t.modeMaxVolumeHint}
-            className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-              mode === 'max-volume'
-                ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
-                : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-            }`}
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Metric Toggle: Monthly Tasks vs API Value / $1 */}
+          <div
+            className="inline-flex rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-1"
+            role="group"
+            aria-label={t.metricLabel}
           >
-            {t.modeMaxVolume}
-          </button>
-          <button
-            type="button"
-            onClick={() => onModeChange('balanced')}
-            aria-pressed={mode === 'balanced'}
-            title={t.modeBalancedHint}
-            className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-              mode === 'balanced'
-                ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
-                : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-            }`}
+            <button
+              type="button"
+              onClick={() => onMetricChange('tasks')}
+              aria-pressed={metric === 'tasks'}
+              className={`rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                metric === 'tasks'
+                  ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              {t.metricTasks}
+            </button>
+            <button
+              type="button"
+              onClick={() => onMetricChange('api-value')}
+              aria-pressed={metric === 'api-value'}
+              className={`rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                metric === 'api-value'
+                  ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              {t.metricApiValue}
+            </button>
+          </div>
+
+          {/* Selection Mode Toggle: SOTA (Pareto top) vs Balanced */}
+          <div
+            className="inline-flex rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-1"
+            role="group"
+            aria-label={t.modeLabel}
           >
-            {t.modeBalanced}
-          </button>
-          <button
-            type="button"
-            onClick={() => onModeChange('sota')}
-            aria-pressed={mode === 'sota'}
-            title={t.modeSotaHint}
-            className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-              mode === 'sota'
-                ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
-                : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-            }`}
-          >
-            {t.modeSota}
-          </button>
+            <button
+              type="button"
+              onClick={() => onModeChange('sota')}
+              aria-pressed={mode === 'sota'}
+              title={t.modeSotaHint}
+              className={`rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                mode === 'sota'
+                  ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              {t.modeSota}
+            </button>
+            <button
+              type="button"
+              onClick={() => onModeChange('balanced')}
+              aria-pressed={mode === 'balanced'}
+              title={t.modeBalancedHint}
+              className={`rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                mode === 'balanced'
+                  ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-xs'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              {t.modeBalanced}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -139,9 +172,9 @@ export function ControlBar({
           <span className="font-medium text-[var(--text-muted)]">{t.cutlineLabel}</span>
           <input
             type="range"
-            min={70}
+            min={75}
             max={98}
-            step={2}
+            step={1}
             value={Math.round(cutlineRatio * 100)}
             onChange={(e) => onCutlineRatioChange(Number(e.target.value) / 100)}
             aria-label={t.cutlineLabel}
@@ -154,114 +187,122 @@ export function ControlBar({
         </div>
       )}
 
-      {/* Row 2: Task Presets + Collapsible Custom Token Sliders */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5">
-        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={t.presetLabel}>
-          {presets.map((preset) => {
-            const active = activePresetId === preset.id;
-            return (
-              <button
-                key={preset.id}
-                type="button"
-                onClick={() => onPresetSelect(preset)}
-                aria-pressed={active}
-                title={preset.description[lang]}
-                className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
-                  active
-                    ? 'border-[var(--accent-winner)] bg-[var(--accent-winner-bg)] text-[var(--text-primary)]'
-                    : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-                }`}
-              >
-                {preset.label[lang]}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="flex items-center gap-2">
-          {isCustomized && (
-            <button
-              type="button"
-              onClick={onResetCustom}
-              className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+      {/* Row 2: Task Presets + Collapsible Custom Token Sliders (for Monthly Tasks metric) */}
+      {metric === 'tasks' && (
+        <>
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <div
+              className="flex flex-wrap items-center gap-1.5"
+              role="group"
+              aria-label={t.presetLabel}
             >
-              <RotateCcw className="h-3.5 w-3.5" />
-              {t.resetPreset}
-            </button>
+              {presets.map((preset) => {
+                const active = activePresetId === preset.id;
+                return (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    onClick={() => onPresetSelect(preset)}
+                    aria-pressed={active}
+                    title={preset.description[lang]}
+                    className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                      active
+                        ? 'border-[var(--accent-winner)] bg-[var(--accent-winner-bg)] text-[var(--text-primary)]'
+                        : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                    }`}
+                  >
+                    {preset.label[lang]}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center gap-2">
+              {isCustomized && (
+                <button
+                  type="button"
+                  onClick={onResetCustom}
+                  className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  {t.resetPreset}
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setSlidersOpen((o) => !o)}
+                aria-expanded={slidersOpen}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+              >
+                <SlidersHorizontal className="h-3.5 w-3.5" />
+                <span>{t.customizeTokens}</span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform ${slidersOpen ? 'rotate-180' : ''}`}
+                />
+              </button>
+            </div>
+          </div>
+
+          {slidersOpen && (
+            <div className="grid gap-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:grid-cols-3">
+              <label className="block space-y-1.5">
+                <div className="flex items-center justify-between text-xs font-medium">
+                  <span className="text-[var(--text-muted)]">{t.inputTokens}</span>
+                  <span className="tabular-nums font-semibold text-[var(--text-primary)]">
+                    {task.inputTokens.toLocaleString()}
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={500}
+                  max={50000}
+                  step={500}
+                  value={task.inputTokens}
+                  onChange={(e) => onTaskChange({ ...task, inputTokens: Number(e.target.value) })}
+                  className="w-full cursor-pointer"
+                />
+              </label>
+
+              <label className="block space-y-1.5">
+                <div className="flex items-center justify-between text-xs font-medium">
+                  <span className="text-[var(--text-muted)]">{t.cacheHitRate}</span>
+                  <span className="tabular-nums font-semibold text-[var(--text-primary)]">
+                    {Math.round(task.cacheHitRate * 100)}%
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={0}
+                  max={95}
+                  step={5}
+                  value={Math.round(task.cacheHitRate * 100)}
+                  onChange={(e) =>
+                    onTaskChange({ ...task, cacheHitRate: Number(e.target.value) / 100 })
+                  }
+                  className="w-full cursor-pointer"
+                />
+              </label>
+
+              <label className="block space-y-1.5">
+                <div className="flex items-center justify-between text-xs font-medium">
+                  <span className="text-[var(--text-muted)]">{t.outputTokens}</span>
+                  <span className="tabular-nums font-semibold text-[var(--text-primary)]">
+                    {task.outputTokens.toLocaleString()}
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={200}
+                  max={20000}
+                  step={200}
+                  value={task.outputTokens}
+                  onChange={(e) => onTaskChange({ ...task, outputTokens: Number(e.target.value) })}
+                  className="w-full cursor-pointer"
+                />
+              </label>
+            </div>
           )}
-          <button
-            type="button"
-            onClick={() => setSlidersOpen((o) => !o)}
-            aria-expanded={slidersOpen}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
-          >
-            <SlidersHorizontal className="h-3.5 w-3.5" />
-            <span>{t.customizeTokens}</span>
-            <ChevronDown
-              className={`h-3.5 w-3.5 transition-transform ${slidersOpen ? 'rotate-180' : ''}`}
-            />
-          </button>
-        </div>
-      </div>
-
-      {slidersOpen && (
-        <div className="grid gap-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:grid-cols-3">
-          <label className="block space-y-1.5">
-            <div className="flex items-center justify-between text-xs font-medium">
-              <span className="text-[var(--text-muted)]">{t.inputTokens}</span>
-              <span className="tabular-nums font-semibold text-[var(--text-primary)]">
-                {task.inputTokens.toLocaleString()}
-              </span>
-            </div>
-            <input
-              type="range"
-              min={500}
-              max={50000}
-              step={500}
-              value={task.inputTokens}
-              onChange={(e) => onTaskChange({ ...task, inputTokens: Number(e.target.value) })}
-              className="w-full cursor-pointer"
-            />
-          </label>
-
-          <label className="block space-y-1.5">
-            <div className="flex items-center justify-between text-xs font-medium">
-              <span className="text-[var(--text-muted)]">{t.cacheHitRate}</span>
-              <span className="tabular-nums font-semibold text-[var(--text-primary)]">
-                {Math.round(task.cacheHitRate * 100)}%
-              </span>
-            </div>
-            <input
-              type="range"
-              min={0}
-              max={95}
-              step={5}
-              value={Math.round(task.cacheHitRate * 100)}
-              onChange={(e) =>
-                onTaskChange({ ...task, cacheHitRate: Number(e.target.value) / 100 })
-              }
-              className="w-full cursor-pointer"
-            />
-          </label>
-
-          <label className="block space-y-1.5">
-            <div className="flex items-center justify-between text-xs font-medium">
-              <span className="text-[var(--text-muted)]">{t.outputTokens}</span>
-              <span className="tabular-nums font-semibold text-[var(--text-primary)]">
-                {task.outputTokens.toLocaleString()}
-              </span>
-            </div>
-            <input
-              type="range"
-              min={200}
-              max={20000}
-              step={200}
-              value={task.outputTokens}
-              onChange={(e) => onTaskChange({ ...task, outputTokens: Number(e.target.value) })}
-              className="w-full cursor-pointer"
-            />
-          </label>
-        </div>
+        </>
       )}
     </section>
   );

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T12:50:48.855Z",
+  "updatedAt": "2026-12-14T13:09:23.319Z",
   "dataHealth": {
     "pricesStatus": "ok",
     "multipliersStatus": "ok",
@@ -55,20 +55,8 @@
           "inputPer1M": 2,
           "cachedInputPer1M": 0.2,
           "outputPer1M": 12,
-          "multiplier": 21.82,
-          "multiplierOrigin": "community",
-          "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
-        },
-        {
-          "id": "gpt-5.6-luna",
-          "displayName": "GPT-5.6 Luna",
-          "score": 76,
-          "inputPer1M": 0.2,
-          "cachedInputPer1M": 0.02,
-          "outputPer1M": 1.2,
-          "multiplier": 21.82,
-          "multiplierOrigin": "community",
+          "multiplier": 12,
+          "multiplierOrigin": "scaled",
           "priceOrigin": "litellm",
           "lastVerifiedAt": "2026-12-14"
         }
@@ -102,19 +90,7 @@
           "inputPer1M": 2,
           "cachedInputPer1M": 0.2,
           "outputPer1M": 12,
-          "multiplier": 21.82,
-          "multiplierOrigin": "scaled",
-          "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
-        },
-        {
-          "id": "gpt-5.6-luna",
-          "displayName": "GPT-5.6 Luna",
-          "score": 76,
-          "inputPer1M": 0.2,
-          "cachedInputPer1M": 0.02,
-          "outputPer1M": 1.2,
-          "multiplier": 21.82,
+          "multiplier": 12,
           "multiplierOrigin": "scaled",
           "priceOrigin": "litellm",
           "lastVerifiedAt": "2026-12-14"
@@ -149,19 +125,7 @@
           "inputPer1M": 2,
           "cachedInputPer1M": 0.2,
           "outputPer1M": 12,
-          "multiplier": 32.73,
-          "multiplierOrigin": "scaled",
-          "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
-        },
-        {
-          "id": "gpt-5.6-luna",
-          "displayName": "GPT-5.6 Luna",
-          "score": 76,
-          "inputPer1M": 0.2,
-          "cachedInputPer1M": 0.02,
-          "outputPer1M": 1.2,
-          "multiplier": 32.73,
+          "multiplier": 18,
           "multiplierOrigin": "scaled",
           "priceOrigin": "litellm",
           "lastVerifiedAt": "2026-12-14"
@@ -196,20 +160,8 @@
           "inputPer1M": 2,
           "cachedInputPer1M": 0.1,
           "outputPer1M": 10,
-          "multiplier": 47.6,
-          "multiplierOrigin": "community",
-          "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
-        },
-        {
-          "id": "claude-haiku-4-5",
-          "displayName": "Claude Haiku 4.5",
-          "score": 79,
-          "inputPer1M": 1,
-          "cachedInputPer1M": 0.1,
-          "outputPer1M": 5,
-          "multiplier": 47.6,
-          "multiplierOrigin": "community",
+          "multiplier": 33.32,
+          "multiplierOrigin": "scaled",
           "priceOrigin": "litellm",
           "lastVerifiedAt": "2026-12-14"
         }
@@ -243,19 +195,7 @@
           "inputPer1M": 2,
           "cachedInputPer1M": 0.1,
           "outputPer1M": 10,
-          "multiplier": 47.6,
-          "multiplierOrigin": "scaled",
-          "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
-        },
-        {
-          "id": "claude-haiku-4-5",
-          "displayName": "Claude Haiku 4.5",
-          "score": 79,
-          "inputPer1M": 1,
-          "cachedInputPer1M": 0.1,
-          "outputPer1M": 5,
-          "multiplier": 47.6,
+          "multiplier": 33.32,
           "multiplierOrigin": "scaled",
           "priceOrigin": "litellm",
           "lastVerifiedAt": "2026-12-14"
@@ -290,19 +230,7 @@
           "inputPer1M": 2,
           "cachedInputPer1M": 0.1,
           "outputPer1M": 10,
-          "multiplier": 95.2,
-          "multiplierOrigin": "scaled",
-          "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
-        },
-        {
-          "id": "claude-haiku-4-5",
-          "displayName": "Claude Haiku 4.5",
-          "score": 79,
-          "inputPer1M": 1,
-          "cachedInputPer1M": 0.1,
-          "outputPer1M": 5,
-          "multiplier": 95.2,
+          "multiplier": 66.64,
           "multiplierOrigin": "scaled",
           "priceOrigin": "litellm",
           "lastVerifiedAt": "2026-12-14"
@@ -349,18 +277,6 @@
           "inputPer1M": 1.5,
           "cachedInputPer1M": 0.075,
           "outputPer1M": 7.5,
-          "multiplier": 21.36,
-          "multiplierOrigin": "community",
-          "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
-        },
-        {
-          "id": "gemini-3.8-flash",
-          "displayName": "Gemini 3.8 Flash",
-          "score": 78.5,
-          "inputPer1M": 0.75,
-          "cachedInputPer1M": 0.075,
-          "outputPer1M": 3.75,
           "multiplier": 21.36,
           "multiplierOrigin": "community",
           "priceOrigin": "litellm",
@@ -412,18 +328,6 @@
           "multiplierOrigin": "community",
           "priceOrigin": "litellm",
           "lastVerifiedAt": "2026-12-14"
-        },
-        {
-          "id": "gemini-3.8-flash",
-          "displayName": "Gemini 3.8 Flash",
-          "score": 78.5,
-          "inputPer1M": 0.75,
-          "cachedInputPer1M": 0.075,
-          "outputPer1M": 3.75,
-          "multiplier": 14.33,
-          "multiplierOrigin": "community",
-          "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
         }
       ]
     },
@@ -471,18 +375,6 @@
           "multiplierOrigin": "scaled",
           "priceOrigin": "litellm",
           "lastVerifiedAt": "2026-12-14"
-        },
-        {
-          "id": "gemini-3.8-flash",
-          "displayName": "Gemini 3.8 Flash",
-          "score": 78.5,
-          "inputPer1M": 0.75,
-          "cachedInputPer1M": 0.075,
-          "outputPer1M": 3.75,
-          "multiplier": 25.62,
-          "multiplierOrigin": "scaled",
-          "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
         }
       ]
     },
@@ -506,18 +398,6 @@
           "multiplierOrigin": "community",
           "priceOrigin": "litellm",
           "lastVerifiedAt": "2026-12-14"
-        },
-        {
-          "id": "grok-4.3",
-          "displayName": "Grok 4.3",
-          "score": 83,
-          "inputPer1M": 1.25,
-          "cachedInputPer1M": 0.2,
-          "outputPer1M": 2.5,
-          "multiplier": 30.8,
-          "multiplierOrigin": "community",
-          "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
         }
       ]
     },
@@ -537,18 +417,6 @@
           "inputPer1M": 2,
           "cachedInputPer1M": 0.5,
           "outputPer1M": 6,
-          "multiplier": 36.96,
-          "multiplierOrigin": "scaled",
-          "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
-        },
-        {
-          "id": "grok-4.3",
-          "displayName": "Grok 4.3",
-          "score": 83,
-          "inputPer1M": 1.25,
-          "cachedInputPer1M": 0.2,
-          "outputPer1M": 2.5,
           "multiplier": 36.96,
           "multiplierOrigin": "scaled",
           "priceOrigin": "litellm",

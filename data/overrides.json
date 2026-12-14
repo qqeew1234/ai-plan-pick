@@ -22,6 +22,7 @@
           "scoreSource": "curated",
           "multiplierOverride": null,
           "multiplierFallback": 21.82,
+          "multiplierRatio": 1.0,
           "multiplierSource": "community",
           "matchTokens": ["ChatGPT Plus", "gpt-5.6-sol"],
           "fallbackPrice": { "inputPer1M": 5.0, "cachedInputPer1M": 0.5, "outputPer1M": 30.0 }
@@ -33,22 +34,11 @@
           "score": 88.0,
           "scoreSource": "curated",
           "multiplierOverride": null,
-          "multiplierFallback": 21.82,
+          "multiplierFallback": 12.0,
+          "multiplierRatio": 0.55,
           "multiplierSource": "community",
           "matchTokens": ["ChatGPT Plus", "gpt-5.6-sol"],
           "fallbackPrice": { "inputPer1M": 2.0, "cachedInputPer1M": 0.2, "outputPer1M": 12.0 }
-        },
-        {
-          "id": "gpt-5.6-luna",
-          "displayName": "GPT-5.6 Luna",
-          "priceKey": "gpt-5.6-luna",
-          "score": 76.0,
-          "scoreSource": "curated",
-          "multiplierOverride": null,
-          "multiplierFallback": 21.82,
-          "multiplierSource": "community",
-          "matchTokens": ["ChatGPT Plus", "gpt-5.6-sol"],
-          "fallbackPrice": { "inputPer1M": 0.2, "cachedInputPer1M": 0.02, "outputPer1M": 1.2 }
         }
       ]
     },
@@ -86,6 +76,7 @@
           "scoreSource": "curated",
           "multiplierOverride": null,
           "multiplierFallback": 47.6,
+          "multiplierRatio": 1.0,
           "multiplierSource": "community",
           "matchTokens": ["Claude Pro", "claude-opus-5.5"],
           "fallbackPrice": { "inputPer1M": 4.0, "cachedInputPer1M": 0.2, "outputPer1M": 20.0 }
@@ -97,22 +88,11 @@
           "score": 91.0,
           "scoreSource": "curated",
           "multiplierOverride": null,
-          "multiplierFallback": 47.6,
+          "multiplierFallback": 33.3,
+          "multiplierRatio": 0.7,
           "multiplierSource": "community",
           "matchTokens": ["Claude Pro", "claude-opus-5.5"],
           "fallbackPrice": { "inputPer1M": 2.0, "cachedInputPer1M": 0.1, "outputPer1M": 10.0 }
-        },
-        {
-          "id": "claude-haiku-4-5",
-          "displayName": "Claude Haiku 4.5",
-          "priceKey": "claude-haiku-4-5",
-          "score": 79.0,
-          "scoreSource": "curated",
-          "multiplierOverride": null,
-          "multiplierFallback": 47.6,
-          "multiplierSource": "community",
-          "matchTokens": ["Claude Pro", "claude-opus-5.5"],
-          "fallbackPrice": { "inputPer1M": 1.0, "cachedInputPer1M": 0.1, "outputPer1M": 5.0 }
         }
       ]
     },
@@ -177,18 +157,6 @@
           "multiplierSource": "community",
           "matchTokens": ["Google AI Pro", "gemini-4-hydrogen"],
           "fallbackPrice": { "inputPer1M": 1.5, "cachedInputPer1M": 0.075, "outputPer1M": 7.5 }
-        },
-        {
-          "id": "gemini-3.8-flash",
-          "displayName": "Gemini 3.8 Flash",
-          "priceKey": "gemini/gemini-3.8-flash",
-          "score": 78.5,
-          "scoreSource": "curated",
-          "multiplierOverride": null,
-          "multiplierFallback": 21.36,
-          "multiplierSource": "community",
-          "matchTokens": ["Google AI Pro", "gemini-4-hydrogen"],
-          "fallbackPrice": { "inputPer1M": 0.75, "cachedInputPer1M": 0.075, "outputPer1M": 3.75 }
         }
       ]
     },
@@ -235,18 +203,6 @@
           "multiplierSource": "community",
           "matchTokens": ["Google AI Ultra", "gemini-4-neon"],
           "fallbackPrice": { "inputPer1M": 1.5, "cachedInputPer1M": 0.075, "outputPer1M": 7.5 }
-        },
-        {
-          "id": "gemini-3.8-flash",
-          "displayName": "Gemini 3.8 Flash",
-          "priceKey": "gemini/gemini-3.8-flash",
-          "score": 78.5,
-          "scoreSource": "curated",
-          "multiplierOverride": null,
-          "multiplierFallback": 15.5,
-          "multiplierSource": "community",
-          "matchTokens": ["Google AI Ultra", "gemini-4-neon"],
-          "fallbackPrice": { "inputPer1M": 0.75, "cachedInputPer1M": 0.075, "outputPer1M": 3.75 }
         }
       ]
     },
@@ -278,18 +234,6 @@
           "multiplierSource": "community",
           "matchTokens": ["X Premium", "grok-4.7"],
           "fallbackPrice": { "inputPer1M": 2.0, "cachedInputPer1M": 0.5, "outputPer1M": 6.0 }
-        },
-        {
-          "id": "grok-4.3",
-          "displayName": "Grok 4.3",
-          "priceKey": "xai/grok-4.3",
-          "score": 83.0,
-          "scoreSource": "curated",
-          "multiplierOverride": null,
-          "multiplierFallback": 30.8,
-          "multiplierSource": "community",
-          "matchTokens": ["X Premium", "grok-4.7"],
-          "fallbackPrice": { "inputPer1M": 1.25, "cachedInputPer1M": 0.2, "outputPer1M": 2.5 }
         }
       ]
     },

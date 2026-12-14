@@ -2,7 +2,8 @@ import { z } from 'zod';
 
 export type TierBucket = '20' | '100' | '200' | 'other';
 export type ViewTab = '20' | '100' | '200' | 'best-tier';
-export type SelectionMode = 'max-volume' | 'balanced' | 'sota';
+export type SelectionMode = 'sota' | 'balanced';
+export type CompareMetric = 'tasks' | 'api-value';
 export type MultiplierOrigin = 'override' | 'community' | 'scaled' | 'fallback';
 export type PriceOrigin = 'litellm' | 'litellm-estimated-cache' | 'fallback' | 'override';
 export type Lang = 'en' | 'ko';
@@ -51,6 +52,7 @@ export interface OverrideModelConfig {
   scoreSource: string;
   multiplierOverride: number | null;
   multiplierFallback: number;
+  multiplierRatio?: number;
   multiplierSource: 'override' | 'community';
   matchTokens?: string[];
   fallbackPrice: FallbackPrice;

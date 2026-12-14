@@ -5,6 +5,7 @@ import { computeComparisonRows } from './lib/calculator.ts';
 import { TRANSLATIONS } from './lib/i18n.ts';
 import {
   PlansLatestSchema,
+  type CompareMetric,
   type Lang,
   type PlansLatest,
   type SelectionMode,
@@ -37,7 +38,8 @@ export default function App() {
   const [lang, setLang] = useState<Lang>(getInitialLang);
   const [data, setData] = useState<PlansLatest>(INITIAL_PLANS);
   const [tab, setTab] = useState<ViewTab>('20');
-  const [mode, setMode] = useState<SelectionMode>('max-volume');
+  const [mode, setMode] = useState<SelectionMode>('sota');
+  const [metric, setMetric] = useState<CompareMetric>('tasks');
   const [cutlineRatio, setCutlineRatio] = useState<number>(0.9);
   const [activePresetId, setActivePresetId] = useState<string>(PRESETS[0].id);
   const [task, setTask] = useState<TaskConfig>({
@@ -105,10 +107,11 @@ export default function App() {
       computeComparisonRows(data.plans, {
         tab,
         mode,
+        metric,
         task,
         cutlineRatio,
       }),
-    [data.plans, tab, mode, task, cutlineRatio]
+    [data.plans, tab, mode, metric, task, cutlineRatio]
   );
 
   const cutlineScore = rows[0]?.cutlineScore ?? 0;
@@ -132,6 +135,8 @@ export default function App() {
           onTabChange={setTab}
           mode={mode}
           onModeChange={setMode}
+          metric={metric}
+          onMetricChange={setMetric}
           cutlineRatio={cutlineRatio}
           cutlineScore={cutlineScore}
           onCutlineRatioChange={setCutlineRatio}
@@ -144,7 +149,7 @@ export default function App() {
           onResetCustom={handleResetCustom}
         />
 
-        <ComparisonTable rows={rows} activeTab={tab} t={t} />
+        <ComparisonTable rows={rows} activeTab={tab} metric={metric} t={t} />
 
         {/* Ad Slot 1: Below main comparison table, never above */}
         <AdSlot slotId="below-table" label={t.adPlaceholder} />

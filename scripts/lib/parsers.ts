@@ -383,7 +383,9 @@ export function mergePlanData(input: MergePlanDataInput): PlansLatest {
         totalCommunityLookups++;
         const matchedRow = findMatchingRow(parsedRows, mCfg.matchTokens ?? []);
         if (matchedRow) {
-          const candidate = matchedRow.multiplier;
+          const ratio = mCfg.multiplierRatio ?? 1;
+          const isScaledFromFlagship = ratio !== 1;
+          const candidate = Math.min(300, Math.max(0.5, roundTo(matchedRow.multiplier * ratio, 2)));
           const prevVal = prev?.multiplier;
           const isOutlier =
             prevVal !== undefined &&
@@ -398,8 +400,8 @@ export function mergePlanData(input: MergePlanDataInput): PlansLatest {
             lastVerifiedAt = prev?.lastVerifiedAt ?? verifiedDate;
             fallbackUsedCount++;
           } else {
-            multiplier = roundTo(candidate, 2);
-            multiplierOrigin = 'community';
+            multiplier = candidate;
+            multiplierOrigin = isScaledFromFlagship ? 'scaled' : 'community';
             liveCommunityHits++;
           }
         } else if (prev) {

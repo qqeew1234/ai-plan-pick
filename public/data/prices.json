@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T12:50:48.855Z",
+  "updatedAt": "2026-12-14T13:09:23.319Z",
   "source": "BerriAI/litellm (model_prices_and_context_window.json)",
   "license": "MIT",
   "models": {
@@ -15,12 +15,6 @@
       "outputPer1M": 12,
       "priceOrigin": "litellm"
     },
-    "gpt-5.6-luna": {
-      "inputPer1M": 0.2,
-      "cachedInputPer1M": 0.02,
-      "outputPer1M": 1.2,
-      "priceOrigin": "litellm"
-    },
     "claude-opus-5-5": {
       "inputPer1M": 4,
       "cachedInputPer1M": 0.2,
@@ -31,12 +25,6 @@
       "inputPer1M": 2,
       "cachedInputPer1M": 0.1,
       "outputPer1M": 10,
-      "priceOrigin": "litellm"
-    },
-    "claude-haiku-4-5": {
-      "inputPer1M": 1,
-      "cachedInputPer1M": 0.1,
-      "outputPer1M": 5,
       "priceOrigin": "litellm"
     },
     "gemini/gemini-4-carbon": {
@@ -57,22 +45,10 @@
       "outputPer1M": 7.5,
       "priceOrigin": "litellm"
     },
-    "gemini/gemini-3.8-flash": {
-      "inputPer1M": 0.75,
-      "cachedInputPer1M": 0.075,
-      "outputPer1M": 3.75,
-      "priceOrigin": "litellm"
-    },
     "xai/grok-4.7": {
       "inputPer1M": 2,
       "cachedInputPer1M": 0.5,
       "outputPer1M": 6,
-      "priceOrigin": "litellm"
-    },
-    "xai/grok-4.3": {
-      "inputPer1M": 1.25,
-      "cachedInputPer1M": 0.2,
-      "outputPer1M": 2.5,
       "priceOrigin": "litellm"
     }
   }

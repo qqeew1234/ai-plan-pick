@@ -90,16 +90,12 @@ describe('calculator.ts', () => {
     expect(ids).not.toContain('dominated');
   });
 
-  it('selects highest volume in Max Volume, highest score in SOTA, and respects custom cutline in Balanced mode', () => {
+  it('selects Pareto-top in SOTA and respects custom cutline in Balanced mode', () => {
     const pareto = [
       makeModel({ id: 'flagship', score: 96, monthlyTasks: 500 }),
       makeModel({ id: 'balanced', score: 90, monthlyTasks: 1400 }),
       makeModel({ id: 'cheap', score: 78, monthlyTasks: 5000 }),
     ];
-
-    const maxVol = selectBestModel(pareto, 'max-volume', 96, 0.9);
-    expect(maxVol?.model.id).toBe('cheap');
-    expect(maxVol?.belowCutline).toBe(false);
 
     const sota = selectBestModel(pareto, 'sota', 96, 0.9);
     expect(sota?.model.id).toBe('flagship');
@@ -233,37 +229,72 @@ describe('calculator.ts', () => {
     expect(bestTier[1].relativePercent).toBe(25);
   });
 
-  it('populates paretoModels sorted descending by monthlyTasks and computes cutlineScore', () => {
+  it('supports api-value metric (Pareto on score vs multiplier) and sorts paretoModels top-down by score', () => {
     const plans: PlanEntry[] = [
       {
-        id: 'p1',
-        providerId: 'openai',
-        providerName: 'OpenAI',
-        providerColor: '#10A37F',
-        name: 'Plus',
+        id: 'anthropic-20',
+        providerId: 'anthropic',
+        providerName: 'Anthropic',
+        providerColor: '#D97757',
+        name: 'Claude Pro',
         priceUsd: 20,
         tierBucket: '20',
         models: [
           {
-            id: 'flagship',
-            displayName: 'Flagship',
-            score: 95,
-            inputPer1M: 5,
-            cachedInputPer1M: 0.5,
-            outputPer1M: 30,
-            multiplier: 20,
+            id: 'opus',
+            displayName: 'Opus',
+            score: 96,
+            inputPer1M: 4,
+            cachedInputPer1M: 0.2,
+            outputPer1M: 20,
+            multiplier: 47.6,
             multiplierOrigin: 'community',
             priceOrigin: 'litellm',
             lastVerifiedAt: '2026-12-14',
           },
           {
-            id: 'fast',
-            displayName: 'Fast',
-            score: 78,
-            inputPer1M: 0.5,
-            cachedInputPer1M: 0.05,
-            outputPer1M: 2,
-            multiplier: 20,
+            id: 'sonnet',
+            displayName: 'Sonnet',
+            score: 91,
+            inputPer1M: 2,
+            cachedInputPer1M: 0.1,
+            outputPer1M: 10,
+            multiplier: 33.3,
+            multiplierOrigin: 'scaled',
+            priceOrigin: 'litellm',
+            lastVerifiedAt: '2026-12-14',
+          },
+        ],
+      },
+      {
+        id: 'google-20',
+        providerId: 'google',
+        providerName: 'Google',
+        providerColor: '#4285F4',
+        name: 'Google AI Pro',
+        priceUsd: 20,
+        tierBucket: '20',
+        models: [
+          {
+            id: 'carbon',
+            displayName: 'Carbon',
+            score: 95,
+            inputPer1M: 4,
+            cachedInputPer1M: 0.2,
+            outputPer1M: 20,
+            multiplier: 15.5,
+            multiplierOrigin: 'community',
+            priceOrigin: 'litellm',
+            lastVerifiedAt: '2026-12-14',
+          },
+          {
+            id: 'neon',
+            displayName: 'Neon',
+            score: 90.5,
+            inputPer1M: 3,
+            cachedInputPer1M: 0.15,
+            outputPer1M: 15,
+            multiplier: 20.7,
             multiplierOrigin: 'community',
             priceOrigin: 'litellm',
             lastVerifiedAt: '2026-12-14',
@@ -272,15 +303,37 @@ describe('calculator.ts', () => {
       },
     ];
 
-    const rows = computeComparisonRows(plans, {
+    const apiValueSota = computeComparisonRows(plans, {
       tab: '20',
-      mode: 'max-volume',
+      mode: 'sota',
+      metric: 'api-value',
       task: { inputTokens: 10000, cacheHitRate: 0.5, outputTokens: 1000 },
       cutlineRatio: 0.9,
     });
 
-    expect(rows[0].model.id).toBe('fast');
-    expect(rows[0].paretoModels.map((m) => m.id)).toEqual(['fast', 'flagship']);
-    expect(rows[0].cutlineScore).toBe(85.5);
+    expect(apiValueSota[0].planId).toBe('anthropic-20');
+    expect(apiValueSota[0].model.id).toBe('opus');
+    expect(apiValueSota[0].relativePercent).toBe(100);
+    expect(apiValueSota[0].normalizedBy).toBe('multiplier');
+    expect(apiValueSota[0].monthlyApiValueUsd).toBe(952);
+    // Opus dominates Sonnet on both score (96>91) and multiplier (47.6>33.3)
+    expect(apiValueSota[0].paretoModels.map((m) => m.id)).toEqual(['opus']);
+
+    // Google: Carbon (95, 15.5x) and Neon (90.5, 20.7x) are both Pareto-optimal, sorted top-down by score
+    expect(apiValueSota[1].planId).toBe('google-20');
+    expect(apiValueSota[1].model.id).toBe('carbon');
+    expect(apiValueSota[1].paretoModels.map((m) => m.id)).toEqual(['carbon', 'neon']);
+    expect(apiValueSota[1].relativePercent).toBe(Math.round((15.5 / 47.6) * 100));
+
+    // In Balanced mode with api-value metric, Google picks Neon (20.7x > 15.5x) above 90% cutline (86.4)
+    const apiValueBalanced = computeComparisonRows(plans, {
+      tab: '20',
+      mode: 'balanced',
+      metric: 'api-value',
+      task: { inputTokens: 10000, cacheHitRate: 0.5, outputTokens: 1000 },
+      cutlineRatio: 0.9,
+    });
+    const googleBalanced = apiValueBalanced.find((r) => r.planId === 'google-20');
+    expect(googleBalanced?.model.id).toBe('neon');
   });
 });

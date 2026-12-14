@@ -250,4 +250,47 @@ describe('fetch-data parsers & fallback safety', () => {
     expect(max20?.models[0].multiplier).toBe(95.2);
     expect(max20?.models[0].multiplierOrigin).toBe('scaled');
   });
+
+  it('scales secondary model multiplier using multiplierRatio and marks origin scaled', () => {
+    const parsed = parseAwesomeCodingPlanMarkdown(SAMPLE_MARKDOWN);
+    const overridesWithRatio: OverridesFile = {
+      ...SAMPLE_OVERRIDES,
+      plans: [
+        {
+          ...SAMPLE_OVERRIDES.plans[0],
+          models: [
+            ...SAMPLE_OVERRIDES.plans[0].models,
+            {
+              id: 'claude-sonnet-5-5',
+              displayName: 'Claude Sonnet 5.5',
+              priceKey: 'claude-sonnet-5-5',
+              score: 91,
+              scoreSource: 'curated',
+              multiplierOverride: null,
+              multiplierFallback: 33.3,
+              multiplierRatio: 0.7,
+              multiplierSource: 'community',
+              matchTokens: ['Claude Pro', 'claude-opus-5.5'],
+              fallbackPrice: { inputPer1M: 2, cachedInputPer1M: 0.1, outputPer1M: 10 },
+            },
+          ],
+        },
+      ],
+    };
+
+    const merged = mergePlanData({
+      overrides: overridesWithRatio,
+      litellmPrices: {},
+      parsedRows: parsed.rows,
+      previousPlans: null,
+      nowIso: '2026-12-14T03:00:00.000Z',
+      pricesFetchOk: false,
+      multipliersFetchOk: true,
+    });
+
+    const sonnet = merged.plans[0].models.find((m) => m.id === 'claude-sonnet-5-5');
+    // 47.6 * 0.7 = 33.32
+    expect(sonnet?.multiplier).toBe(33.32);
+    expect(sonnet?.multiplierOrigin).toBe('scaled');
+  });
 });
