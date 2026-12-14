@@ -168,35 +168,40 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                     <td data-label={t.colRelative} className="bar-cell">
                       <div className="flex items-center gap-3">
                         <div
-                          className="h-3 flex-1 overflow-hidden rounded-full"
+                          className="h-3 min-w-[80px] flex-1 overflow-hidden rounded-full"
                           style={{ backgroundColor: 'var(--bar-track)' }}
                           role="progressbar"
-                          aria-valuenow={row.relativePercent}
+                          aria-valuenow={row.belowCutline ? 0 : row.relativePercent}
                           aria-valuemin={0}
                           aria-valuemax={100}
-                          aria-label={`${row.planName} ${row.relativePercent}%`}
+                          aria-label={
+                            row.belowCutline
+                              ? `${row.planName} ${t.belowCutline}`
+                              : `${row.planName} ${row.relativePercent}%`
+                          }
                         >
-                          <div
-                            className="capacity-bar-fill"
-                            style={{
-                              width: `${Math.min(100, Math.max(row.relativePercent, 2))}%`,
-                              backgroundColor: row.isWinner
-                                ? 'var(--accent-winner)'
-                                : row.belowCutline
-                                  ? 'var(--text-muted)'
+                          {!row.belowCutline && (
+                            <div
+                              className="capacity-bar-fill"
+                              style={{
+                                width: `${Math.min(100, Math.max(row.relativePercent, 2))}%`,
+                                backgroundColor: row.isWinner
+                                  ? 'var(--accent-winner)'
                                   : 'var(--bar-default)',
-                              opacity: row.belowCutline ? 0.45 : 1,
-                            }}
-                          />
+                              }}
+                            />
+                          )}
                         </div>
                         <span
-                          className={`tabular-nums w-11 text-right text-sm font-bold ${
+                          className={`tabular-nums w-12 text-right text-sm font-bold ${
                             row.isWinner
                               ? 'text-[var(--accent-winner)]'
-                              : 'text-[var(--text-primary)]'
+                              : row.belowCutline
+                                ? 'text-[var(--text-muted)]'
+                                : 'text-[var(--text-primary)]'
                           }`}
                         >
-                          {row.relativePercent}%
+                          {row.belowCutline ? '—' : `${row.relativePercent}%`}
                         </span>
                       </div>
                     </td>

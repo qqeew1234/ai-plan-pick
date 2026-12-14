@@ -414,9 +414,10 @@ describe('calculator.ts', () => {
     expect(rows[0].relativePercent).toBe(100);
     expect(rows[0].paretoModels.map((m) => m.id)).toEqual(['gemini-4-neon']);
 
-    // xAI Grok 4.7 (46.4 < 55.8) is below cutline so it ranks below Google and cannot win #1
+    // xAI Grok 4.7 (46.4 < 55.8) is below cutline so it ranks below Google and is unranked (0%)
     expect(rows[1].planId).toBe('xai-30');
     expect(rows[1].belowCutline).toBe(true);
     expect(rows[1].isWinner).toBe(false);
+    expect(rows[1].relativePercent).toBe(0);
   });
 });

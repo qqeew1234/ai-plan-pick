@@ -277,11 +277,13 @@ export function computeComparisonRows(
     const isPassingWinner = index === 0 && !entry.selected.belowCutline && maxMetric > 0;
 
     const relativePercent =
-      maxMetric > 0
-        ? isPassingWinner
-          ? 100
-          : Math.round((value / maxMetric) * 100)
-        : 0;
+      entry.selected.belowCutline && firstPassing
+        ? 0
+        : maxMetric > 0
+          ? isPassingWinner
+            ? 100
+            : Math.round((value / maxMetric) * 100)
+          : 0;
 
     return {
       rank: index + 1,

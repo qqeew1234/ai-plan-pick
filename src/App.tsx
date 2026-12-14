@@ -59,15 +59,15 @@ export default function App() {
     }
   }, [lang]);
 
-  // Fetch latest static JSON on mount (keeps bundled snapshot if offline/cached)
+  // Fetch latest static JSON on mount (only apply if strictly newer than bundled snapshot)
   useEffect(() => {
     let cancelled = false;
-    fetch('/data/plans-latest.json')
+    fetch(`/data/plans-latest.json?v=${encodeURIComponent(INITIAL_PLANS.updatedAt)}`)
       .then((res) => (res.ok ? res.json() : null))
       .then((json) => {
         if (cancelled || !json) return;
         const parsed = PlansLatestSchema.safeParse(json);
-        if (parsed.success) {
+        if (parsed.success && parsed.data.updatedAt > INITIAL_PLANS.updatedAt) {
           setData(parsed.data);
         }
       })
