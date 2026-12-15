@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T13:41:14.656Z",
+  "updatedAt": "2026-12-15T22:17:29.984Z",
   "dataHealth": {
     "pricesStatus": "ok",
     "multipliersStatus": "ok",
@@ -43,10 +43,10 @@
           "inputPer1M": 8,
           "cachedInputPer1M": 0.4,
           "outputPer1M": 40,
-          "multiplier": 21.82,
+          "multiplier": 25.27,
           "multiplierOrigin": "community",
           "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
+          "lastVerifiedAt": "2026-12-15"
         },
         {
           "id": "gpt-6.2-sol",
@@ -55,10 +55,10 @@
           "inputPer1M": 2,
           "cachedInputPer1M": 0.1,
           "outputPer1M": 10,
-          "multiplier": 10.91,
+          "multiplier": 12.64,
           "multiplierOrigin": "scaled",
           "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
+          "lastVerifiedAt": "2026-12-15"
         },
         {
           "id": "gpt-6.1-terra",
@@ -67,10 +67,10 @@
           "inputPer1M": 1,
           "cachedInputPer1M": 0.05,
           "outputPer1M": 5,
-          "multiplier": 12,
+          "multiplier": 13.9,
           "multiplierOrigin": "scaled",
           "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
+          "lastVerifiedAt": "2026-12-15"
         }
       ]
     },
@@ -90,10 +90,10 @@
           "inputPer1M": 8,
           "cachedInputPer1M": 0.4,
           "outputPer1M": 40,
-          "multiplier": 21.82,
+          "multiplier": 25.27,
           "multiplierOrigin": "scaled",
           "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
+          "lastVerifiedAt": "2026-12-15"
         },
         {
           "id": "gpt-6.2-sol",
@@ -102,10 +102,10 @@
           "inputPer1M": 2,
           "cachedInputPer1M": 0.1,
           "outputPer1M": 10,
-          "multiplier": 10.91,
+          "multiplier": 12.64,
           "multiplierOrigin": "scaled",
           "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
+          "lastVerifiedAt": "2026-12-15"
         },
         {
           "id": "gpt-6.1-terra",
@@ -114,10 +114,10 @@
           "inputPer1M": 1,
           "cachedInputPer1M": 0.05,
           "outputPer1M": 5,
-          "multiplier": 12,
+          "multiplier": 13.9,
           "multiplierOrigin": "scaled",
           "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
+          "lastVerifiedAt": "2026-12-15"
         }
       ]
     },
@@ -137,10 +137,10 @@
           "inputPer1M": 8,
           "cachedInputPer1M": 0.4,
           "outputPer1M": 40,
-          "multiplier": 32.73,
+          "multiplier": 37.91,
           "multiplierOrigin": "scaled",
           "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
+          "lastVerifiedAt": "2026-12-15"
         },
         {
           "id": "gpt-6.2-sol",
@@ -149,10 +149,10 @@
           "inputPer1M": 2,
           "cachedInputPer1M": 0.1,
           "outputPer1M": 10,
-          "multiplier": 16.37,
+          "multiplier": 18.96,
           "multiplierOrigin": "scaled",
           "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
+          "lastVerifiedAt": "2026-12-15"
         },
         {
           "id": "gpt-6.1-terra",
@@ -161,10 +161,10 @@
           "inputPer1M": 1,
           "cachedInputPer1M": 0.05,
           "outputPer1M": 5,
-          "multiplier": 18,
+          "multiplier": 20.85,
           "multiplierOrigin": "scaled",
           "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
+          "lastVerifiedAt": "2026-12-15"
         }
       ]
     },
@@ -187,7 +187,7 @@
           "multiplier": 47.6,
           "multiplierOrigin": "community",
           "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
+          "lastVerifiedAt": "2026-12-15"
         },
         {
           "id": "claude-sonnet-5-5",
@@ -199,7 +199,7 @@
           "multiplier": 33.32,
           "multiplierOrigin": "scaled",
           "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
+          "lastVerifiedAt": "2026-12-15"
         }
       ]
     },
@@ -222,7 +222,7 @@
           "multiplier": 47.6,
           "multiplierOrigin": "scaled",
           "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
+          "lastVerifiedAt": "2026-12-15"
         },
         {
           "id": "claude-sonnet-5-5",
@@ -234,7 +234,7 @@
           "multiplier": 33.32,
           "multiplierOrigin": "scaled",
           "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
+          "lastVerifiedAt": "2026-12-15"
         }
       ]
     },
@@ -257,7 +257,7 @@
           "multiplier": 95.2,
           "multiplierOrigin": "scaled",
           "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
+          "lastVerifiedAt": "2026-12-15"
         },
         {
           "id": "claude-sonnet-5-5",
@@ -269,7 +269,7 @@
           "multiplier": 66.64,
           "multiplierOrigin": "scaled",
           "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
+          "lastVerifiedAt": "2026-12-15"
         }
       ]
     },
@@ -292,7 +292,7 @@
           "multiplier": 15.49,
           "multiplierOrigin": "community",
           "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
+          "lastVerifiedAt": "2026-12-15"
         },
         {
           "id": "gemini-4-neon",
@@ -304,7 +304,7 @@
           "multiplier": 20.72,
           "multiplierOrigin": "community",
           "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
+          "lastVerifiedAt": "2026-12-15"
         },
         {
           "id": "gemini-4-hydrogen",
@@ -316,7 +316,7 @@
           "multiplier": 21.36,
           "multiplierOrigin": "community",
           "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
+          "lastVerifiedAt": "2026-12-15"
         }
       ]
     },
@@ -339,7 +339,7 @@
           "multiplier": 13.68,
           "multiplierOrigin": "community",
           "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
+          "lastVerifiedAt": "2026-12-15"
         },
         {
           "id": "gemini-4-neon",
@@ -351,7 +351,7 @@
           "multiplier": 14.33,
           "multiplierOrigin": "community",
           "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
+          "lastVerifiedAt": "2026-12-15"
         },
         {
           "id": "gemini-4-hydrogen",
@@ -363,7 +363,7 @@
           "multiplier": 14.33,
           "multiplierOrigin": "community",
           "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
+          "lastVerifiedAt": "2026-12-15"
         }
       ]
     },
@@ -386,7 +386,7 @@
           "multiplier": 18.58,
           "multiplierOrigin": "scaled",
           "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
+          "lastVerifiedAt": "2026-12-15"
         },
         {
           "id": "gemini-4-neon",
@@ -398,7 +398,7 @@
           "multiplier": 24.85,
           "multiplierOrigin": "scaled",
           "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
+          "lastVerifiedAt": "2026-12-15"
         },
         {
           "id": "gemini-4-hydrogen",
@@ -410,7 +410,7 @@
           "multiplier": 25.62,
           "multiplierOrigin": "scaled",
           "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
+          "lastVerifiedAt": "2026-12-15"
         }
       ]
     },
@@ -433,7 +433,7 @@
           "multiplier": 30.8,
           "multiplierOrigin": "community",
           "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
+          "lastVerifiedAt": "2026-12-15"
         }
       ]
     },
@@ -456,7 +456,7 @@
           "multiplier": 36.96,
           "multiplierOrigin": "scaled",
           "priceOrigin": "litellm",
-          "lastVerifiedAt": "2026-12-14"
+          "lastVerifiedAt": "2026-12-15"
         }
       ]
     }
