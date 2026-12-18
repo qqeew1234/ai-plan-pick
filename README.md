@@ -36,16 +36,29 @@ npm run build
 
 After editing `data/overrides.json`, run `npm run fetch-data` to regenerate `public/data/prices.json` and `public/data/plans-latest.json`.
 
+## Budget Tiers
+
+The `$20` / `$100` / `$200` tabs group plans by subscription price (single source of truth: `src/lib/tiers.ts`):
+
+| Tab | Price range |
+| :--- | :--- |
+| `$20` | $19.99 – $30 |
+| `$100` | $90 – $120 |
+| `$200` | $190 – $300 |
+
+Plans outside these ranges are bucketed as `other` and appear only in **Best Tier**.
+
 ## Cloudflare Pages Deployment
 
-1. Connect this repository in **Cloudflare Dashboard → Workers & Pages → Create → Pages**.
-2. Configure build settings:
-   - **Framework preset**: `Vite`
-   - **Build command**: `npm run build`
-   - **Build output directory**: `dist`
-   - **Environment variables**: `NODE_VERSION = 20`
-3. Security and caching headers are preconfigured in `public/_headers` (including `Cache-Control: public, max-age=3600, stale-while-revalidate=86400` for `/data/*.json`), and SPA routing is handled by `public/_redirects`.
-4. After attaching a custom domain, enable **Always Use HTTPS** and update `<link rel="canonical">` in `index.html`, `public/robots.txt`, and `public/sitemap.xml`.
+Production deploys run from GitHub Actions (`.github/workflows/update-data.yml`) using Wrangler, and the static site is hosted on Cloudflare Pages project `aiplanpick`.
+
+- **Required repository secrets**: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`
+- **Deploy command**: `npx wrangler pages deploy dist --project-name=aiplanpick --branch=main`
+- **Runtime**: Node.js 24 (`engines.node >= 24`, `actions/setup-node` with `node-version: 24`)
+
+Security and caching headers are preconfigured in `public/_headers` (including `Cache-Control: public, max-age=0, must-revalidate` for `/data/*.json`, which keeps the daily data fresh), and unknown paths return `public/404.html` with a real 404 status. There is no SPA fallback because the app has no client-side routes.
+
+After attaching a custom domain, enable **Always Use HTTPS** and update `<link rel="canonical">` in `index.html`, `public/robots.txt`, and `public/sitemap.xml`.
 
 ## Open Data Licenses
 
