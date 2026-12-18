@@ -41,6 +41,8 @@ async function main() {
   const publicDataDir = path.join(ROOT_DIR, 'public', 'data');
   const pricesOutPath = path.join(publicDataDir, 'prices.json');
   const plansOutPath = path.join(publicDataDir, 'plans-latest.json');
+  // Bundled offline snapshot lives under src/ so Vite can import it without warnings.
+  const snapshotOutPath = path.join(ROOT_DIR, 'src', 'data', 'plans-snapshot.json');
 
   const overrides = await loadJsonFile<OverridesFile>(overridesPath);
   if (!overrides || !Array.isArray(overrides.plans)) {
@@ -157,9 +159,13 @@ async function main() {
     models: snapshotModels,
   });
 
+  const plansJson = JSON.stringify(mergedPlans, null, 2) + '\n';
+
   await mkdir(publicDataDir, { recursive: true });
+  await mkdir(path.dirname(snapshotOutPath), { recursive: true });
   await writeFile(pricesOutPath, JSON.stringify(pricesSnapshot, null, 2) + '\n', 'utf-8');
-  await writeFile(plansOutPath, JSON.stringify(mergedPlans, null, 2) + '\n', 'utf-8');
+  await writeFile(plansOutPath, plansJson, 'utf-8');
+  await writeFile(snapshotOutPath, plansJson, 'utf-8');
 
   console.log(
     `[fetch-data] Done. pricesStatus=${mergedPlans.dataHealth.pricesStatus}, multipliersStatus=${mergedPlans.dataHealth.multipliersStatus}, fallbackUsedCount=${mergedPlans.dataHealth.fallbackUsedCount}, plans=${mergedPlans.plans.length}`

@@ -6,8 +6,8 @@ import {
   type PlanModelEntry,
   type PlansLatest,
   type PriceOrigin,
-  type TierBucket,
 } from '../../src/lib/types.ts';
+import { classifyTierBucket } from '../../src/lib/tiers.ts';
 
 export interface FetchResult {
   ok: boolean;
@@ -180,13 +180,6 @@ export function extractGenaiPrices(
   }
 
   return result;
-}
-
-function deriveTierBucket(priceUsd: number): TierBucket {
-  if (priceUsd >= 19.99 && priceUsd <= 30) return '20';
-  if (priceUsd >= 90 && priceUsd <= 120) return '100';
-  if (priceUsd >= 190 && priceUsd <= 300) return '200';
-  return 'other';
 }
 
 function splitMarkdownRow(line: string): string[] {
@@ -512,7 +505,7 @@ export function mergePlanData(input: MergePlanDataInput): PlansLatest {
       providerColor,
       name: planCfg.name,
       priceUsd: planCfg.priceUsd,
-      tierBucket: planCfg.tierBucket ?? deriveTierBucket(planCfg.priceUsd),
+      tierBucket: planCfg.tierBucket ?? classifyTierBucket(planCfg.priceUsd),
       models: resolvedModels,
     });
   }
@@ -551,7 +544,7 @@ export function mergePlanData(input: MergePlanDataInput): PlansLatest {
       providerColor,
       name: planCfg.name,
       priceUsd: planCfg.priceUsd,
-      tierBucket: planCfg.tierBucket ?? deriveTierBucket(planCfg.priceUsd),
+      tierBucket: planCfg.tierBucket ?? classifyTierBucket(planCfg.priceUsd),
       models: scaledModels,
     });
   }

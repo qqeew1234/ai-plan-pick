@@ -60,6 +60,7 @@ export function ControlBar({
   isCustomized,
   onResetCustom,
 }: ControlBarProps) {
+  const locale = lang === 'ko' ? 'ko-KR' : 'en-US';
   const [slidersOpen, setSlidersOpen] = useState(false);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
@@ -93,6 +94,7 @@ export function ControlBar({
                 role="tab"
                 id={`tab-${tabKey}`}
                 aria-selected={selected}
+                aria-controls="comparison-table"
                 tabIndex={selected ? 0 : -1}
                 onClick={() => onTabChange(tabKey)}
                 onKeyDown={(e) => handleTabKeyDown(e, idx)}
@@ -167,10 +169,13 @@ export function ControlBar({
               step={1}
               value={Math.round(cutlineRatio * 100)}
               onChange={(e) => onCutlineRatioChange(Number(e.target.value) / 100)}
-              aria-label={t.cutlineLabel}
+              aria-describedby="cutline-readout"
               className="w-40 cursor-pointer sm:w-52"
             />
-            <span className="cutline-readout tabular-nums font-semibold text-[var(--text-primary)]">
+            <span
+              id="cutline-readout"
+              className="cutline-readout tabular-nums font-semibold text-[var(--text-primary)]"
+            >
               ≥ {Math.round(cutlineRatio * 100)}%
               {cutlineScore > 0 ? ` (${cutlineScore.toFixed(1)}+)` : ''}
             </span>
@@ -245,7 +250,7 @@ export function ControlBar({
                 <div className="flex items-center justify-between text-[13px]">
                   <span className="font-medium text-[var(--text-muted)]">{t.inputTokens}</span>
                   <span className="tabular-nums font-bold text-[var(--text-primary)]">
-                    {task.inputTokens.toLocaleString()}
+                    {task.inputTokens.toLocaleString(locale)}
                   </span>
                 </div>
                 <input
@@ -283,7 +288,7 @@ export function ControlBar({
                 <div className="flex items-center justify-between text-[13px]">
                   <span className="font-medium text-[var(--text-muted)]">{t.outputTokens}</span>
                   <span className="tabular-nums font-bold text-[var(--text-primary)]">
-                    {task.outputTokens.toLocaleString()}
+                    {task.outputTokens.toLocaleString(locale)}
                   </span>
                 </div>
                 <input

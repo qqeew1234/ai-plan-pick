@@ -21,6 +21,7 @@ export function InfoSections({
   dataHealth,
   sources,
 }: InfoSectionsProps) {
+  const locale = lang === 'ko' ? 'ko-KR' : 'en-US';
   const updatedDate = updatedAt.slice(0, 10);
   const healthOk =
     dataHealth.pricesStatus === 'ok' &&
@@ -34,13 +35,13 @@ export function InfoSections({
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           <span className="font-semibold text-[var(--text-primary)]">{t.summaryPrefix}</span>
           <span className="tabular-nums">
-            {t.inputTokens}: {task.inputTokens.toLocaleString()}
+            {t.inputTokens}: {task.inputTokens.toLocaleString(locale)}
           </span>
           <span className="tabular-nums">
             {t.cacheHitRate}: {Math.round(task.cacheHitRate * 100)}%
           </span>
           <span className="tabular-nums">
-            {t.outputTokens}: {task.outputTokens.toLocaleString()}
+            {t.outputTokens}: {task.outputTokens.toLocaleString(locale)}
           </span>
         </div>
 
@@ -113,12 +114,13 @@ monthlyTasks = (planPrice × multiplier) / taskCost`}
                 <div className="font-semibold text-[var(--text-primary)]">{p.label[lang]}</div>
                 <div className="mt-0.5 text-[var(--text-muted)]">{p.description[lang]}</div>
                 <div className="tabular-nums mt-2 text-xs font-medium text-[var(--text-muted)]">
-                  In {p.inputTokens.toLocaleString()} · Cache {Math.round(p.cacheHitRate * 100)}% ·
-                  Out {p.outputTokens.toLocaleString()}
+                  In {p.inputTokens.toLocaleString(locale)} · Cache{' '}
+                  {Math.round(p.cacheHitRate * 100)}% · Out {p.outputTokens.toLocaleString(locale)}
                 </div>
               </div>
             ))}
           </div>
+          <p className="text-[13px] leading-5 text-[var(--text-muted)]">{t.methodologyTierNote}</p>
         </div>
       </section>
 

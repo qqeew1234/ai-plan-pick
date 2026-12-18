@@ -2,13 +2,14 @@ import { Fragment, useState } from 'react';
 import { ChevronDown, Trophy } from 'lucide-react';
 import { formatMonthlyTasks, type ComparisonRow } from '../lib/calculator.ts';
 import type { Translations } from '../lib/i18n.ts';
-import type { CompareMetric, SelectionMode, ViewTab } from '../lib/types.ts';
+import type { CompareMetric, Lang, SelectionMode, ViewTab } from '../lib/types.ts';
 
 interface ComparisonTableProps {
   rows: ComparisonRow[];
   activeTab: ViewTab;
   mode: SelectionMode;
   metric: CompareMetric;
+  lang: Lang;
   t: Translations;
 }
 
@@ -23,7 +24,15 @@ function formatCostPerTask(cost: number): string {
   return `$${cost.toFixed(3)}`;
 }
 
-export function ComparisonTable({ rows, activeTab, mode, metric, t }: ComparisonTableProps) {
+export function ComparisonTable({
+  rows,
+  activeTab,
+  mode,
+  metric,
+  lang,
+  t,
+}: ComparisonTableProps) {
+  const locale = lang === 'ko' ? 'ko-KR' : 'en-US';
   const [expandedPlanIds, setExpandedPlanIds] = useState<Record<string, boolean>>({});
 
   const toggleExpand = (planId: string) => {
@@ -148,7 +157,7 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                             type="button"
                             onClick={() => toggleExpand(row.planId)}
                             aria-expanded={isExpanded}
-                            className="pareto-toggle inline-flex items-center gap-1 text-xs font-semibold text-[var(--text-primary)] cursor-pointer"
+                            className="pareto-toggle inline-flex min-h-6 items-center gap-1 text-xs font-semibold text-[var(--text-primary)] cursor-pointer"
                           >
                             <ChevronDown
                               className={`h-3 w-3 transition-transform ${
@@ -228,7 +237,7 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                             ×{row.model.multiplier.toFixed(1)}
                           </div>
                           <div className="tabular-nums text-xs text-[var(--text-muted)]">
-                            {t.monthlyApiValueSub(row.monthlyApiValueUsd.toLocaleString())}
+                            {t.monthlyApiValueSub(row.monthlyApiValueUsd.toLocaleString(locale))}
                           </div>
                         </div>
                       ) : (
@@ -240,11 +249,11 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                                 : 'text-[var(--text-primary)]'
                             }`}
                           >
-                            {t.approxTasks(row.displayMonthlyTasks.toLocaleString())}
+                            {t.approxTasks(row.displayMonthlyTasks.toLocaleString(locale))}
                           </div>
                           <div className="tabular-nums text-xs text-[var(--text-muted)]">
                             {row.normalizedBy === 'tasksPerDollar'
-                              ? t.perDollarSub(Math.round(row.tasksPerDollar).toLocaleString())
+                              ? t.perDollarSub(Math.round(row.tasksPerDollar).toLocaleString(locale))
                               : t.multiplierSub(row.model.multiplier.toFixed(1))}
                           </div>
                         </div>
@@ -351,7 +360,7 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
                                   <span className="pareto-metric pareto-tasks">
                                     <strong className={strongText}>
                                       {t.approxTasks(
-                                        formatMonthlyTasks(m.monthlyTasks).toLocaleString()
+                                        formatMonthlyTasks(m.monthlyTasks).toLocaleString(locale)
                                       )}
                                     </strong>
                                   </span>
@@ -370,7 +379,9 @@ export function ComparisonTable({ rows, activeTab, mode, metric, t }: Comparison
         </table>
       </div>
       <div className="sr-only" aria-live="polite">
-        {rows[0] ? `${rows[0].planName}: 100%` : ''}
+        {rows[0]
+          ? t.liveSummary(rows.length, rows[0].planName, rows[0].relativePercent)
+          : ''}
       </div>
     </div>
   );

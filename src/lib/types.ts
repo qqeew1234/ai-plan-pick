@@ -89,37 +89,37 @@ export const PriceOriginSchema = z.enum([
 ]);
 
 export const PlanModelEntrySchema = z.object({
-  id: z.string().min(1),
-  displayName: z.string().min(1),
-  score: z.number().positive(),
+  id: z.string().min(1).max(100),
+  displayName: z.string().min(1).max(120),
+  score: z.number().positive().max(1000),
   inputPer1M: z.number().gt(0).lt(500),
   cachedInputPer1M: z.number().min(0).lt(500),
   outputPer1M: z.number().gt(0).lt(1000),
   multiplier: z.number().min(0.5).max(300),
   multiplierOrigin: MultiplierOriginSchema,
   priceOrigin: PriceOriginSchema,
-  lastVerifiedAt: z.string().min(1),
+  lastVerifiedAt: z.string().min(1).max(40),
 });
 
 export type PlanModelEntry = z.infer<typeof PlanModelEntrySchema>;
 
 export const PlanEntrySchema = z.object({
-  id: z.string().min(1),
-  providerId: z.string().min(1),
-  providerName: z.string().min(1),
-  providerColor: z.string().min(1),
-  name: z.string().min(1),
-  priceUsd: z.number().positive(),
+  id: z.string().min(1).max(100),
+  providerId: z.string().min(1).max(100),
+  providerName: z.string().min(1).max(120),
+  providerColor: z.string().min(1).max(32),
+  name: z.string().min(1).max(120),
+  priceUsd: z.number().positive().max(100000),
   tierBucket: TierBucketSchema,
-  models: z.array(PlanModelEntrySchema).min(1),
+  models: z.array(PlanModelEntrySchema).min(1).max(50),
 });
 
 export type PlanEntry = z.infer<typeof PlanEntrySchema>;
 
 export const SourceEntrySchema = z.object({
-  name: z.string().min(1),
-  license: z.string().min(1),
-  url: z.string().url(),
+  name: z.string().min(1).max(200),
+  license: z.string().min(1).max(64),
+  url: z.string().url().max(500),
   modified: z.boolean(),
 });
 
@@ -128,27 +128,27 @@ export type SourceEntry = z.infer<typeof SourceEntrySchema>;
 export const DataHealthSchema = z.object({
   pricesStatus: z.enum(['ok', 'partial', 'fallback']),
   multipliersStatus: z.enum(['ok', 'partial', 'fallback']),
-  fallbackUsedCount: z.number().int().min(0),
+  fallbackUsedCount: z.number().int().min(0).max(100000),
 });
 
 export type DataHealth = z.infer<typeof DataHealthSchema>;
 
 export const PlansLatestSchema = z.object({
   schemaVersion: z.literal(1),
-  updatedAt: z.string().min(1),
+  updatedAt: z.string().min(1).max(40),
   dataHealth: DataHealthSchema,
-  sources: z.array(SourceEntrySchema).min(1),
-  plans: z.array(PlanEntrySchema).min(1),
+  sources: z.array(SourceEntrySchema).min(1).max(20),
+  plans: z.array(PlanEntrySchema).min(1).max(100),
 });
 
 export type PlansLatest = z.infer<typeof PlansLatestSchema>;
 
 export const PricesSnapshotSchema = z.object({
-  updatedAt: z.string().min(1),
-  source: z.string().min(1),
-  license: z.string().min(1),
+  updatedAt: z.string().min(1).max(40),
+  source: z.string().min(1).max(200),
+  license: z.string().min(1).max(64),
   models: z.record(
-    z.string(),
+    z.string().max(200),
     z.object({
       inputPer1M: z.number().gt(0).lt(500),
       cachedInputPer1M: z.number().min(0).lt(500),

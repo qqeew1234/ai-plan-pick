@@ -50,12 +50,7 @@ export interface ComputeOptions {
   cutlineRatio?: number;
 }
 
-export function classifyTierBucket(priceUsd: number): TierBucket {
-  if (priceUsd >= 19.99 && priceUsd <= 30) return '20';
-  if (priceUsd >= 90 && priceUsd <= 120) return '100';
-  if (priceUsd >= 190 && priceUsd <= 300) return '200';
-  return 'other';
-}
+export { classifyTierBucket } from './tiers.ts';
 
 export function calculateTaskCost(
   model: Pick<PlanModelEntry, 'inputPer1M' | 'cachedInputPer1M' | 'outputPer1M'>,

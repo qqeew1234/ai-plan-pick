@@ -7,6 +7,7 @@ export interface Translations {
   themeToLight: string;
   tabs: Record<ViewTab, string>;
   budgetLabel: string;
+  languageLabel: string;
   modeLabel: string;
   modeSota: string;
   modeSotaHint: string;
@@ -33,6 +34,7 @@ export interface Translations {
   cacheHitRate: string;
   outputTokens: string;
   tableCaption: string;
+  liveSummary: (planCount: number, winner: string, percent: number) => string;
   colPlan: string;
   colModel: string;
   colScore: string;
@@ -45,6 +47,9 @@ export interface Translations {
   perDollarSub: (n: string) => string;
   perMonth: string;
   emptyState: string;
+  dataErrorTitle: string;
+  dataErrorBody: string;
+  reloadAction: string;
   summaryPrefix: string;
   summaryUpdated: string;
   summaryHealthOk: string;
@@ -56,6 +61,7 @@ export interface Translations {
   methodologyParetoTitle: string;
   methodologyParetoBody: string;
   methodologyPresetsTitle: string;
+  methodologyTierNote: string;
   sourcesTitle: string;
   sourcesNote: string;
   modifiedBadge: string;
@@ -80,6 +86,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       'best-tier': 'Best Tier',
     },
     budgetLabel: 'Budget tier',
+    languageLabel: 'Language',
     modeLabel: 'Model selection',
     modeSota: 'SOTA',
     modeSotaHint: 'Top of Pareto frontier',
@@ -106,6 +113,8 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     cacheHitRate: 'Cache hit rate',
     outputTokens: 'Output tokens',
     tableCaption: 'AI subscription plan comparison by estimated monthly task volume',
+    liveSummary: (planCount, winner, percent) =>
+      `${planCount} plans shown. #1 ${winner} at ${percent}%.`,
     colPlan: 'Plan / Provider',
     colModel: 'Pareto-Optimal Model',
     colScore: 'Score',
@@ -123,6 +132,10 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     perDollarSub: (n) => `${n} tasks / $1`,
     perMonth: '/mo',
     emptyState: 'No plans match the selected tier.',
+    dataErrorTitle: 'Data could not be loaded',
+    dataErrorBody:
+      'The bundled plan snapshot is invalid or unavailable. Reload to try again, or check that public/data/plans-latest.json is up to date.',
+    reloadAction: 'Reload',
     summaryPrefix: 'Active workload:',
     summaryUpdated: 'Data updated',
     summaryHealthOk: 'Live sync OK',
@@ -136,6 +149,8 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     methodologyParetoBody:
       'Within each subscription tier, inferior models (lower score and lower volume/multiplier than another model in the same plan) are automatically removed. SOTA mode picks the top-of-frontier flagship model per plan; Balanced mode picks the highest-volume/value model meeting your configurable score cutline (default 90% of the tab leader). Switch between Monthly Tasks (workload-adjusted) and API Value / $1 (raw subscription multiplier) at any time.',
     methodologyPresetsTitle: 'Standard task presets',
+    methodologyTierNote:
+      'Budget tabs group plans by subscription price: $20 = $19.99–$30, $100 = $90–$120, $200 = $190–$300. Plans outside these ranges appear only in Best Tier.',
     sourcesTitle: 'Data Sources & Open Licenses',
     sourcesNote:
       'All pricing and multiplier datasets are derived from open-licensed repositories, validated with Zod schemas, and reprocessed by AiPlanPick with outlier guards and manual overrides.',
@@ -177,6 +192,7 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       'best-tier': 'Best Tier',
     },
     budgetLabel: '예산 티어',
+    languageLabel: '언어',
     modeLabel: '모델 선발 모드',
     modeSota: 'SOTA (파레토 최상단)',
     modeSotaHint: '각 서비스 파레토 라인 최상단 모델',
@@ -203,6 +219,8 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     cacheHitRate: '캐시 적중률',
     outputTokens: '출력 토큰',
     tableCaption: '월 예상 작업량 기준 AI 구독제 비교 표',
+    liveSummary: (planCount, winner, percent) =>
+      `플랜 ${planCount}개 표시. 1위 ${winner}, ${percent}%.`,
     colPlan: '플랜 / 제공사',
     colModel: '파레토 최적 모델',
     colScore: '성능 지수',
@@ -220,6 +238,10 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     perDollarSub: (n) => `$1당 약 ${n}회`,
     perMonth: '/월',
     emptyState: '선택한 예산대에 해당하는 요금제가 없습니다.',
+    dataErrorTitle: '데이터를 불러오지 못했습니다',
+    dataErrorBody:
+      '번들 요금제 스냅샷이 유효하지 않거나 없습니다. 새로고침해 다시 시도하거나 public/data/plans-latest.json 최신 여부를 확인하세요.',
+    reloadAction: '새로고침',
     summaryPrefix: '적용 기준:',
     summaryUpdated: '최종 갱신',
     summaryHealthOk: '정상 동기화',
@@ -233,6 +255,8 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     methodologyParetoBody:
       '각 요금제 내에서 성능과 효율이 모두 뒤처지는 열등 모델을 자동으로 제외합니다. SOTA 모드는 각 서비스 파레토 라인 최상단(최고 성능) 모델 1개를, Balanced 모드는 설정한 성능 컷라인(기본 90%)을 통과한 모델 중 작업량/배수가 가장 높은 모델을 선택합니다. 상단 토글로 월 예상 작업량 기준과 $1당 API 배수 기준을 즉시 전환할 수 있습니다.',
     methodologyPresetsTitle: '표준 작업 프리셋',
+    methodologyTierNote:
+      '예산 탭은 구독 가격대로 묶입니다: $20 = $19.99–$30, $100 = $90–$120, $200 = $190–$300. 범위 밖 요금제는 Best Tier에서만 표시됩니다.',
     sourcesTitle: '데이터 출처 및 라이선스',
     sourcesNote:
       '모든 단가 및 배수 데이터는 오픈 라이선스 저장소에서 자동 수집되며, 이상치 검증과 수동 보정(overrides)을 거쳐 AiPlanPick이 재가공하여 제공합니다.',

@@ -26,16 +26,20 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://aiplanpick.yunyun.page/" />
-    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image" content="https://aiplanpick.yunyun.page/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AiPlanPick comparison table preview" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="AiPlanPick — Compare $20, $100 & $200 AI Plans by Real Task Volume" />
     <meta
       name="twitter:description"
       content="Compare real monthly task volume across $20, $100, and $200 AI subscriptions — best plan = 100%."
     />
-    <meta name="twitter:image" content="/og-image.png" />
+    <meta name="twitter:image" content="https://aiplanpick.yunyun.page/og-image.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Outfit:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
@@ -69,31 +73,31 @@
                 "name": "How are subscription API multipliers calculated?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Each plan's estimated monthly API dollar value is computed as subscription price multiplied by its effective multiplier (from community benchmarks, official tier scaling, or manual measurements), then divided by the per-task API token cost."
+                  "text": "Each plan has an effective monthly API budget estimated as subscription price multiplied by its multiplier (sourced from community coding-plan benchmarks, official tier scaling ratios, or manual measurements). Dividing that budget by the per-task API cost yields estimated monthly tasks."
                 }
               },
               {
                 "@type": "Question",
-                "name": "Can actual usage limits differ from these estimates?",
+                "name": "Why can my actual usage limits differ?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. Real-world quotas vary depending on prompt caching hit rates, context length, peak-hour dynamic rate limits, and provider policy changes."
+                  "text": "Provider rate limits depend on rolling 5-hour or weekly windows, prompt cache hit rates, long-context overhead, peak-time throttling, and policy updates. Treat these numbers as directional benchmarks rather than contractual guarantees."
                 }
               },
               {
                 "@type": "Question",
-                "name": "How does AiPlanPick choose which model to compare per plan?",
+                "name": "What is the difference between SOTA and Balanced mode, and Monthly Tasks vs API Value / $1?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Inside each subscription tier, dominated models are filtered out via a Pareto frontier over performance score and monthly tasks. SOTA mode picks the highest-scoring model; Balanced mode picks the highest-volume model scoring at least 90% of the tab's top model."
+                  "text": "SOTA compares the top model on each plan’s Pareto frontier (highest performance). Balanced selects the highest-volume model meeting your score cutline (default 90%, adjustable). Monthly Tasks factors in token pricing for your chosen workload, while API Value / $1 compares raw list-price API dollars received per subscription dollar."
                 }
               },
               {
                 "@type": "Question",
-                "name": "How often is pricing and plan data updated?",
+                "name": "How often is the data refreshed?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "An automated GitHub Actions pipeline fetches open-license API pricing and community multiplier tables once daily at 03:00 UTC with schema validation and fallback protection."
+                  "text": "A scheduled GitHub Actions workflow runs daily at 03:00 UTC to fetch updated API prices and community multipliers. If an upstream source changes format or fails, AiPlanPick safely retains the last verified values."
                 }
               }
             ]

@@ -79,7 +79,7 @@ export function Header({ lang, onLangChange, t }: HeaderProps) {
         </div>
 
         <div className="flex items-center gap-2.5 max-md:w-full max-md:justify-between">
-          <div className="seg-group" role="group" aria-label="Language">
+          <div className="seg-group" role="group" aria-label={t.languageLabel}>
             <button
               type="button"
               onClick={() => onLangChange('en')}

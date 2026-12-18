@@ -69,6 +69,12 @@ h3 {
   outline-offset: 2px;
 }
 
+/* Pareto expand toggle keeps a 24px minimum target on every viewport (WCAG 2.5.8).
+   The stacked mobile layout raises it further (40px) via the container query below. */
+.pareto-toggle {
+  min-height: 24px;
+}
+
 /* Segmented pill controls (language, metric, selection mode) */
 .seg-group {
   display: inline-flex;
